@@ -1,0 +1,26 @@
+{
+  "title": "Project title",
+  "year": 2026,
+  "category": "Web",
+  "summary": "One sentence that appears on the label under the frame.",
+  "role": "What you did, e.g. Design & development",
+  "tools": ["HTML", "CSS", "JavaScript"],
+  "cover": {
+    "src": "cover.jpg",
+    "alt": "Describe the cover image for people using screen readers"
+  },
+  "description": [
+    "First paragraph: what the project is and why you made it. This one is shown larger, as an introduction.",
+    "Next paragraphs: how you built it, what was hard, and what you learned."
+  ],
+  "images": [
+    { "src": "screenshot-1.png", "alt": "What the image shows", "caption": "Optional caption under the image" }
+  ],
+  "links": [
+    { "label": "Live site", "url": "https://example.com" },
+    { "label": "Source code", "url": "https://github.com/your-username/your-repo" }
+  ],
+  "frame": "oak",
+  "order": 10,
+  "draft": true
+}

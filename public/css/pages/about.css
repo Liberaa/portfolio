@@ -1,0 +1,22 @@
+.page-header {
+  padding-block: clamp(3rem, 8vw, 6rem) clamp(2rem, 5vw, 3rem);
+}
+
+.page-title {
+  margin-top: 1rem;
+  font-size: clamp(2.5rem, 7vw, 5rem);
+  letter-spacing: -0.02em;
+}
+
+.about__grid {
+  display: grid;
+  gap: 3rem;
+}
+
+@media (min-width: 56rem) {
+  .about__grid {
+    grid-template-columns: minmax(0, 1fr) 20rem;
+    align-items: start;
+    gap: 5rem;
+  }
+}

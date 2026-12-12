@@ -1,0 +1,32 @@
+<!--
+  This page is plain HTML: edit the text below directly.
+  Your name and the contact list are filled in from content/site.json.
+-->
+<section class="about container">
+  <header class="page-header">
+    <p class="eyebrow">About</p>
+    <h1 class="page-title">Hi, I'm {{ name }}.</h1>
+  </header>
+
+  <div class="about__grid">
+    <div class="prose">
+      <p>
+        Write a short introduction here: who you are, what you make, and what you
+        care about when you make it.
+      </p>
+      <p>
+        Add a paragraph about your background: what you study or work with, and
+        the kinds of projects you enjoy most.
+      </p>
+      <p>
+        End with what you are looking for right now, for example an internship,
+        freelance work or people to collaborate with.
+      </p>
+    </div>
+
+    <aside class="wall-label" aria-labelledby="contact">
+      <h2 id="contact" class="wall-label__title">Contact</h2>
+      {{ contact }}
+    </aside>
+  </div>
+</section>

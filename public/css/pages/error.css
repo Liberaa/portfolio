@@ -1,0 +1,35 @@
+.error-page {
+  display: grid;
+  justify-items: center;
+  gap: 1.25rem;
+  padding-block: clamp(3rem, 10vw, 6rem);
+  text-align: center;
+}
+
+.empty-frame {
+  width: min(100%, 20rem);
+  margin-bottom: 1.5rem;
+}
+
+.empty-frame .frame__mat {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 4 / 3;
+}
+
+.empty-frame__code {
+  font-family: var(--font-serif);
+  font-size: clamp(2.5rem, 8vw, 3.5rem);
+  font-style: italic;
+  color: var(--color-line);
+}
+
+.error-page__title {
+  font-size: clamp(2rem, 5vw, 3rem);
+}
+
+.error-page__text {
+  max-width: 32rem;
+  margin-bottom: 1rem;
+  color: var(--color-ink-soft);
+}

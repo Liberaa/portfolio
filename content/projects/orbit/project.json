@@ -1,0 +1,18 @@
+{
+  "title": "Orbit",
+  "year": 2024,
+  "category": "Game",
+  "summary": "A one-button browser game about falling into orbit.",
+  "role": "Game design & programming",
+  "tools": ["JavaScript", "Canvas API"],
+  "cover": {
+    "src": "cover.svg",
+    "alt": "Planets on circular orbits around a yellow star against a dark sky"
+  },
+  "description": [
+    "In Orbit you have one button: hold it to boost. The challenge is to slip into a stable orbit around each planet without crashing or drifting off into space.",
+    "The physics runs at a fixed time step, so the game feels the same on a fast desktop and on an old phone."
+  ],
+  "links": [],
+  "order": 4
+}

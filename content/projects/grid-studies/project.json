@@ -1,0 +1,22 @@
+{
+  "title": "Grid Studies",
+  "year": 2025,
+  "category": "Design",
+  "summary": "A poster series exploring how far a strict grid can bend.",
+  "role": "Graphic design",
+  "tools": ["Illustrator", "Risograph print"],
+  "cover": {
+    "src": "cover.svg",
+    "alt": "Geometric composition of circles, triangles and squares in blue, yellow and red"
+  },
+  "description": [
+    "Grid Studies is a series of posters built on one rule: every shape must sit on the same twelve-column grid.",
+    "Each poster tests a single idea, such as form, colour or rhythm, to see how much variety a fixed system can hold before it stops feeling like a system."
+  ],
+  "images": [
+    { "src": "poster-form.svg", "alt": "Poster with a red circle, blue square and yellow triangle above the word FORM", "caption": "No. 1: Form" },
+    { "src": "poster-colour.svg", "alt": "Dark poster with a three-by-three grid of coloured shapes above the word COLOUR", "caption": "No. 2: Colour" }
+  ],
+  "links": [],
+  "order": 2
+}

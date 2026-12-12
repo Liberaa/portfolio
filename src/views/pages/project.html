@@ -1,0 +1,25 @@
+<article class="project">
+  <header class="project__header container">
+    <a class="back-link" href="/"><span aria-hidden="true">←</span> Back to the collection</a>
+    <p class="eyebrow">No. {{ number }} · {{ category }}</p>
+    <h1 class="project__title">{{ projectTitle }}</h1>
+    {{ summary }}
+  </header>
+
+  <div class="container">
+    {{ exhibit }}
+  </div>
+
+  <div class="project__body container">
+    <div class="project__text prose">
+      {{ description }}
+    </div>
+    <aside class="wall-label" aria-label="Project details">
+      {{ wallLabel }}
+    </aside>
+  </div>
+
+  {{ gallery }}
+
+  {{ adjacent }}
+</article>

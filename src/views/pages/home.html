@@ -1,0 +1,17 @@
+<section class="intro container">
+  <p class="eyebrow">{{ eyebrow }}</p>
+  <h1 class="intro__title">
+    {{ name }}
+    <span class="intro__role">{{ role }}</span>
+  </h1>
+  <p class="intro__text">{{ intro }}</p>
+</section>
+
+<section class="gallery container" aria-labelledby="gallery-heading">
+  <div class="gallery__head">
+    <h2 id="gallery-heading" class="gallery__title">The collection</h2>
+    <p class="gallery__count" data-filter-status aria-live="polite">{{ count }}</p>
+  </div>
+  {{ filters }}
+  {{ gallery }}
+</section>

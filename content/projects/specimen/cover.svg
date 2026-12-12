@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="900" viewBox="0 0 1200 900">
+  <rect width="1200" height="900" fill="#c8553d"/>
+  <g fill="#f4efe6">
+    <text x="96" y="100" font-family="Helvetica, Arial, sans-serif" font-size="24" letter-spacing="6">SPECIMEN · REGULAR</text>
+    <rect x="96" y="124" width="1008" height="2"/>
+    <text x="80" y="620" font-family="Georgia, 'Times New Roman', serif" font-size="540">Aa</text>
+    <text x="1110" y="620" text-anchor="end" font-family="Georgia, 'Times New Roman', serif" font-size="400" font-style="italic" fill-opacity="0.3">&amp;</text>
+    <text x="96" y="740" font-family="Georgia, 'Times New Roman', serif" font-size="40" letter-spacing="4">ABCDEFGHIJKLMNOPQRSTUVWXYZ</text>
+    <text x="96" y="800" font-family="Georgia, 'Times New Roman', serif" font-size="40" letter-spacing="4">abcdefghijklmnopqrstuvwxyz 0123456789</text>
+  </g>
+</svg>

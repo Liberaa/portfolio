@@ -1,0 +1,18 @@
+{
+  "title": "Fieldnotes",
+  "year": 2025,
+  "category": "Web",
+  "summary": "A note-taking app for walks outdoors that works without signal.",
+  "role": "Solo project",
+  "tools": ["HTML", "CSS", "JavaScript", "IndexedDB"],
+  "cover": {
+    "src": "cover.svg",
+    "alt": "An orange sun setting over striped green fields"
+  },
+  "description": [
+    "Fieldnotes is a tiny app for writing down what you notice on a walk: a bird, a smell, a thought. It works fully offline and syncs once you are back in range.",
+    "Everything is stored in the browser first, so the app opens instantly and never loses a note, even when the network drops in the middle of typing."
+  ],
+  "links": [],
+  "order": 3
+}

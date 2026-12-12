@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="1200" viewBox="0 0 900 1200">
+  <rect width="900" height="1200" fill="#1f1d1a"/>
+  <g>
+    <rect x="150" y="150" width="200" height="200" fill="#c8553d"/>
+    <circle cx="450" cy="250" r="100" fill="#e3b23c"/>
+    <rect x="550" y="150" width="200" height="200" fill="#1f3a5f"/>
+    <circle cx="250" cy="450" r="100" fill="#1f3a5f"/>
+    <rect x="350" y="350" width="200" height="200" fill="#f1ece1"/>
+    <circle cx="650" cy="450" r="100" fill="#c8553d"/>
+    <rect x="150" y="550" width="200" height="200" fill="#e3b23c"/>
+    <circle cx="450" cy="650" r="100" fill="#c8553d"/>
+    <rect x="550" y="550" width="200" height="200" fill="#e3b23c"/>
+  </g>
+  <g font-family="Helvetica, Arial, sans-serif" fill="#f1ece1">
+    <text x="90" y="1010" font-size="140" font-weight="700" letter-spacing="-4">COLOUR</text>
+    <text x="96" y="1080" font-size="26" letter-spacing="6">GRID STUDIES — NO. 2</text>
+  </g>
+</svg>

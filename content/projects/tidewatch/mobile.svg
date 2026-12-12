@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="800" viewBox="0 0 1200 800">
+  <rect width="1200" height="800" fill="#9cb8c4"/>
+  <rect x="450" y="70" width="300" height="640" rx="40" fill="#1f1d1a"/>
+  <rect x="464" y="84" width="272" height="612" rx="28" fill="#f6f3ec"/>
+  <rect x="464" y="84" width="272" height="80" rx="28" fill="#1d4659"/>
+  <rect x="464" y="134" width="272" height="30" fill="#1d4659"/>
+  <circle cx="500" cy="124" r="10" fill="#e07a4f"/>
+  <g font-family="Georgia, serif">
+    <text x="490" y="220" font-size="18" fill="#5f5a52">Water level</text>
+    <text x="488" y="296" font-size="64" fill="#1d4659">1.8 m</text>
+    <text x="490" y="330" font-size="18" fill="#336b82">Rising · high tide 14:32</text>
+  </g>
+  <path d="M480 440 C520 390 560 390 600 440 S680 490 720 440 V500 H480 Z" fill="#9cb8c4" opacity="0.5"/>
+  <path d="M480 440 C520 390 560 390 600 440 S680 490 720 440" fill="none" stroke="#336b82" stroke-width="4"/>
+  <rect x="490" y="540" width="220" height="44" rx="8" fill="#fff" stroke="#e2dccf"/>
+  <rect x="490" y="600" width="220" height="44" rx="8" fill="#fff" stroke="#e2dccf"/>
+  <rect x="506" y="556" width="90" height="12" rx="6" fill="#d5cfc4"/>
+  <rect x="506" y="616" width="120" height="12" rx="6" fill="#d5cfc4"/>
+</svg>

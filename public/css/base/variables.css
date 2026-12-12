@@ -1,0 +1,37 @@
+/*
+ * Design tokens. Change the look of the whole site from here.
+ */
+:root {
+  /* Colours: a warm gallery wall, ink-dark text, one muted red accent. */
+  --color-wall: #efebe4;
+  --color-wall-light: #f7f4ee;
+  --color-paper: #fbfaf7;
+  --color-ink: #1f1d1a;
+  --color-ink-soft: #5f5a52;
+  --color-line: #d5cfc4;
+  --color-accent: #9b3b2b;
+
+  /* Type: system fonts only, so nothing extra to download. */
+  --font-serif: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif;
+  --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+
+  /* Layout */
+  --container: 76rem;
+  --gutter: clamp(1.25rem, 4vw, 3rem);
+  --section-gap: clamp(4rem, 9vw, 7rem);
+
+  /* Shadows: how a frame hangs on the wall, at rest and when lifted. */
+  --shadow-hang:
+    0 1px 1px rgb(0 0 0 / 0.08),
+    0 12px 22px -10px rgb(45 30 15 / 0.35),
+    0 32px 48px -28px rgb(45 30 15 / 0.4);
+  --shadow-hang-lifted:
+    0 2px 2px rgb(0 0 0 / 0.06),
+    0 22px 34px -12px rgb(45 30 15 / 0.38),
+    0 48px 70px -30px rgb(45 30 15 / 0.45);
+  --shadow-card:
+    0 1px 2px rgb(0 0 0 / 0.08),
+    0 10px 24px -14px rgb(45 30 15 / 0.3);
+
+  --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+}

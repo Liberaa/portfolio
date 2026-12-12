@@ -1,0 +1,67 @@
+/* ---------- Intro ---------- */
+
+.intro {
+  padding-block: clamp(3.5rem, 10vw, 7.5rem) clamp(3rem, 7vw, 5rem);
+}
+
+.intro__title {
+  margin-top: 1rem;
+  font-size: clamp(3rem, 9vw, 6.5rem);
+  line-height: 1;
+  letter-spacing: -0.02em;
+}
+
+.intro__role {
+  display: block;
+  margin-top: 0.6em;
+  font-size: 0.4em;
+  font-style: italic;
+  letter-spacing: 0;
+  color: var(--color-ink-soft);
+}
+
+.intro__text {
+  max-width: 36rem;
+  margin-top: 1.75rem;
+  font-size: 1.125rem;
+  line-height: 1.7;
+  color: var(--color-ink-soft);
+}
+
+/* ---------- Gallery wall ---------- */
+
+.gallery__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.5rem 2rem;
+  margin-bottom: 1.5rem;
+  padding-top: 2rem;
+  border-top: 1px solid var(--color-line);
+}
+
+.gallery__title {
+  font-size: clamp(1.75rem, 3vw, 2.25rem);
+}
+
+.gallery__count {
+  font-family: var(--font-serif);
+  font-style: italic;
+  color: var(--color-ink-soft);
+}
+
+.gallery__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 19rem), 1fr));
+  gap: clamp(3.5rem, 7vw, 5.5rem) clamp(2rem, 4vw, 3.5rem);
+  padding-top: clamp(2.5rem, 5vw, 3.5rem);
+}
+
+.gallery__empty {
+  padding-block: 4rem;
+  font-family: var(--font-serif);
+  font-size: 1.25rem;
+  font-style: italic;
+  color: var(--color-ink-soft);
+}

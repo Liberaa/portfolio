@@ -1,0 +1,76 @@
+/**
+ * Renders a page: fills src/views/pages/<page>.html, then wraps it in layout.html.
+ *
+ * Templates are plain HTML with {{ placeholders }}. A placeholder is filled from
+ * `data`: plain text is escaped, and markup built with the `html` helper is
+ * inserted as markup. A placeholder with no matching value throws an error,
+ * so typos show up immediately during development.
+ */
+const fs = require('fs')
+const path = require('path')
+
+const config = require('../config')
+const { toHtml, trusted, html } = require('../utils/html')
+const { getSite } = require('../services/siteService')
+const siteHeader = require('./components/header')
+const siteFooter = require('./components/footer')
+
+const PLACEHOLDER = /\{\{\s*(\w+)\s*\}\}/g
+const templateCache = new Map()
+
+function readTemplate(relativePath) {
+  if (config.isProduction && templateCache.has(relativePath)) {
+    return templateCache.get(relativePath)
+  }
+  const template = fs.readFileSync(path.join(config.paths.views, relativePath), 'utf8')
+  templateCache.set(relativePath, template)
+  return template
+}
+
+function fill(template, data, templateName) {
+  return template.replace(PLACEHOLDER, (match, key) => {
+    if (!Object.hasOwn(data, key)) {
+      throw new Error(`Template "${templateName}" uses {{ ${key} }} but no value was provided.`)
+    }
+    return toHtml(data[key])
+  })
+}
+
+/**
+ * @param {import('express').Response} res
+ * @param {string} page         File name in views/pages, without ".html".
+ * @param {object} [options]
+ * @param {string} [options.title]        Page title; the site name is added after it.
+ * @param {string} [options.description]  Meta description; defaults to site.json "description".
+ * @param {string} [options.nav]          Which nav item is current: "work" | "about".
+ * @param {string[]} [options.scripts]    Browser scripts to load, e.g. ["/js/lightbox.js"].
+ * @param {number} [options.status]       HTTP status, default 200.
+ * @param {object} [options.data]         Values for the page's {{ placeholders }}.
+ */
+function renderPage(res, page, options = {}) {
+  const { title, description, nav = null, scripts = [], status = 200, data = {} } = options
+  const site = getSite()
+
+  const content = fill(readTemplate(`pages/${page}.html`), data, `pages/${page}.html`)
+
+  const defaultTitle = site.role ? `${site.name} — ${site.role}` : site.name
+  const documentTitle = title ? `${title} — ${site.name}` : defaultTitle
+
+  const document = fill(
+    readTemplate('layout.html'),
+    {
+      title: documentTitle,
+      description: description || site.description,
+      scripts: scripts.map((src) => html`<script src="${src}" defer></script>`),
+      bodyClass: `page-${page}`,
+      header: siteHeader(site, nav),
+      content: trusted(content),
+      footer: siteFooter(site),
+    },
+    'layout.html',
+  )
+
+  res.status(status).type('html').send(document)
+}
+
+module.exports = { renderPage }

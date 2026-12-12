@@ -1,0 +1,11 @@
+{
+  "name": "Lukas",
+  "role": "Developer & designer",
+  "intro": "I build websites, games and visual experiments. This is a collection of things I have made. Step up to any piece to see the story behind it.",
+  "description": "Portfolio of Lukas: a gallery of web, design and game projects.",
+  "email": "hello@example.com",
+  "social": [
+    { "label": "GitHub", "url": "https://github.com/your-username" },
+    { "label": "LinkedIn", "url": "https://www.linkedin.com/in/your-profile" }
+  ]
+}

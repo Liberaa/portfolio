@@ -1,0 +1,18 @@
+{
+  "title": "Pixel Garden",
+  "year": 2024,
+  "category": "Generative",
+  "summary": "Pixel flowers that grow from the time of day.",
+  "role": "Creative coding",
+  "tools": ["JavaScript", "SVG"],
+  "cover": {
+    "src": "cover.svg",
+    "alt": "Five blocky pixel flowers in pink, blue, white, red and purple against a dark green background"
+  },
+  "description": [
+    "Pixel Garden plants a new flower every hour. Its height, colour and position come from the current time, so the garden is different every time you visit.",
+    "The project was an exercise in doing a lot with very little: every flower is made from seven squares."
+  ],
+  "links": [],
+  "order": 5
+}

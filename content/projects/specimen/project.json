@@ -1,0 +1,18 @@
+{
+  "title": "Specimen",
+  "year": 2023,
+  "category": "Design",
+  "summary": "A type specimen website for a variable serif font.",
+  "role": "Design & front-end",
+  "tools": ["HTML", "CSS", "Variable fonts"],
+  "cover": {
+    "src": "cover.svg",
+    "alt": "Large cream serif letters Aa and an ampersand on a red background, above the alphabet"
+  },
+  "description": [
+    "Specimen is a one-page website that shows off a typeface the way printed specimen books used to: big letters, small letters and every character in between.",
+    "Sliders let visitors change the weight and width of the font live, which made it a good first project for learning how variable fonts work in CSS."
+  ],
+  "links": [],
+  "order": 6
+}

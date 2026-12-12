@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="800" viewBox="0 0 1200 800">
+  <rect width="1200" height="800" fill="#f6f3ec"/>
+  <rect width="1200" height="64" fill="#1d4659"/>
+  <circle cx="44" cy="32" r="12" fill="#e07a4f"/>
+  <rect x="72" y="24" width="160" height="16" rx="8" fill="#9cb8c4"/>
+
+  <g font-family="Georgia, serif">
+    <rect x="40" y="104" width="360" height="200" rx="12" fill="#fff" stroke="#e2dccf"/>
+    <text x="68" y="150" font-size="22" fill="#5f5a52">Next high tide</text>
+    <text x="66" y="250" font-size="76" fill="#1d4659">14:32</text>
+
+    <rect x="420" y="104" width="360" height="200" rx="12" fill="#fff" stroke="#e2dccf"/>
+    <text x="448" y="150" font-size="22" fill="#5f5a52">Water level</text>
+    <text x="446" y="250" font-size="76" fill="#336b82">1.8 m</text>
+
+    <rect x="800" y="104" width="360" height="200" rx="12" fill="#fff" stroke="#e2dccf"/>
+    <text x="828" y="150" font-size="22" fill="#5f5a52">Wind</text>
+    <text x="826" y="250" font-size="76" fill="#e07a4f">6 m/s</text>
+
+    <rect x="40" y="328" width="1120" height="432" rx="12" fill="#fff" stroke="#e2dccf"/>
+    <text x="68" y="376" font-size="22" fill="#5f5a52">Tide, next 48 hours</text>
+  </g>
+
+  <path d="M80 560 C200 420 320 420 440 560 S680 700 800 560 S1040 420 1120 520 V720 H80 Z" fill="#9cb8c4" opacity="0.35"/>
+  <path d="M80 560 C200 420 320 420 440 560 S680 700 800 560 S1040 420 1120 520" fill="none" stroke="#336b82" stroke-width="5"/>
+  <line x1="80" y1="720" x2="1120" y2="720" stroke="#e2dccf" stroke-width="2"/>
+  <circle cx="320" cy="455" r="9" fill="#e07a4f"/>
+</svg>

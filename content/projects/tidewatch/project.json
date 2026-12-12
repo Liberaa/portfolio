@@ -1,0 +1,23 @@
+{
+  "title": "Tidewatch",
+  "year": 2026,
+  "category": "Web",
+  "summary": "A calm dashboard for tide times, water levels and wind.",
+  "role": "Design & development",
+  "tools": ["Node.js", "Express", "JavaScript", "CSS"],
+  "cover": {
+    "src": "cover.svg",
+    "alt": "Layered blue waves under an orange sun"
+  },
+  "description": [
+    "Tidewatch shows when the next high and low tide arrive, together with the water level and wind, on one quiet screen.",
+    "The server fetches forecast data, caches it, and sends the browser a small, ready-to-draw summary, so the page stays fast even on a weak mobile connection.",
+    "The hardest part was the tide curve: drawing a smooth line through irregular measurements without making the forecast look more certain than it is."
+  ],
+  "images": [
+    { "src": "dashboard.svg", "alt": "Dashboard with tide time, water level, wind and a 48-hour tide chart", "caption": "The desktop dashboard" },
+    { "src": "mobile.svg", "alt": "Phone screen showing the current water level", "caption": "The mobile view, built first" }
+  ],
+  "links": [],
+  "order": 1
+}
