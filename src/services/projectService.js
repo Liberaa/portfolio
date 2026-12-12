@@ -41,16 +41,17 @@ async function getProject(slug) {
     project: projects[index],
     previous: projects[index - 1] || null,
     following: projects[index + 1] || null,
+    total: projects.length,
   }
 }
 
-/** Unique categories across projects, alphabetical: [{ key, label }]. */
+/** Unique categories across projects, alphabetical: [{ key, label, count }]. */
 function getCategories(projects) {
   const byKey = new Map()
   for (const project of projects) {
-    if (!byKey.has(project.categoryKey)) {
-      byKey.set(project.categoryKey, { key: project.categoryKey, label: project.category })
-    }
+    const category = byKey.get(project.categoryKey)
+    if (category) category.count += 1
+    else byKey.set(project.categoryKey, { key: project.categoryKey, label: project.category, count: 1 })
   }
   return [...byKey.values()].sort((a, b) => a.label.localeCompare(b.label))
 }

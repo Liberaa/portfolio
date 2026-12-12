@@ -4,6 +4,9 @@ A gallery-style portfolio website. Every project hangs on the wall as a framed
 work with a museum label; clicking one opens it right there on top of the
 gallery, without leaving the page.
 
+Light mode is the gallery by day. Dark mode is the gallery at night: the walls
+go dark and every work hangs under its own spotlight.
+
 Built with **Node.js**, **Express**, plain **HTML** and **CSS**, and a little
 browser JavaScript. No build step, no framework.
 
@@ -30,11 +33,18 @@ npm run dev      # http://localhost:3000, restarts when server code changes
 ├── public/                   Files sent to the browser as-is
 │   ├── css/
 │   │   ├── main.css          Imports all the files below, in order
-│   │   ├── base/             Reset, design tokens (colours, fonts), typography
-│   │   ├── layout/           Header, footer, page container
-│   │   ├── components/       Frame, labels, buttons, filters, viewer, lightbox
+│   │   ├── base/             Fonts, reset, design tokens (both themes), typography
+│   │   ├── layout/           Header, footer, page container, wall texture
+│   │   ├── components/       Frame, labels, buttons, filters, theme switch,
+│   │   │                     viewer, lightbox, cursor, view transitions
 │   │   └── pages/            Styles for one page each
-│   ├── js/                   Gallery filter, project viewer, image lightbox
+│   ├── js/
+│   │   ├── theme.js          Light / dark switch (every page)
+│   │   ├── gallery-filter.js Category buttons
+│   │   ├── gallery-effects.js 3D tilt, glass glare and the "View" cursor
+│   │   ├── project-viewer.js Opens projects in place, frame flies in and out
+│   │   └── lightbox.js       Full-screen detail images
+│   ├── fonts/                Fraunces (self-hosted, SIL Open Font License)
 │   └── images/               Favicon and other site images
 └── src/                      The server
     ├── app.js                Express setup: security headers, static files, routes
@@ -83,18 +93,30 @@ printed in the terminal. The rest of the site keeps working.
 ## Making it yours
 
 - **Name, intro, contact:** `content/site.json`
+- **Portrait on the About page:** put a photo in `public/images/` and add
+  `"portrait": { "src": "/images/me.jpg", "alt": "Portrait of …" }` to `site.json`
 - **About page text:** `src/views/pages/about.html`
-- **Colours and fonts:** `public/css/base/variables.css`
+- **Colours and fonts:** `public/css/base/variables.css`. Every colour is
+  written as `light-dark(<day>, <night>)`, so each one has a value for both themes.
 
-## How projects open "in place"
+## How it works
 
-The gallery page loads `public/js/project-viewer.js`. When a framed work is
-clicked, it fetches that project's page, takes out the project content and
-shows it in a panel over the gallery. The address bar changes to
-`/projects/<name>`, so the link can be shared, and the browser's back button
-closes the panel again. Opening a project URL directly (from a shared link or
-Google) shows the full project page, which also keeps the site working without
-JavaScript.
+**Light and dark mode.** The site follows the visitor's system setting until
+they use the switch. Their choice is stored in a `theme` cookie, so the server
+renders the right theme straight away (no white flash). The switch is a real
+form (`POST /theme`), so it also works without JavaScript; with JavaScript, the
+new theme is revealed as a circle of light growing out of the switch.
+
+**Projects open in place.** When a framed work is clicked, `project-viewer.js`
+fetches that project's page and shows its content in a panel over the gallery,
+while the frame flies off the wall into the panel (and back to its spot on
+close). The address bar changes to `/projects/<name>`, so the link can be
+shared, and the browser's back button closes the panel. Opening a project URL
+directly (from a shared link or Google) shows the full project page.
+
+**Progressive enhancement.** The animations use View Transitions and
+scroll-driven animations. Browsers without them get the same site with simpler
+motion, and visitors who prefer reduced motion get no animation at all.
 
 ## Deploying
 

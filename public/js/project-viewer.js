@@ -3,8 +3,11 @@
  *
  * Clicking a framed work fetches its page (/projects/<slug>), takes the
  * <article class="project"> out of it and shows it in a <dialog>. The address
- * bar changes to the project's URL so it can be shared or bookmarked, and the
- * browser's back button closes the viewer again.
+ * bar changes to the project's URL so it can be shared, and the browser's back
+ * button closes the viewer again.
+ *
+ * With View Transitions, the clicked frame flies off the wall into the viewer,
+ * and back to its spot when the viewer closes.
  *
  * Without JavaScript (or if loading fails) the links simply open the
  * standalone project page, so nothing breaks.
@@ -13,13 +16,16 @@
   const gallery = document.querySelector('.gallery__grid')
   if (!gallery || typeof HTMLDialogElement !== 'function' || !('fetch' in window)) return
 
+  const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)')
+  const canAnimate = () => Boolean(document.startViewTransition) && !reduceMotion.matches
+
   const viewer = document.createElement('dialog')
   viewer.className = 'viewer'
   viewer.setAttribute('aria-label', 'Project')
   viewer.innerHTML = `
     <div class="viewer__bar">
       <div class="container viewer__bar-inner">
-        <span class="viewer__label">The collection</span>
+        <span class="viewer__position">The collection</span>
         <button class="viewer__close" type="button">Close <span aria-hidden="true">✕</span></button>
       </div>
     </div>
@@ -28,56 +34,202 @@
   document.body.append(viewer)
 
   const content = viewer.querySelector('.viewer__content')
+  const position = viewer.querySelector('.viewer__position')
   const galleryTitle = document.title
-  let request = null
+  const pages = new Map()
+  let busy = false
 
-  function isPlainClick(event) {
-    return event.button === 0 && !event.metaKey && !event.ctrlKey && !event.shiftKey && !event.altKey
+  /* ---------- Loading ---------- */
+
+  function fetchPage(url) {
+    if (!pages.has(url)) {
+      const request = fetch(url).then((response) => {
+        if (!response.ok) throw new Error(`HTTP ${response.status}`)
+        return response.text()
+      })
+      request.catch(() => pages.delete(url))
+      pages.set(url, request)
+    }
+    return pages.get(url)
   }
 
-  async function showProject(url, historyMode) {
-    request?.abort()
-    request = new AbortController()
-    viewer.classList.add('is-loading')
-    if (!viewer.open) {
-      content.replaceChildren()
-      viewer.showModal()
-    }
+  async function loadProject(url) {
+    const page = new DOMParser().parseFromString(await fetchPage(url), 'text/html')
+    const article = page.querySelector('.project')
+    if (!article) throw new Error('No project on that page')
+    return { article: document.adoptNode(article), title: page.title }
+  }
+
+  /* ---------- Helpers ---------- */
+
+  const isPlainClick = (event) =>
+    event.button === 0 && !event.metaKey && !event.ctrlKey && !event.shiftKey && !event.altKey
+
+  const slugFromUrl = (url) => new URL(url, location.href).pathname.split('/').filter(Boolean).pop()
+
+  const cardFor = (slug) =>
+    slug ? gallery.querySelector(`.artwork[data-slug="${CSS.escape(slug)}"]:not([hidden])`) : null
+
+  const exhibitFrame = () => content.querySelector('.exhibit .frame')
+
+  function inView(element) {
+    if (!element) return false
+    const box = element.getBoundingClientRect()
+    return box.width > 0 && box.bottom > 0 && box.top < innerHeight
+  }
+
+  function nameFor(element, name) {
+    if (element) element.style.viewTransitionName = name
+  }
+
+  /** Drop the hover tilt instantly, so the frame takes off from a calm position. */
+  function settle(frame) {
+    frame.style.transition = 'none'
+    frame.style.removeProperty('--rx')
+    frame.style.removeProperty('--ry')
+    frame.getBoundingClientRect()
+    frame.style.transition = ''
+  }
+
+  /** Wait (briefly) for an image to be ready, so the transition never shows an empty frame. */
+  async function decoded(image) {
+    if (!image) return
+    await Promise.race([image.decode().catch(() => {}), new Promise((resolve) => setTimeout(resolve, 1500))])
+  }
+
+  function show({ article, title }) {
+    content.replaceChildren(article)
+    document.title = title
+    position.textContent = article.dataset.position || 'The collection'
+    viewer.scrollTop = 0
+  }
+
+  function focusTitle() {
+    const heading = content.querySelector('h1')
+    if (!heading) return
+    heading.tabIndex = -1
+    heading.focus({ preventScroll: true })
+  }
+
+  function updateHistory(url, mode) {
+    if (mode === 'push') history.pushState({ project: url }, '', url)
+    else if (mode === 'replace') history.replaceState({ project: url }, '', url)
+  }
+
+  /* ---------- Open & close ---------- */
+
+  async function open(url, { card = null, mode = 'push' } = {}) {
+    if (busy) return
+    busy = true
 
     try {
-      const response = await fetch(url, { signal: request.signal })
-      if (!response.ok) throw new Error(`HTTP ${response.status}`)
-
-      const page = new DOMParser().parseFromString(await response.text(), 'text/html')
-      const article = page.querySelector('.project')
-      if (!article) throw new Error('No project on that page')
-
-      content.replaceChildren(document.adoptNode(article))
-      document.title = page.title
-      if (historyMode === 'push') history.pushState({ project: url }, '', url)
-      if (historyMode === 'replace') history.replaceState({ project: url }, '', url)
-
-      viewer.scrollTo(0, 0)
-      const heading = content.querySelector('h1')
-      if (heading) {
-        heading.tabIndex = -1
-        heading.focus({ preventScroll: true })
+      let project
+      try {
+        project = await loadProject(url)
+      } catch {
+        window.location.href = url // Fall back to the normal project page.
+        return
       }
-    } catch (error) {
-      if (error.name === 'AbortError') return
-      window.location.href = url // Fall back to the normal project page.
+
+      const opening = !viewer.open
+      const update = () => {
+        show(project)
+        if (opening) viewer.showModal()
+        updateHistory(url, mode)
+      }
+
+      if (!canAnimate()) {
+        if (opening) viewer.classList.add('is-entering')
+        update()
+        focusTitle()
+        return
+      }
+
+      const frame = card?.querySelector('.frame')
+      const morph = opening && inView(frame)
+      if (morph) {
+        settle(frame)
+        nameFor(frame, 'artwork')
+      }
+      if (opening) nameFor(viewer, 'viewer')
+
+      const transition = document.startViewTransition(async () => {
+        update()
+        if (morph) {
+          nameFor(frame, '')
+          const target = exhibitFrame()
+          nameFor(target, 'artwork')
+          await decoded(target?.querySelector('img'))
+        }
+      })
+
+      await transition.finished.catch(() => {})
+      nameFor(frame, '')
+      nameFor(exhibitFrame(), '')
+      nameFor(viewer, '')
+      focusTitle()
     } finally {
-      viewer.classList.remove('is-loading')
+      busy = false
     }
   }
 
-  // Open a work from the gallery wall.
+  async function close() {
+    if (!viewer.open || busy) return
+    busy = true
+
+    // Return keyboard focus to the work that was on view (it may differ from the one clicked).
+    const card = cardFor(content.querySelector('.project')?.dataset.slug)
+    const returnFocus = () => card?.querySelector('.artwork__link')?.focus({ preventScroll: true })
+
+    try {
+      if (!canAnimate()) {
+        viewer.close()
+        returnFocus()
+        return
+      }
+
+      const frame = card?.querySelector('.frame')
+      const exhibit = exhibitFrame()
+      const morph = Boolean(frame) && inView(exhibit)
+
+      if (morph) nameFor(exhibit, 'artwork')
+      nameFor(viewer, 'viewer')
+
+      const transition = document.startViewTransition(() => {
+        viewer.close()
+        nameFor(exhibit, '')
+        nameFor(viewer, '')
+        if (morph) {
+          // Bring the work's spot on the wall into view, so it can fly home.
+          if (!inView(frame)) frame.scrollIntoView({ block: 'center', behavior: 'instant' })
+          nameFor(frame, 'artwork')
+        }
+      })
+
+      await transition.finished.catch(() => {})
+      nameFor(frame, '')
+      returnFocus()
+    } finally {
+      busy = false
+    }
+  }
+
+  /* ---------- Events ---------- */
+
   gallery.addEventListener('click', (event) => {
     const link = event.target.closest('a.artwork__link')
     if (!link || !isPlainClick(event)) return
     event.preventDefault()
-    showProject(link.href, 'push')
+    open(link.href, { card: link.closest('.artwork'), mode: 'push' })
   })
+
+  // Start loading a project as soon as the pointer or keyboard focus reaches it.
+  const prefetch = (event) => {
+    const link = event.target.closest?.('.artwork')?.querySelector('.artwork__link')
+    if (link) fetchPage(link.href).catch(() => {})
+  }
+  gallery.addEventListener('pointerover', prefetch)
+  gallery.addEventListener('focusin', prefetch)
 
   // Links inside the viewer: "back" closes it, previous/next swap the project in place.
   content.addEventListener('click', (event) => {
@@ -86,14 +238,20 @@
 
     if (link.matches('.back-link')) {
       event.preventDefault()
-      viewer.close()
+      close()
     } else if (link.matches('.adjacent__link')) {
       event.preventDefault()
-      showProject(link.href, 'replace')
+      open(link.href, { mode: 'replace' })
     }
   })
 
-  viewer.querySelector('.viewer__close').addEventListener('click', () => viewer.close())
+  viewer.querySelector('.viewer__close').addEventListener('click', close)
+
+  // Esc: close with the animation instead of instantly.
+  viewer.addEventListener('cancel', (event) => {
+    event.preventDefault()
+    close()
+  })
 
   // Clicking the dimmed gallery around the panel closes it.
   viewer.addEventListener('click', (event) => {
@@ -102,20 +260,25 @@
     const inside =
       event.clientX >= box.left && event.clientX <= box.right &&
       event.clientY >= box.top && event.clientY <= box.bottom
-    if (!inside) viewer.close()
+    if (!inside) close()
   })
 
-  // Closed by button, Esc or backdrop: step the address bar back to the gallery.
+  viewer.addEventListener('animationend', () => viewer.classList.remove('is-entering'))
+
+  // However it was closed, step the address bar back to the gallery.
   viewer.addEventListener('close', () => {
-    request?.abort()
     document.title = galleryTitle
     if (history.state?.project) history.back()
   })
 
   // Browser back / forward buttons.
   window.addEventListener('popstate', (event) => {
-    const project = event.state?.project
-    if (project) showProject(project, null)
-    else if (viewer.open) viewer.close()
+    const url = event.state?.project
+    if (url) {
+      open(url, { card: viewer.open ? null : cardFor(slugFromUrl(url)), mode: null })
+    } else if (viewer.open) {
+      if (busy) viewer.close()
+      else close()
+    }
   })
 })()

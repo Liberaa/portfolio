@@ -1,0 +1,29 @@
+/* The round "View" label that follows the pointer over works (gallery-effects.js). */
+
+.cursor-label {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 60;
+  display: grid;
+  place-items: center;
+  width: 5.5rem;
+  height: 5.5rem;
+  margin: -2.75rem 0 0 -2.75rem;
+  border-radius: 50%;
+  background: var(--color-ink);
+  color: var(--color-on-ink);
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  pointer-events: none;
+  opacity: 0;
+  scale: 0.2;
+  transition: opacity 0.3s, scale 0.5s var(--ease-out);
+}
+
+.cursor-label.is-active {
+  opacity: 1;
+  scale: 1;
+}

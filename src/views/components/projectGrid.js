@@ -1,11 +1,15 @@
 const { html } = require('../../utils/html')
 
-/** One framed artwork on the gallery wall, with its museum-style label. */
+/**
+ * One framed artwork on the gallery wall, with its museum-style label.
+ * The lamp is the spotlight that hangs above it (visible in dark mode).
+ */
 function projectCard(project, index) {
   const meta = [project.category, project.year].filter(Boolean).join(', ')
 
   return html`
-  <li class="artwork" data-category="${project.categoryKey}">
+  <li class="artwork" data-category="${project.categoryKey}" data-slug="${project.slug}">
+    <span class="artwork__lamp" aria-hidden="true"></span>
     <div class="frame frame--${project.frame}">
       <div class="frame__mat">
         <img class="frame__image" src="${project.cover.src}" alt="${project.cover.alt}"

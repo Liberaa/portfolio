@@ -1,55 +1,68 @@
 /*
  * Museum-style labels.
  * .placard     small label under each artwork in the gallery
- * .wall-label  larger card with details (project page, contact)
+ * .wall-label  larger card with details (project page, about page)
  * .label-list  term / value rows used inside a wall label
  */
 
 .placard {
-  width: min(100%, 22rem);
-  padding: 0.95rem 1.15rem 1.05rem;
-  background: var(--color-paper);
+  width: min(100%, 23rem);
+  padding: 1rem 1.2rem 1.1rem;
+  border-top: 2px solid var(--color-accent);
+  background: var(--color-surface);
   box-shadow: var(--shadow-card);
+  /*
+   * Never give the placard a transform, translate or position: it would
+   * become the anchor of the title link's stretched ::after, and the
+   * frame above would stop being clickable.
+   */
 }
 
 .placard__number {
-  font-size: 0.7rem;
+  font-size: 0.68rem;
   font-weight: 600;
-  letter-spacing: 0.16em;
+  letter-spacing: 0.18em;
   text-transform: uppercase;
   color: var(--color-accent);
+  font-variant-numeric: tabular-nums;
 }
 
 .placard__title {
-  margin-top: 0.35rem;
-  font-size: 1.4rem;
-  line-height: 1.2;
+  margin-top: 0.4rem;
+  font-size: 1.5rem;
+  font-weight: 400;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
 }
 
 .placard__meta {
   margin-top: 0.2rem;
   font-family: var(--font-serif);
-  font-size: 0.95rem;
+  font-size: 0.98rem;
   font-style: italic;
   color: var(--color-ink-soft);
 }
 
 .placard__summary {
-  margin-top: 0.6rem;
+  margin-top: 0.7rem;
+  padding-top: 0.7rem;
+  border-top: 1px solid var(--color-line);
   font-size: 0.88rem;
-  line-height: 1.5;
+  line-height: 1.55;
   color: var(--color-ink-soft);
 }
 
 .wall-label {
-  padding: clamp(1.25rem, 3vw, 1.75rem);
-  background: var(--color-paper);
+  padding: clamp(1.4rem, 3vw, 2rem);
+  border-top: 2px solid var(--color-accent);
+  background: var(--color-surface);
   box-shadow: var(--shadow-card);
 }
 
 .wall-label__title {
-  margin-bottom: 0.5rem;
-  font-size: 1.5rem;
+  margin-bottom: 1rem;
+  font-size: 1.6rem;
+  font-weight: 350;
 }
 
 .wall-label__links {
@@ -59,7 +72,7 @@
 }
 
 .label-list > div {
-  padding-block: 0.8rem;
+  padding-block: 0.85rem;
   border-bottom: 1px solid var(--color-line);
 }
 
@@ -68,15 +81,15 @@
 }
 
 .label-list dt {
-  font-size: 0.7rem;
+  font-size: 0.68rem;
   font-weight: 600;
-  letter-spacing: 0.14em;
+  letter-spacing: 0.16em;
   text-transform: uppercase;
   color: var(--color-ink-soft);
 }
 
 .label-list dd {
-  margin: 0.2rem 0 0;
+  margin: 0.25rem 0 0;
   overflow-wrap: anywhere;
 }
 
@@ -84,11 +97,11 @@
   display: flex;
   flex-wrap: wrap;
   gap: 0.4rem;
-  margin-top: 0.4rem;
+  margin-top: 0.45rem;
 }
 
 .tag-list li {
-  padding: 0.15rem 0.65rem;
+  padding: 0.2rem 0.7rem;
   border: 1px solid var(--color-line);
   border-radius: 999px;
   font-size: 0.8rem;

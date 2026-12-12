@@ -1,5 +1,6 @@
 /**
  * A single project page: /projects/:slug
+ * The same page is also loaded into the gallery's project viewer.
  */
 const { html } = require('../utils/html')
 const { renderPage } = require('../views/render')
@@ -10,7 +11,8 @@ async function show(req, res, next) {
   const entry = await projectService.getProject(req.params.slug)
   if (!entry) return next() // Unknown project → 404 page.
 
-  const { project, previous, following } = entry
+  const { project, previous, following, total } = entry
+  const totalText = String(total).padStart(2, '0')
 
   renderPage(res, 'project', {
     title: project.title,
@@ -18,8 +20,10 @@ async function show(req, res, next) {
     nav: 'work',
     scripts: project.images.length ? ['/js/lightbox.js'] : [],
     data: {
+      slug: project.slug,
+      position: `No. ${project.number} / ${totalText}`,
       number: project.number,
-      category: project.category,
+      eyebrow: [`No. ${project.number}`, project.category, project.year].filter(Boolean).join(' · '),
       projectTitle: project.title,
       summary: project.summary ? html`<p class="project__summary">${project.summary}</p>` : '',
       exhibit: details.exhibit(project),

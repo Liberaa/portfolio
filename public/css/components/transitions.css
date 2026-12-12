@@ -1,0 +1,91 @@
+/*
+ * View Transitions choreography (browsers without support simply skip these).
+ *
+ * artwork   the clicked frame flies from the wall into the viewer and back
+ * viewer    the project panel rises in / sinks out
+ * root      the theme switch reveals the new theme in a growing circle
+ * filtering works rearrange when a category filter is chosen
+ */
+
+::view-transition-group(*) {
+  animation-duration: 0.6s;
+  animation-timing-function: var(--ease-out);
+}
+
+::view-transition-group(artwork) {
+  z-index: 10;
+  animation-duration: 0.85s;
+}
+
+/* Swap the small and large snapshots early, so the work flies as one clean picture. */
+::view-transition-old(artwork) {
+  animation: vt-fade-out 0.25s var(--ease) both;
+}
+
+::view-transition-new(artwork) {
+  animation: vt-fade-in 0.25s var(--ease) both;
+}
+
+::view-transition-new(viewer):only-child {
+  animation: vt-viewer-in 0.7s var(--ease-out) both;
+}
+
+::view-transition-old(viewer):only-child {
+  animation: vt-viewer-out 0.5s var(--ease) both;
+}
+
+/* Theme switch: no crossfade, the new theme is revealed by a clip-path circle (theme.js). */
+html.is-theme-switching::view-transition-old(root),
+html.is-theme-switching::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+/* Filtering: works that appear pop in, works that leave fade away. */
+html.is-filtering::view-transition-new(*):only-child {
+  animation: vt-pop-in 0.55s var(--ease-out) both;
+}
+
+html.is-filtering::view-transition-old(*):only-child {
+  animation: vt-pop-out 0.3s var(--ease) both;
+}
+
+@keyframes vt-fade-in {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes vt-fade-out {
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes vt-viewer-in {
+  from {
+    opacity: 0;
+    translate: 0 8vh;
+  }
+}
+
+@keyframes vt-viewer-out {
+  to {
+    opacity: 0;
+    translate: 0 6vh;
+  }
+}
+
+@keyframes vt-pop-in {
+  from {
+    opacity: 0;
+    scale: 0.9;
+  }
+}
+
+@keyframes vt-pop-out {
+  to {
+    opacity: 0;
+    scale: 0.92;
+  }
+}

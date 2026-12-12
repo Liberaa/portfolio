@@ -1,17 +1,25 @@
-<section class="intro container">
-  <p class="eyebrow">{{ eyebrow }}</p>
-  <h1 class="intro__title">
-    {{ name }}
-    <span class="intro__role">{{ role }}</span>
-  </h1>
-  <p class="intro__text">{{ intro }}</p>
+<section class="hero container">
+  <p class="hero__eyebrow eyebrow"><span class="hero__dot" aria-hidden="true"></span>{{ eyebrow }}</p>
+
+  <h1 class="hero__name">{{ name }}</h1>
+
+  <div class="hero__details">
+    <p class="hero__role">{{ role }}</p>
+    <p class="hero__intro">{{ intro }}</p>
+    {{ facts }}
+  </div>
+
+  <a class="hero__cue" href="#collection">
+    <span>Enter the collection</span>
+    <span class="hero__cue-line" aria-hidden="true"></span>
+  </a>
 </section>
 
-<section class="gallery container" aria-labelledby="gallery-heading">
-  <div class="gallery__head">
-    <h2 id="gallery-heading" class="gallery__title">The collection</h2>
+<section class="gallery container" id="collection" aria-labelledby="gallery-heading">
+  <header class="gallery__head">
+    <h2 id="gallery-heading" class="gallery__title">The collection <sup class="gallery__total">{{ total }}</sup></h2>
+    {{ filters }}
     <p class="gallery__count" data-filter-status aria-live="polite">{{ count }}</p>
-  </div>
-  {{ filters }}
+  </header>
   {{ gallery }}
 </section>

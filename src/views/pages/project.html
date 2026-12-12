@@ -1,7 +1,8 @@
-<article class="project">
+<article class="project" data-slug="{{ slug }}" data-position="{{ position }}">
   <header class="project__header container">
     <a class="back-link" href="/"><span aria-hidden="true">←</span> Back to the collection</a>
-    <p class="eyebrow">No. {{ number }} · {{ category }}</p>
+    <span class="project__numeral" aria-hidden="true">{{ number }}</span>
+    <p class="eyebrow">{{ eyebrow }}</p>
     <h1 class="project__title">{{ projectTitle }}</h1>
     {{ summary }}
   </header>

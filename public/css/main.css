@@ -2,6 +2,7 @@
  * Entry stylesheet. Imports every partial in cascade order:
  * base → layout → components → pages.
  */
+@import url("base/fonts.css");
 @import url("base/reset.css");
 @import url("base/variables.css");
 @import url("base/typography.css");
@@ -9,11 +10,14 @@
 @import url("layout/site.css");
 
 @import url("components/button.css");
+@import url("components/theme-toggle.css");
 @import url("components/frame.css");
 @import url("components/label.css");
 @import url("components/filters.css");
 @import url("components/viewer.css");
 @import url("components/lightbox.css");
+@import url("components/cursor.css");
+@import url("components/transitions.css");
 
 @import url("pages/home.css");
 @import url("pages/project.css");

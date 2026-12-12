@@ -5,24 +5,33 @@
 }
 
 .filters__button {
-  padding: 0.45rem 1rem;
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.5rem;
+  padding: 0.55rem 1.05rem;
   border: 1px solid var(--color-line);
   border-radius: 999px;
-  background: transparent;
-  font-size: 0.75rem;
-  font-weight: 500;
-  letter-spacing: 0.1em;
+  background: color-mix(in srgb, var(--color-surface) 60%, transparent);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
   text-transform: uppercase;
   cursor: pointer;
-  transition: background 0.2s, color 0.2s, border-color 0.2s;
+  transition: background 0.3s, color 0.3s, border-color 0.3s;
 }
 
 .filters__button:hover {
   border-color: var(--color-ink);
 }
 
+.filters__count {
+  font-size: 0.65rem;
+  font-variant-numeric: tabular-nums;
+  opacity: 0.55;
+}
+
 .filters__button[aria-pressed="true"] {
   border-color: var(--color-ink);
   background: var(--color-ink);
-  color: var(--color-paper);
+  color: var(--color-on-ink);
 }

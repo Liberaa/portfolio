@@ -12,6 +12,7 @@ const path = require('path')
 const config = require('../config')
 const { toHtml, trusted, html } = require('../utils/html')
 const { getSite } = require('../services/siteService')
+const { getTheme } = require('../utils/theme')
 const siteHeader = require('./components/header')
 const siteFooter = require('./components/footer')
 
@@ -59,6 +60,7 @@ function renderPage(res, page, options = {}) {
   const document = fill(
     readTemplate('layout.html'),
     {
+      theme: getTheme(res.req),
       title: documentTitle,
       description: description || site.description,
       scripts: scripts.map((src) => html`<script src="${src}" defer></script>`),
@@ -70,6 +72,8 @@ function renderPage(res, page, options = {}) {
     'layout.html',
   )
 
+  // The page depends on the theme cookie, so caches must not mix themes.
+  res.vary('Cookie')
   res.status(status).type('html').send(document)
 }
 
