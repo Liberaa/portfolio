@@ -7,6 +7,7 @@ const compression = require('compression')
 
 const config = require('./config')
 const routes = require('./routes')
+const assets = require('./middleware/assets')
 const mediaStatic = require('./middleware/mediaStatic')
 const notFound = require('./middleware/notFound')
 const errorHandler = require('./middleware/errorHandler')
@@ -25,7 +26,10 @@ app.use(
 )
 app.use(compression())
 
-// CSS, browser JavaScript, favicon.
+// The pages link to CSS, JavaScript and fonts by fingerprinted URL, cached for a year.
+app.use(assets)
+
+// Anything requested by its plain name (e.g. /css/main.css while developing).
 app.use(
   express.static(config.paths.public, {
     index: false,

@@ -33,6 +33,7 @@ npm run dev      # http://localhost:3000, restarts when server code changes
 ├── public/                   Files sent to the browser as-is
 │   ├── css/
 │   │   ├── main.css          Imports all the files below, in order
+│   │   │                     (the server bundles them into one file)
 │   │   ├── base/             Fonts, reset, design tokens (both themes), typography
 │   │   ├── layout/           Header, footer, page container, wall texture
 │   │   ├── components/       Frame, labels, buttons, filters, theme switch,
@@ -51,8 +52,9 @@ npm run dev      # http://localhost:3000, restarts when server code changes
     ├── config/               Port, environment and folder paths
     ├── routes/               URL → controller
     ├── controllers/          Gathers data for a page and renders it
-    ├── services/             Reads content/ (projects and site settings)
-    ├── middleware/           404 page, error page, project image serving
+    ├── services/             Reads content/ (projects and site settings);
+    │                         assetService bundles and fingerprints CSS, JS, fonts
+    ├── middleware/           404 page, error page, project images, cached assets
     ├── utils/                Safe HTML escaping, URL helpers
     └── views/
         ├── layout.html       The <html> shell shared by every page
@@ -67,6 +69,8 @@ npm run dev      # http://localhost:3000, restarts when server code changes
    `content/projects/weather-app`. The folder name becomes the URL
    (`/projects/weather-app`), so use lowercase letters, numbers and dashes.
 2. Put your images in that folder (`.jpg`, `.png`, `.webp`, `.svg`, `.gif` or `.avif`).
+   Images are sent exactly as they are, so keep them light: around 2000 px wide
+   at most, saved as `.webp` or a compressed `.jpg` (a few hundred KB each).
 3. Edit `project.json` and set `"draft": false`.
 
 That's it: no code changes. In development the site picks up changes on refresh.
@@ -113,6 +117,14 @@ while the frame flies off the wall into the panel (and back to its spot on
 close). The address bar changes to `/projects/<name>`, so the link can be
 shared, and the browser's back button closes the panel. Opening a project URL
 directly (from a shared link or Google) shows the full project page.
+
+**Fast by design.** The server joins all CSS into one file and gives every
+CSS, JavaScript and font file a URL with a content hash
+(`/js/theme.f67693da2f.js`). Browsers keep those files for a year, and the URL
+changes the moment the file does, so returning visitors only download the page
+itself. Every animation moves things with `transform` and `opacity` only, which
+the GPU handles without repainting, and the page does no work at all while
+nobody touches it.
 
 **Progressive enhancement.** The animations use View Transitions and
 scroll-driven animations. Browsers without them get the same site with simpler

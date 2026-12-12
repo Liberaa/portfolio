@@ -23,15 +23,24 @@
   display: flex;
   align-items: center;
   gap: 0.8rem;
-  animation: fade-up 0.9s var(--ease-out) 0.1s both;
+  animation: fade-up 0.8s var(--ease-out) 0.05s both;
 }
 
-/* "On view" light, gently pulsing. */
+/* "On view" light, gently pulsing. The ring only scales and fades, so the GPU runs it alone. */
 .hero__dot {
+  position: relative;
   width: 0.5rem;
   height: 0.5rem;
   border-radius: 50%;
   background: var(--color-accent);
+}
+
+.hero__dot::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: inherit;
   animation: pulse 2.6s ease-out infinite;
 }
 
@@ -52,8 +61,8 @@
 .split__char {
   display: inline-block;
   translate: 0 115%;
-  animation: char-rise 1.2s var(--ease-out) both;
-  animation-delay: calc(0.15s + var(--i) * 0.055s);
+  animation: char-rise 0.9s var(--ease-out) both;
+  animation-delay: calc(0.1s + var(--i) * 0.045s);
 }
 
 .hero__details {
@@ -61,7 +70,7 @@
   gap: 1.75rem 3rem;
   padding-top: 1.75rem;
   border-top: 1px solid var(--color-line);
-  animation: fade-up 1s var(--ease-out) 0.55s both;
+  animation: fade-up 0.9s var(--ease-out) 0.3s both;
 }
 
 @media (min-width: 56rem) {
@@ -127,13 +136,21 @@
   text-transform: uppercase;
   text-decoration: none;
   color: var(--color-ink-soft);
-  animation: fade-up 1s var(--ease-out) 0.8s both;
+  animation: fade-up 0.9s var(--ease-out) 0.45s both;
 }
 
+/* A line that draws itself in from the left and out to the right: one bar sliding through a clip. */
 .hero__cue-line {
   display: block;
   width: 4.5rem;
   height: 1px;
+  overflow: hidden;
+}
+
+.hero__cue-line::before {
+  content: "";
+  display: block;
+  height: 100%;
   background: currentColor;
   animation: cue-line 2.8s var(--ease) infinite;
 }
@@ -249,31 +266,27 @@
   }
 }
 
+/* Both loops animate only transform and opacity: they never make the page repaint. */
 @keyframes pulse {
   0% {
-    box-shadow: 0 0 0 0 color-mix(in srgb, var(--color-accent) 55%, transparent);
+    opacity: 0.55;
   }
   70%,
   100% {
-    box-shadow: 0 0 0 0.6rem transparent;
+    opacity: 0;
+    scale: 3.4;
   }
 }
 
 @keyframes cue-line {
   0% {
-    transform: scaleX(0);
-    transform-origin: left;
+    translate: -100% 0;
   }
-  45% {
-    transform: scaleX(1);
-    transform-origin: left;
-  }
+  45%,
   55% {
-    transform: scaleX(1);
-    transform-origin: right;
+    translate: 0 0;
   }
   100% {
-    transform: scaleX(0);
-    transform-origin: right;
+    translate: 100% 0;
   }
 }

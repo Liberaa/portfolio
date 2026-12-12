@@ -91,10 +91,10 @@
     frame.style.transition = ''
   }
 
-  /** Wait (briefly) for an image to be ready, so the transition never shows an empty frame. */
+  /** Wait (briefly: the page is frozen meanwhile) for an image, so the transition never shows an empty frame. */
   async function decoded(image) {
     if (!image) return
-    await Promise.race([image.decode().catch(() => {}), new Promise((resolve) => setTimeout(resolve, 1500))])
+    await Promise.race([image.decode().catch(() => {}), new Promise((resolve) => setTimeout(resolve, 600))])
   }
 
   function show({ article, title }) {

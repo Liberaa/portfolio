@@ -24,9 +24,9 @@
   animation: viewer-in 0.5s var(--ease-out) both;
 }
 
+/* Dimmed, not blurred: a full-screen blur would be recomputed whenever anything behind it moves. */
 .viewer::backdrop {
-  background: light-dark(rgb(29 27 24 / 0.55), rgb(0 0 0 / 0.7));
-  backdrop-filter: blur(3px);
+  background: light-dark(rgb(29 27 24 / 0.6), rgb(0 0 0 / 0.72));
 }
 
 body:has(.viewer[open]) {

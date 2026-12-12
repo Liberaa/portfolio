@@ -5,16 +5,14 @@ body {
   flex-direction: column;
 }
 
-/* Paper grain over the walls, behind all content. */
-body::before {
-  content: "";
-  position: fixed;
-  inset: 0;
-  z-index: -1;
-  background-image: var(--grain);
-  mix-blend-mode: overlay;
-  opacity: 0.4;
-  pointer-events: none;
+/*
+ * Paper grain on the walls: a small noise tile blended into the wall colour.
+ * Being part of the page background, it is painted once and scrolls for free
+ * (a fixed full-screen layer with mix-blend-mode is re-blended every frame).
+ */
+body {
+  background: var(--grain), var(--color-wall);
+  background-blend-mode: overlay;
 }
 
 .container {

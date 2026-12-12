@@ -4,15 +4,34 @@
  *
  * --rx / --ry (tilt) and --gx / --gy (glare position) are set by
  * public/js/gallery-effects.js while the pointer moves over a work.
+ *
+ * Performance: hover effects only animate transform and opacity, which the
+ * GPU handles without repainting anything.
  */
+
+/* Registered and not inherited: a new tilt restyles the frame alone, not everything inside it. */
+@property --rx {
+  syntax: "<angle>";
+  inherits: false;
+  initial-value: 0deg;
+}
+
+@property --ry {
+  syntax: "<angle>";
+  inherits: false;
+  initial-value: 0deg;
+}
+
+@property --lift {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: 0px;
+}
 
 .frame {
   --frame-bg: linear-gradient(145deg, #2f2b28, #141210);
   --frame-edge: light-dark(rgb(255 255 255 / 0.08), rgb(255 255 255 / 0.15));
   --frame-width: 12px;
-  --lift: 0px;
-  --rx: 0deg;
-  --ry: 0deg;
 
   position: relative;
   padding: var(--frame-width);
@@ -22,9 +41,22 @@
     inset 0 1px 0 var(--frame-edge),
     var(--shadow-hang);
   transform: perspective(1200px) translateY(var(--lift)) rotateX(var(--rx)) rotateY(var(--ry));
-  transition:
-    transform 0.8s var(--ease-out),
-    box-shadow 0.8s var(--ease-out);
+  transition: transform 0.8s var(--ease-out);
+}
+
+/*
+ * The deeper shadow of a lifted frame. It sits on its own layer and fades in,
+ * so lifting a frame never repaints it (animating box-shadow would, every frame).
+ */
+.frame::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  box-shadow: var(--shadow-lift);
+  opacity: 0;
+  transition: opacity 0.8s var(--ease-out);
+  pointer-events: none;
 }
 
 .frame--oak {
@@ -143,6 +175,17 @@
   box-shadow: 0 5px 16px var(--lamp-glow);
 }
 
+/* With the lights on the lamps are invisible: skip drawing them at all. */
+:root[data-theme="light"] .artwork__lamp {
+  display: none;
+}
+
+@media (prefers-color-scheme: light) {
+  :root:not([data-theme="dark"]) .artwork__lamp {
+    display: none;
+  }
+}
+
 .artwork:hover::before,
 .artwork:hover .artwork__lamp,
 .artwork:has(:focus-visible)::before,
@@ -153,13 +196,12 @@
 .artwork:hover .frame,
 .artwork:has(:focus-visible) .frame {
   --lift: -6px;
-  box-shadow:
-    inset 0 0 0 1px var(--frame-edge),
-    inset 0 1px 0 var(--frame-edge),
-    var(--shadow-hang-lifted);
-  transition:
-    transform 0.25s ease-out,
-    box-shadow 0.8s var(--ease-out);
+  transition: transform 0.2s ease-out;
+}
+
+.artwork:hover .frame::before,
+.artwork:has(:focus-visible) .frame::before {
+  opacity: 1;
 }
 
 .artwork:hover .frame::after {
@@ -203,7 +245,7 @@
     .artwork {
       animation: artwork-rise linear both;
       animation-timeline: view();
-      animation-range: entry 0% entry 85%;
+      animation-range: entry 0% entry 50%;
     }
   }
 
@@ -221,7 +263,7 @@
 @keyframes artwork-rise {
   from {
     opacity: 0;
-    translate: 0 56px;
+    translate: 0 40px;
   }
   to {
     opacity: 1;

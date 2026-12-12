@@ -12,12 +12,18 @@ const path = require('path')
 const config = require('../config')
 const { toHtml, trusted, html } = require('../utils/html')
 const { getSite } = require('../services/siteService')
+const { STYLESHEET, assetUrl } = require('../services/assetService')
 const { getTheme } = require('../utils/theme')
 const siteHeader = require('./components/header')
 const siteFooter = require('./components/footer')
 
 const PLACEHOLDER = /\{\{\s*(\w+)\s*\}\}/g
 const templateCache = new Map()
+
+// Both cuts of Fraunces are used above the fold, so start loading them with the CSS.
+const FONTS = ['/fonts/fraunces.woff2', '/fonts/fraunces-italic.woff2']
+// Every page gets the theme switch.
+const BASE_SCRIPTS = ['/js/theme.js']
 
 function readTemplate(relativePath) {
   if (config.isProduction && templateCache.has(relativePath)) {
@@ -63,7 +69,12 @@ function renderPage(res, page, options = {}) {
       theme: getTheme(res.req),
       title: documentTitle,
       description: description || site.description,
-      scripts: scripts.map((src) => html`<script src="${src}" defer></script>`),
+      favicon: assetUrl('/images/favicon.svg'),
+      fontPreloads: FONTS.map(
+        (font) => html`<link rel="preload" href="${assetUrl(font)}" as="font" type="font/woff2" crossorigin>`,
+      ),
+      stylesheet: assetUrl(STYLESHEET),
+      scripts: [...BASE_SCRIPTS, ...scripts].map((src) => html`<script src="${assetUrl(src)}" defer></script>`),
       bodyClass: `page-${page}`,
       header: siteHeader(site, nav),
       content: trusted(content),

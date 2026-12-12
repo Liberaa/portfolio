@@ -5,33 +5,35 @@
  * viewer    the project panel rises in / sinks out
  * root      the theme switch reveals the new theme in a growing circle
  * filtering works rearrange when a category filter is chosen
+ *
+ * The page ignores clicks while a transition runs, so they are kept short.
  */
 
 ::view-transition-group(*) {
-  animation-duration: 0.6s;
+  animation-duration: 0.5s;
   animation-timing-function: var(--ease-out);
 }
 
 ::view-transition-group(artwork) {
   z-index: 10;
-  animation-duration: 0.85s;
+  animation-duration: 0.6s;
 }
 
 /* Swap the small and large snapshots early, so the work flies as one clean picture. */
 ::view-transition-old(artwork) {
-  animation: vt-fade-out 0.25s var(--ease) both;
+  animation: vt-fade-out 0.2s var(--ease) both;
 }
 
 ::view-transition-new(artwork) {
-  animation: vt-fade-in 0.25s var(--ease) both;
+  animation: vt-fade-in 0.2s var(--ease) both;
 }
 
 ::view-transition-new(viewer):only-child {
-  animation: vt-viewer-in 0.7s var(--ease-out) both;
+  animation: vt-viewer-in 0.5s var(--ease-out) both;
 }
 
 ::view-transition-old(viewer):only-child {
-  animation: vt-viewer-out 0.5s var(--ease) both;
+  animation: vt-viewer-out 0.35s var(--ease) both;
 }
 
 /* Theme switch: no crossfade, the new theme is revealed by a clip-path circle (theme.js). */
@@ -41,13 +43,24 @@ html.is-theme-switching::view-transition-new(root) {
   mix-blend-mode: normal;
 }
 
+/*
+ * Under the reveal the new colours must be there at once. Without this, every
+ * link, button and frame would start its own colour transition (60+ at a time).
+ * Only the switch itself keeps its little animation.
+ */
+html.is-theme-switching :not(.theme-toggle__thumb, .theme-toggle__icon),
+html.is-theme-switching ::before,
+html.is-theme-switching ::after {
+  transition: none !important;
+}
+
 /* Filtering: works that appear pop in, works that leave fade away. */
 html.is-filtering::view-transition-new(*):only-child {
-  animation: vt-pop-in 0.55s var(--ease-out) both;
+  animation: vt-pop-in 0.45s var(--ease-out) both;
 }
 
 html.is-filtering::view-transition-old(*):only-child {
-  animation: vt-pop-out 0.3s var(--ease) both;
+  animation: vt-pop-out 0.25s var(--ease) both;
 }
 
 @keyframes vt-fade-in {
