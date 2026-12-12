@@ -136,11 +136,24 @@
   margin-top: clamp(3.5rem, 8vw, 6rem);
 }
 
+/* No text to read: the wall label stands alone, right under the title. */
+.project__body--label-only {
+  margin-top: 0;
+}
+
+.project__body--label-only .project__text {
+  display: none;
+}
+
 @media (min-width: 56rem) {
   .project__body {
     grid-template-columns: minmax(0, 1fr) 21rem;
     align-items: start;
     gap: 6rem;
+  }
+
+  .project__body--label-only {
+    grid-template-columns: minmax(0, 24rem);
   }
 
   .wall-label {

@@ -1,0 +1,255 @@
+/*
+ * "Ur magasinet": the archive under the wall.
+ * A register of every work that is not on display, like a museum's
+ * catalogue of what it keeps in storage: number, title, field, tech, year.
+ *
+ * The title link is stretched over the whole row; never give .archive__work
+ * or .archive__title a transform, translate or position, or the row would
+ * stop being clickable outside the title.
+ */
+
+.archive {
+  margin-top: var(--section-gap);
+}
+
+.archive__columns,
+.archive__item {
+  display: grid;
+  grid-template-columns: 2.5rem minmax(0, 1fr) auto;
+  grid-template-areas:
+    "number title   year"
+    ".      field   field"
+    ".      tech    tech"
+    ".      summary summary"
+    ".      links   links";
+  column-gap: 1rem;
+  padding-inline: 1rem;
+}
+
+.archive__columns {
+  display: none;
+}
+
+.archive__list {
+  margin-top: clamp(2.5rem, 6vw, 4rem);
+  border-top: 1px solid var(--color-ink);
+}
+
+/* ---------- One row ---------- */
+
+.archive__item {
+  position: relative;
+  isolation: isolate;
+  align-items: baseline;
+  padding-block: 1.4rem 1.5rem;
+  border-bottom: 1px solid var(--color-line);
+}
+
+/* The row lights up from the left when hovered, with an accent edge like a placard. */
+.archive__item::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--color-surface);
+  box-shadow: inset 2px 0 0 var(--color-accent);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.55s var(--ease-out);
+}
+
+.archive__item:hover::before,
+.archive__item:focus-within::before {
+  transform: scaleX(1);
+}
+
+.archive__work {
+  display: contents;
+}
+
+.archive__number {
+  grid-area: number;
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  font-variant-numeric: tabular-nums;
+  color: var(--color-ink-soft);
+  transition: color 0.3s;
+}
+
+.archive__item:hover .archive__number,
+.archive__item:focus-within .archive__number {
+  color: var(--color-accent);
+}
+
+.archive__title {
+  grid-area: title;
+  font-size: clamp(1.3rem, 2.4vw, 1.75rem);
+  font-weight: 400;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+}
+
+/* The underline draws itself in under the title. */
+.archive__link {
+  text-decoration: none;
+  background: linear-gradient(currentColor, currentColor) no-repeat left bottom / 0% 1px;
+  transition: background-size 0.5s var(--ease-out);
+}
+
+.archive__item:hover .archive__link,
+.archive__link:focus-visible {
+  background-size: 100% 1px;
+}
+
+.archive__link:focus-visible {
+  outline: none;
+}
+
+.archive__item:has(.archive__link:focus-visible) {
+  outline: 2px solid var(--color-accent);
+  outline-offset: -2px;
+}
+
+/* The whole row opens the work. */
+.archive__link::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+
+.archive__summary {
+  grid-area: summary;
+  max-width: 62ch;
+  margin-top: 0.6rem;
+  font-size: 0.92rem;
+  line-height: 1.55;
+  color: var(--color-ink-soft);
+}
+
+.archive__field {
+  grid-area: field;
+  margin-top: 0.3rem;
+  font-family: var(--font-serif);
+  font-size: 0.98rem;
+  font-style: italic;
+  color: var(--color-ink-soft);
+}
+
+.archive__tech {
+  grid-area: tech;
+  margin-top: 0.15rem;
+  font-size: 0.8rem;
+  font-weight: 500;
+  color: var(--color-ink-soft);
+}
+
+.archive__year {
+  grid-area: year;
+  font-family: var(--font-serif);
+  font-size: 1rem;
+  font-variant-numeric: tabular-nums lining-nums;
+  text-align: right;
+}
+
+.archive__tech:empty,
+.archive__year:empty {
+  display: none;
+}
+
+/* Code and live links sit on top of the row's stretched link. */
+.archive__links {
+  grid-area: links;
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  width: fit-content;
+  margin-top: 0.9rem;
+}
+
+.archive__out {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.35rem;
+  padding: 0.3rem 0.8rem;
+  border: 1px solid var(--color-line);
+  border-radius: 999px;
+  background: var(--color-wall);
+  text-decoration: none;
+  font-size: 0.78rem;
+  font-weight: 500;
+  transition: border-color 0.3s, background-color 0.3s, color 0.3s;
+}
+
+.archive__out:hover,
+.archive__out:focus-visible {
+  border-color: var(--color-ink);
+  background: var(--color-ink);
+  color: var(--color-on-ink);
+}
+
+/* ---------- Wide screens: a real register with columns ---------- */
+
+@media (min-width: 56rem) {
+  .archive__columns,
+  .archive__item {
+    grid-template-columns: 3rem minmax(0, 2.4fr) minmax(0, 0.9fr) minmax(0, 1.2fr) 4.5rem;
+    grid-template-areas:
+      "number title   field tech year"
+      ".      summary field tech year"
+      ".      links   field tech year";
+    column-gap: clamp(1.25rem, 2.5vw, 2.5rem);
+    padding-inline: 1.25rem;
+  }
+
+  .archive__columns {
+    display: grid;
+    margin-top: clamp(3rem, 6vw, 4.5rem);
+    padding-bottom: 0.9rem;
+    font-size: 0.66rem;
+    font-weight: 600;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--color-ink-soft);
+  }
+
+  .archive__columns > :nth-child(1) { grid-area: number; }
+  .archive__columns > :nth-child(2) { grid-area: title; }
+  .archive__columns > :nth-child(3) { grid-area: field; }
+  .archive__columns > :nth-child(4) { grid-area: tech; }
+  .archive__columns > :nth-child(5) { grid-area: year; text-align: right; }
+
+  .archive__list {
+    margin-top: 0;
+  }
+
+  .archive__item {
+    padding-block: 1.5rem 1.65rem;
+  }
+
+  .archive__field,
+  .archive__tech {
+    margin-top: 0;
+    line-height: 1.5;
+  }
+
+  .archive__field,
+  .archive__tech,
+  .archive__year {
+    align-self: start;
+    padding-top: 0.35rem;
+  }
+
+  .archive__tech:empty,
+  .archive__year:empty {
+    display: block;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .archive__item::before {
+    transition: none;
+  }
+}

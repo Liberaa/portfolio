@@ -1,5 +1,6 @@
 {
   "title": "Projektets namn",
+  "featured": false,
   "year": 2026,
   "category": "Webb",
   "summary": "En mening som syns på skylten under ramen.",
@@ -44,11 +45,9 @@
   ],
   "links": [
     {
-      "label": "Se live",
       "url": "https://example.com"
     },
     {
-      "label": "Källkod",
       "url": "https://github.com/your-username/your-repo"
     }
   ],

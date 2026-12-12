@@ -1,20 +1,22 @@
 /**
  * Opens projects in place, on top of the gallery, instead of leaving the page.
  *
- * Clicking a framed work fetches its page (/projects/<slug>), takes the
- * <article class="project"> out of it and shows it in a <dialog>. The address
+ * Clicking a work (a frame on the wall or a row in the archive) fetches its
+ * page (/projects/<slug>), takes the <article class="project"> out of it and
+ * shows it in a <dialog>. The address
  * bar changes to the project's URL so it can be shared, and the browser's back
  * button closes the viewer again.
  *
- * With View Transitions, the clicked frame flies off the wall into the viewer,
- * and back to its spot when the viewer closes.
+ * With View Transitions, a clicked frame flies off the wall into the viewer,
+ * and back to its spot when the viewer closes. Archive rows simply fade.
  *
  * Without JavaScript (or if loading fails) the links simply open the
  * standalone project page, so nothing breaks.
  */
 (() => {
-  const gallery = document.querySelector('.gallery__grid')
-  if (!gallery || typeof HTMLDialogElement !== 'function' || !('fetch' in window)) return
+  const main = document.querySelector('main')
+  if (!main?.querySelector('[data-project-link]')) return
+  if (typeof HTMLDialogElement !== 'function' || !('fetch' in window)) return
 
   const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)')
   const canAnimate = () => Boolean(document.startViewTransition) && !reduceMotion.matches
@@ -67,8 +69,9 @@
 
   const slugFromUrl = (url) => new URL(url, location.href).pathname.split('/').filter(Boolean).pop()
 
+  // The work on the page (wall frame or archive row) a project was opened from.
   const cardFor = (slug) =>
-    slug ? gallery.querySelector(`.artwork[data-slug="${CSS.escape(slug)}"]:not([hidden])`) : null
+    slug ? main.querySelector(`li[data-slug="${CSS.escape(slug)}"]:not([hidden])`) : null
 
   const exhibitFrame = () => content.querySelector('.exhibit .frame')
 
@@ -179,7 +182,7 @@
 
     // Return keyboard focus to the work that was on view (it may differ from the one clicked).
     const card = cardFor(content.querySelector('.project')?.dataset.slug)
-    const returnFocus = () => card?.querySelector('.artwork__link')?.focus({ preventScroll: true })
+    const returnFocus = () => card?.querySelector('[data-project-link]')?.focus({ preventScroll: true })
 
     try {
       if (!canAnimate()) {
@@ -216,20 +219,20 @@
 
   /* ---------- Events ---------- */
 
-  gallery.addEventListener('click', (event) => {
-    const link = event.target.closest('a.artwork__link')
+  main.addEventListener('click', (event) => {
+    const link = event.target.closest('a[data-project-link]')
     if (!link || !isPlainClick(event)) return
     event.preventDefault()
-    open(link.href, { card: link.closest('.artwork'), mode: 'push' })
+    open(link.href, { card: link.closest('li[data-slug]'), mode: 'push' })
   })
 
   // Start loading a project as soon as the pointer or keyboard focus reaches it.
   const prefetch = (event) => {
-    const link = event.target.closest?.('.artwork')?.querySelector('.artwork__link')
+    const link = event.target.closest?.('li[data-slug]')?.querySelector('[data-project-link]')
     if (link) fetchPage(link.href).catch(() => {})
   }
-  gallery.addEventListener('pointerover', prefetch)
-  gallery.addEventListener('focusin', prefetch)
+  main.addEventListener('pointerover', prefetch)
+  main.addEventListener('focusin', prefetch)
 
   // Links inside the viewer: "back" closes it, previous/next swap the project in place.
   content.addEventListener('click', (event) => {

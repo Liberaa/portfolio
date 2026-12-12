@@ -1,8 +1,10 @@
 # Portfolio
 
-A gallery-style portfolio website, in Swedish. Every project hangs on the wall
-as a framed work with a museum label; clicking one opens it right there on top
-of the gallery, without leaving the page.
+A gallery-style portfolio website, in Swedish. Your best projects hang on the
+wall as framed works with museum labels ("Utställningen"); everything else is
+listed below in a compact register ("Ur magasinet", from the storage room).
+Clicking any work opens it right there on top of the gallery, without leaving
+the page.
 
 It is built to be read by recruiters: who you are, whether you are available,
 your CV and how to reach you are all on the first screen, every project is a
@@ -31,7 +33,7 @@ npm run dev      # http://localhost:3000, restarts when server code changes
 │   ├── site.json             Name, role, availability, CV, contact links
 │   ├── about.json            The About page: bio, experience, education, skills, quotes
 │   └── projects/
-│       ├── _template/        Copy this to start a new project (ignored by the site)
+│       ├── _template/        Every field a project can have (ignored by the site)
 │       └── <project-name>/   One folder per project
 │           ├── project.json  Title, year, description, links…
 │           └── cover.svg     The cover image + any other images
@@ -41,12 +43,12 @@ npm run dev      # http://localhost:3000, restarts when server code changes
 │   │   │                     (the server bundles them into one file)
 │   │   ├── base/             Fonts, reset, design tokens (both themes), typography
 │   │   ├── layout/           Header, footer, page container, wall texture
-│   │   ├── components/       Frame, labels, buttons, filters, theme switch,
-│   │   │                     viewer, lightbox, cursor, view transitions
+│   │   ├── components/       Frame, labels, archive, buttons, filters, theme
+│   │   │                     switch, viewer, lightbox, cursor, view transitions
 │   │   └── pages/            Styles for one page each
 │   ├── js/
 │   │   ├── theme.js          Light / dark switch (every page)
-│   │   ├── gallery-filter.js Category buttons
+│   │   ├── gallery-filter.js Category buttons in the archive
 │   │   ├── gallery-effects.js 3D tilt, glass glare and the "Visa" cursor
 │   │   ├── project-viewer.js Opens projects in place, frame flies in and out
 │   │   └── lightbox.js       Full-screen detail images
@@ -55,6 +57,7 @@ npm run dev      # http://localhost:3000, restarts when server code changes
 │   └── images/               Favicon and other site images
 │       └── share/            Link preview images (made by npm run share-images)
 ├── scripts/
+│   ├── new-project.js        Adds a project by asking a few questions
 │   └── share-images.js       Makes the link preview images
 └── src/                      The server
     ├── app.js                Express setup: security headers, static files, routes
@@ -74,20 +77,40 @@ npm run dev      # http://localhost:3000, restarts when server code changes
 
 ## Adding a project
 
-1. Copy `content/projects/_template` and rename the copy, for example
-   `content/projects/weather-app`. The folder name becomes the URL
-   (`/projects/weather-app`), so use lowercase letters, numbers and dashes.
-2. Put your images in that folder (`.jpg`, `.png`, `.webp`, `.svg`, `.gif` or `.avif`).
-   Images are sent exactly as they are, so keep them light: around 2000 px wide
-   at most, saved as `.webp` or a compressed `.jpg` (a few hundred KB each).
-3. Edit `project.json` and set `"draft": false`.
+```bash
+npm run new-project
+```
 
-That's it: no code changes. In development the site picks up changes on refresh.
+It asks for the title, year, category, a one-line summary, the tech and the
+links, and creates `content/projects/<name>/project.json`. Paste the links as
+they are, wherever the project lives: they are named from the address
+(GitHub, GitLab, Bitbucket, itch.io, npm, PyPI, App Store …, or "Se live" for
+any other website). No code changes; in development the site picks up changes
+on refresh.
+
+You can also make the folder by hand: create `content/projects/weather-app`
+with a `project.json` in it. The folder name becomes the URL
+(`/projects/weather-app`), so use lowercase letters, numbers and dashes.
+`content/projects/_template/project.json` shows every field.
+
+**The wall and the archive.** Projects with `"featured": true` hang framed on
+the wall. Pick your strongest **3 or 6**: the wall is three works wide, and
+those are the ones a recruiter actually opens, so give them a cover image and
+the full case study. Every other project goes in the archive with its year,
+category, tech and links, and needs no image or text at all: a title and a
+link is enough. (Until any project is featured, every project with a cover
+hangs on the wall.)
+
+**Images.** Put them in the project's folder (`.jpg`, `.png`, `.webp`, `.svg`,
+`.gif` or `.avif`). Images are sent exactly as they are, so keep them light:
+around 2000 px wide at most, saved as `.webp` or a compressed `.jpg` (a few
+hundred KB each).
 
 | Field         | Required | What it does                                                         |
 | ------------- | -------- | -------------------------------------------------------------------- |
 | `title`       | yes      | Project name                                                         |
-| `cover`       | yes      | `{ "src": "cover.jpg", "alt": "…" }`: the framed image               |
+| `featured`    |          | `true` hangs it on the wall; otherwise it is listed in the archive   |
+| `cover`       | wall     | `{ "src": "cover.jpg", "alt": "…" }`: the framed image               |
 | `year`        |          | Shown on the label; also used for sorting                            |
 | `category`    |          | Shown on the label and used for the filter buttons                   |
 | `summary`     |          | One sentence on the gallery label                                    |
@@ -101,13 +124,14 @@ That's it: no code changes. In development the site picks up changes on refresh.
 | `outcome`     |          | Case study III: the result                                           |
 | `metrics`     |          | Key figures in large type: `{ "value": "1,2 s", "label": "laddtid" }` |
 | `images`      |          | Extra images: `{ "src", "alt", "caption" }`, open in a lightbox     |
-| `links`       |          | Buttons: `{ "label": "Se live", "url": "https://…" }`               |
+| `links`       |          | `{ "url": "https://…" }`, named from the address; add `"label"` to choose the name |
 | `frame`       |          | `"black"`, `"oak"` or `"white"`; alternates automatically if left out |
-| `order`       |          | Lower numbers hang first; otherwise newest year first                |
+| `order`       |          | Lower numbers come first; otherwise newest year first                |
 | `draft`       |          | `true` hides the project from the site                               |
 
 If a `project.json` has a mistake, that project is skipped and the reason is
-printed in the terminal. The rest of the site keeps working.
+printed in the terminal. The rest of the site keeps working. A featured project
+whose cover image is missing is listed in the archive until the image is there.
 
 Recruiters skim, so lead with the result: what you built, for whom, and what
 came of it. Numbers in `metrics` (users, speed, grade, size) catch the eye
@@ -156,7 +180,7 @@ renders the right theme straight away (no white flash). The switch is a real
 form (`POST /theme`), so it also works without JavaScript; with JavaScript, the
 new theme is revealed as a circle of light growing out of the switch.
 
-**Projects open in place.** When a framed work is clicked, `project-viewer.js`
+**Projects open in place.** When a framed work or an archive row is clicked, `project-viewer.js`
 fetches that project's page and shows its content in a panel over the gallery,
 while the frame flies off the wall into the panel (and back to its spot on
 close). The address bar changes to `/projects/<name>`, so the link can be

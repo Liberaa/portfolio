@@ -32,9 +32,40 @@ function newTabMark(url) {
     : ''
 }
 
+// Where a link goes decides its label when project.json gives none.
+const KNOWN_HOSTS = [
+  [/(^|\.)github\.com$/, 'GitHub'],
+  [/(^|\.)gitlab\.com$|^gitlab\./, 'GitLab'],
+  [/(^|\.)bitbucket\.org$/, 'Bitbucket'],
+  [/(^|\.)itch\.io$/, 'itch.io'],
+  [/(^|\.)codepen\.io$/, 'CodePen'],
+  [/(^|\.)figma\.com$/, 'Figma'],
+  [/(^|\.)behance\.net$/, 'Behance'],
+  [/(^|\.)dribbble\.com$/, 'Dribbble'],
+  [/(^|\.)youtube\.com$|^youtu\.be$/, 'YouTube'],
+  [/(^|\.)vimeo\.com$/, 'Vimeo'],
+  [/(^|\.)npmjs\.com$/, 'npm'],
+  [/(^|\.)pypi\.org$/, 'PyPI'],
+  [/^play\.google\.com$/, 'Google Play'],
+  [/^apps\.apple\.com$/, 'App Store'],
+  [/(^|\.)huggingface\.co$/, 'Hugging Face'],
+  [/(^|\.)kaggle\.com$/, 'Kaggle'],
+]
+
+/** "https://gitlab.com/me/app" → "GitLab"; any other website → "Se live". */
+function linkLabel(url) {
+  try {
+    const host = new URL(url).hostname.toLowerCase()
+    const known = KNOWN_HOSTS.find(([pattern]) => pattern.test(host))
+    return known ? known[1] : 'Se live'
+  } catch {
+    return 'Besök'
+  }
+}
+
 /** "https://www.github.com/name/" → "github.com/name" */
 function displayUrl(url) {
   return url.replace(/^https?:\/\/(www\.)?/i, '').replace(/^mailto:/i, '').replace(/\/$/, '')
 }
 
-module.exports = { isSafeUrl, isExternal, linkAttrs, newTabMark, displayUrl }
+module.exports = { isSafeUrl, isExternal, linkAttrs, newTabMark, displayUrl, linkLabel }

@@ -1,14 +1,16 @@
 /**
- * Category filter for the gallery wall.
+ * Category filter for the archive ("Ur magasinet").
  * The buttons are rendered hidden by the server; this script reveals them
- * and shows/hides artworks by their data-category. With View Transitions,
- * the remaining works glide into their new places.
+ * and shows/hides the works in the same section by their data-category.
+ * With View Transitions, the remaining works glide into their new places.
  */
 (() => {
   const bar = document.querySelector('[data-filter-bar]')
-  const artworks = Array.from(document.querySelectorAll('.artwork[data-category]'))
-  const status = document.querySelector('[data-filter-status]')
-  if (!bar || !artworks.length) return
+  const section = bar?.closest('section')
+  if (!section) return
+  const artworks = Array.from(section.querySelectorAll('li[data-category]'))
+  const status = section.querySelector('[data-filter-status]')
+  if (!artworks.length) return
 
   const buttons = bar.querySelectorAll('button[data-filter]')
   const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)')

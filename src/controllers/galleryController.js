@@ -1,11 +1,12 @@
 /**
- * The home page: an intro and the gallery wall of all projects.
+ * The home page: an intro, the wall of featured works and the archive of the rest.
  */
+const { html } = require('../utils/html')
 const { renderPage } = require('../views/render')
 const { getSite, getAbout } = require('../services/siteService')
 const projectService = require('../services/projectService')
 const projectGrid = require('../views/components/projectGrid')
-const categoryFilter = require('../views/components/categoryFilter')
+const archiveSection = require('../views/components/archiveList')
 const { splitLetters, heroEyebrow, heroActions, exhibitionFacts } = require('../views/components/hero')
 const { personSchema } = require('../views/seo')
 
@@ -20,6 +21,8 @@ async function index(req, res) {
   const projects = await projectService.getProjects()
   const categories = projectService.getCategories(projects)
   const years = yearsText(projects)
+  const wall = projects.filter((project) => project.featured)
+  const archive = projects.filter((project) => !project.featured)
 
   renderPage(res, 'home', {
     nav: 'work',
@@ -32,10 +35,12 @@ async function index(req, res) {
       intro: site.intro,
       actions: heroActions(site),
       facts: exhibitionFacts({ location: site.location, count: projects.length, categories, years }),
-      total: String(projects.length).padStart(2, '0'),
-      count: `${projects.length} verk`,
-      filters: categoryFilter(categories, projects.length),
-      gallery: projectGrid(projects),
+      total: String(wall.length).padStart(2, '0'),
+      wallNote: archive.length
+        ? html`Ett urval. <a class="gallery__more" href="#archive">${archive.length} fler verk i magasinet <span aria-hidden="true">↓</span></a>`
+        : 'Alla verk i samlingen.',
+      gallery: projectGrid(wall),
+      archive: archiveSection(archive, projectService.getCategories(archive)),
     },
   })
 }

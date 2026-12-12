@@ -220,6 +220,21 @@
   color: var(--color-ink-soft);
 }
 
+/* "3 fler verk i magasinet ↓": a quiet pointer from the wall to the archive. */
+.gallery__more {
+  color: var(--color-ink);
+  text-decoration: underline;
+  text-decoration-color: var(--color-line);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.25em;
+  transition: color 0.3s, text-decoration-color 0.3s;
+}
+
+.gallery__more:hover {
+  color: var(--color-accent);
+  text-decoration-color: currentColor;
+}
+
 /*
  * The wall: one column on phones, two on tablets, three on desktop.
  * Every second (or middle) column hangs lower, like a real gallery hang.

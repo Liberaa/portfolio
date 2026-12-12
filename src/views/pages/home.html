@@ -20,9 +20,10 @@
 
 <section class="gallery container" id="collection" aria-labelledby="gallery-heading">
   <header class="gallery__head">
-    <h2 id="gallery-heading" class="gallery__title">Samlingen <sup class="gallery__total">{{ total }}</sup></h2>
-    {{ filters }}
-    <p class="gallery__count" data-filter-status aria-live="polite">{{ count }}</p>
+    <h2 id="gallery-heading" class="gallery__title">Utställningen <sup class="gallery__total">{{ total }}</sup></h2>
+    <p class="gallery__count">{{ wallNote }}</p>
   </header>
   {{ gallery }}
 </section>
+
+{{ archive }}

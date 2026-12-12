@@ -6,8 +6,9 @@ const { linkAttrs, newTabMark } = require('../../utils/url')
 
 const NUMERALS = ['I', 'II', 'III', 'IV']
 
-/** The cover, hung large in its frame. */
+/** The cover, hung large in its frame. Archive projects may have none. */
 function exhibit(project) {
+  if (!project.cover) return ''
   return html`
   <figure class="exhibit">
     <div class="frame frame--large frame--${project.frame}">

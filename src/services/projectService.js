@@ -6,22 +6,34 @@
  * a project.json file plus the project's images. Folders starting with "_"
  * (like _template) are ignored.
  *
+ * Projects marked "featured": true hang framed on the wall (the exhibition).
+ * The rest are listed in the archive below it, where a cover image is
+ * optional. If no project is featured, every project with a cover hangs.
+ *
  * A project with broken JSON or missing fields is skipped with a warning
  * instead of taking the whole site down.
  */
 const fs = require('fs/promises')
 const path = require('path')
 const config = require('../config')
-const { isSafeUrl } = require('../utils/url')
+const { isSafeUrl, linkLabel } = require('../utils/url')
 
 const SLUG_PATTERN = /^[a-z0-9]+(?:-[a-z0-9]+)*$/
 const FRAMES = ['black', 'oak', 'white']
 
 let cached = null
 
+// In development projects are reloaded on every request: say each problem once.
+const warned = new Set()
+function warn(message) {
+  if (warned.has(message)) return
+  warned.add(message)
+  console.warn(`[projects] ${message}`)
+}
+
 /* ---------- Public API ---------- */
 
-/** All published projects, in gallery order. */
+/** All published projects: the wall first, then the archive. */
 function getProjects() {
   if (!config.isProduction) return loadProjects()
   cached ??= loadProjects().catch((err) => {
@@ -79,25 +91,44 @@ async function loadProjects() {
     .map((entry) => entry.name)
 
   const loaded = await Promise.all(slugs.map(readProject))
+  const published = loaded.filter((project) => project && !project.draft)
 
-  return loaded
-    .filter((project) => project && !project.draft)
-    .sort(compareProjects)
-    .map((project, index) => ({
+  // Nothing marked as featured yet: hang everything that has a picture.
+  const anyFeatured = published.some((project) => project.featured)
+  const onWall = (project) => Boolean(project.cover) && (project.featured || !anyFeatured)
+
+  for (const project of published) {
+    if (project.featured && !project.cover) {
+      warn(`"${project.slug}" is featured but has no cover image, so it is listed in the archive`)
+    }
+  }
+
+  const wall = published.filter(onWall).sort(compareProjects)
+  const archive = published.filter((project) => !onWall(project)).sort(compareProjects)
+
+  return [
+    ...wall.map((project, index) => ({
       ...project,
-      number: String(index + 1).padStart(2, '0'),
+      featured: true,
       frame: project.frame || FRAMES[index % FRAMES.length],
-    }))
+    })),
+    ...archive.map((project) => ({ ...project, featured: false })),
+  ].map((project, index) => ({ ...project, number: String(index + 1).padStart(2, '0') }))
 }
 
 async function readProject(slug) {
   const file = path.join(config.paths.projects, slug, 'project.json')
   try {
     const data = JSON.parse(await fs.readFile(file, 'utf8'))
-    return normalizeProject(slug, data)
+    const project = normalizeProject(slug, data)
+    if (project.cover && !(await exists(slug, project.coverFile))) {
+      warn(`"${slug}": cover image "${project.coverFile}" not found, showing it without one`)
+      project.cover = null
+    }
+    return project
   } catch (err) {
     const reason = err.code === 'ENOENT' ? 'no project.json found' : err.message
-    console.warn(`[projects] Skipping "${slug}": ${reason}`)
+    warn(`Skipping "${slug}": ${reason}`)
     return null
   }
 }
@@ -113,7 +144,6 @@ function normalizeProject(slug, data) {
   if (!title) throw new Error('"title" is required')
 
   const coverSrc = data.cover && text(data.cover.src)
-  if (!coverSrc) throw new Error('"cover.src" is required (an image file in the project folder)')
 
   const media = (file) => `/media/projects/${slug}/${encodeURI(file)}`
   const category = text(data.category) || 'Övrigt'
@@ -138,7 +168,8 @@ function normalizeProject(slug, data) {
     metrics: list(data.metrics)
       .filter((metric) => metric && text(metric.value) && text(metric.label))
       .map((metric) => ({ value: text(metric.value), label: text(metric.label) })),
-    cover: { src: media(coverSrc), alt: text(data.cover.alt) },
+    cover: coverSrc ? { src: media(coverSrc), alt: text(data.cover.alt) } : null,
+    coverFile: coverSrc,
     images: list(data.images)
       .filter((image) => image && text(image.src))
       .map((image) => ({
@@ -148,10 +179,23 @@ function normalizeProject(slug, data) {
       })),
     links: list(data.links)
       .filter((link) => link && isSafeUrl(link.url))
-      .map((link) => ({ label: text(link.label) || 'Besök', url: link.url })),
+      .map((link) => ({ label: text(link.label) || linkLabel(link.url), url: link.url })),
     frame: FRAMES.includes(data.frame) ? data.frame : null,
     order: Number.isFinite(data.order) ? data.order : Infinity,
+    featured: data.featured === true,
     draft: data.draft === true,
+  }
+}
+
+/** Whether a file in the project's folder exists (and stays inside it). */
+async function exists(slug, file) {
+  const folder = path.join(config.paths.projects, slug)
+  const target = path.resolve(folder, file)
+  if (!target.startsWith(folder + path.sep)) return false
+  try {
+    return (await fs.stat(target)).isFile()
+  } catch {
+    return false
   }
 }
 
@@ -190,4 +234,4 @@ function slugify(value) {
     .replace(/^-+|-+$/g, '')
 }
 
-module.exports = { getProjects, getProject, getCategories, getYearRange }
+module.exports = { getProjects, getProject, getCategories, getYearRange, slugify }

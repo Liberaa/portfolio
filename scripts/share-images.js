@@ -5,8 +5,9 @@
  *   npm run share-images
  *
  * It starts the site on a free port, photographs /share-card and one card per
- * project with your own browser (Chrome or Edge, run headless), and saves the
- * PNGs in public/images/share/. Run it again after changing your name, role or
+ * project with a cover image using your own browser (Chrome or Edge, run
+ * headless), and saves the PNGs in public/images/share/. Projects without a
+ * cover share the site's card. Run it again after changing your name, role or
  * projects, and commit the images.
  *
  * Uses Google Chrome or Microsoft Edge. For another Chromium-based browser,
@@ -74,7 +75,8 @@ async function main() {
     return
   }
 
-  const projects = await getProjects()
+  // A project without a cover image shares the site's card instead.
+  const projects = (await getProjects()).filter((project) => project.cover)
   const cards = [{ name: 'site', path: '/share-card' }, ...projects.map((p) => ({ name: p.slug, path: `/share-card/${p.slug}` }))]
 
   fs.mkdirSync(OUT_DIR, { recursive: true })
@@ -90,7 +92,7 @@ async function main() {
       console.log(`  ✓ ${path.relative(config.paths.root, file)}`)
     }
 
-    // Remove cards of projects that no longer exist.
+    // Remove cards of projects that no longer exist or lost their cover.
     const keep = new Set(cards.map((card) => `${card.name}.png`))
     for (const file of fs.readdirSync(OUT_DIR)) {
       if (file.endsWith('.png') && !keep.has(file)) {

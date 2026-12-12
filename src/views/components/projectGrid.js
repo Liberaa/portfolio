@@ -23,7 +23,7 @@ function projectCard(project, index) {
     </div>
     <div class="placard">
       <p class="placard__number">Nr ${project.number}</p>
-      <h3 class="placard__title"><a class="artwork__link" href="${project.url}">${project.title}</a></h3>
+      <h3 class="placard__title"><a class="artwork__link" href="${project.url}" data-project-link>${project.title}</a></h3>
       ${meta ? html`<p class="placard__meta">${meta}</p>` : ''}
       ${medium ? html`<p class="placard__medium"><span class="visually-hidden">Teknik: </span>${medium}</p>` : ''}
       ${project.summary ? html`<p class="placard__summary">${project.summary}</p>` : ''}

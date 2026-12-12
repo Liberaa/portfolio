@@ -124,14 +124,17 @@ async function site(req, res) {
       eyebrow: 'Portfölj — utvalda verk',
       title: site.name,
       lead: site.role,
-      covers: projects.slice(0, 3).map((project) => ({ src: project.cover.src, frame: project.frame })),
+      covers: projects
+        .filter((project) => project.featured)
+        .slice(0, 3)
+        .map((project) => ({ src: project.cover.src, frame: project.frame })),
     }),
   )
 }
 
 async function project(req, res, next) {
   const entry = await projectService.getProject(req.params.slug)
-  if (!entry) return next()
+  if (!entry?.project.cover) return next()
   const { project } = entry
   send(
     res,

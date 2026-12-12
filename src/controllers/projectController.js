@@ -16,6 +16,8 @@ async function show(req, res, next) {
   const { project, previous, following, total } = entry
   const totalText = String(total).padStart(2, '0')
   const site = getSite()
+  // A short archive entry may have nothing but its wall label (year, tech, links).
+  const hasText = [project.description, project.challenge, project.contributions, project.outcome].some((part) => part.length)
 
   renderPage(res, 'project', {
     title: project.title,
@@ -35,6 +37,7 @@ async function show(req, res, next) {
       metrics: details.metrics(project),
       description: details.description(project),
       caseStudy: details.caseStudy(project),
+      bodyClass: hasText ? '' : ' project__body--label-only',
       wallLabel: details.wallLabel(project),
       gallery: details.detailGallery(project),
       adjacent: details.adjacentNav(previous, following),
