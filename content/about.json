@@ -1,0 +1,62 @@
+{
+  "bio": [
+    "Skriv en kort presentation här: vem du är, vad du gör och vad du bryr dig om när du gör det.",
+    "Lägg till ett stycke om din bakgrund: vad du studerar eller arbetar med, och vilka sorters projekt du tycker mest om.",
+    "Avsluta med vad du söker just nu, till exempel en praktikplats, ett första jobb som utvecklare eller frilansuppdrag."
+  ],
+  "experience": [
+    {
+      "period": "2025 – nu",
+      "title": "Din senaste roll",
+      "place": "Företag eller organisation",
+      "text": "En mening om vad du gjorde och vad du åstadkom, gärna med en siffra."
+    },
+    {
+      "period": "2023 – 2025",
+      "title": "En tidigare roll",
+      "place": "Företag eller organisation",
+      "text": "Extrajobb, praktik, föreningsuppdrag och egna uppdrag räknas också."
+    }
+  ],
+  "education": [
+    {
+      "period": "2023 – 2026",
+      "title": "Utbildningens namn",
+      "place": "Skola eller universitet",
+      "text": "Inriktning, examensarbete eller kurser som är relevanta för jobbet du söker."
+    }
+  ],
+  "skills": [
+    {
+      "group": "Språk",
+      "items": [
+        "JavaScript",
+        "HTML",
+        "CSS"
+      ]
+    },
+    {
+      "group": "Ramverk & verktyg",
+      "items": [
+        "Node.js",
+        "Express",
+        "Git"
+      ]
+    },
+    {
+      "group": "Design",
+      "items": [
+        "Figma",
+        "Typografi",
+        "Tillgänglighet"
+      ]
+    }
+  ],
+  "testimonials": [
+    {
+      "quote": "Ett citat från en lärare, chef, kollega eller kund om hur det var att arbeta med dig.",
+      "name": "Förnamn Efternamn",
+      "role": "Titel, företag"
+    }
+  ]
+}

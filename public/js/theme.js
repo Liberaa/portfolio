@@ -62,7 +62,7 @@
     revealFrom(box.left + box.width / 2, box.top + box.height / 2, next)
   })
 
-  button.setAttribute('aria-label', 'Dark mode')
+  button.setAttribute('aria-label', 'Mörkt läge')
   systemDark.addEventListener('change', updateButton)
   updateButton()
 })()

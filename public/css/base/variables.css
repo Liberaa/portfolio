@@ -25,6 +25,8 @@
   --color-line: light-dark(#d6d0c5, #2f2b25);
   --color-accent: light-dark(#9b3b2b, #e8876b);
   --color-on-accent: light-dark(#ffffff, #141210);
+  /* The green "open to work" light. */
+  --color-available: light-dark(#2f7a4c, #7cc79a);
 
   /* Gallery lighting */
   --light-wash: light-dark(rgb(255 252 242 / 0.95), rgb(255 212 150 / 0.15));

@@ -6,11 +6,11 @@ const { renderPage } = require('../views/render')
 function notFound(req, res) {
   renderPage(res, 'error', {
     status: 404,
-    title: 'Not found',
+    title: 'Sidan finns inte',
     data: {
       code: '404',
-      heading: 'This room is empty',
-      message: "Nothing is hanging here. The page may have moved, or the address may be mistyped.",
+      heading: 'Det här rummet är tomt',
+      message: 'Här hänger ingenting. Sidan kan ha flyttat, eller så är adressen felstavad.',
     },
   })
 }

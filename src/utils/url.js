@@ -28,7 +28,7 @@ function linkAttrs(url) {
 /** Marker shown after links that open in a new tab. */
 function newTabMark(url) {
   return isExternal(url)
-    ? html`<span aria-hidden="true">↗</span><span class="visually-hidden"> (opens in a new tab)</span>`
+    ? html`<span aria-hidden="true">↗</span><span class="visually-hidden"> (öppnas i en ny flik)</span>`
     : ''
 }
 

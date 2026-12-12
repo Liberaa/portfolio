@@ -1,11 +1,21 @@
 {
   "name": "Lukas",
-  "role": "Developer & designer",
-  "intro": "I build websites, games and visual experiments. This is a collection of things I have made. Step up to any piece to see the story behind it.",
-  "description": "Portfolio of Lukas: a gallery of web, design and game projects.",
-  "email": "hello@example.com",
+  "role": "Utvecklare & designer",
+  "intro": "Jag bygger webbplatser, spel och visuella experiment. Det här är en samling av sådant jag har gjort. Gå fram till ett verk för att se historien bakom det.",
+  "description": "Lukas portfölj: ett galleri med webb-, design- och spelprojekt.",
+  "availability": "Öppen för jobb och praktik",
+  "location": "Sverige",
+  "cv": "/files/cv.pdf",
+  "url": "",
+  "email": "hej@example.com",
   "social": [
-    { "label": "GitHub", "url": "https://github.com/your-username" },
-    { "label": "LinkedIn", "url": "https://www.linkedin.com/in/your-profile" }
+    {
+      "label": "GitHub",
+      "url": "https://github.com/your-username"
+    },
+    {
+      "label": "LinkedIn",
+      "url": "https://www.linkedin.com/in/your-profile"
+    }
   ]
 }

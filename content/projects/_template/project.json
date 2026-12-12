@@ -1,24 +1,56 @@
 {
-  "title": "Project title",
+  "title": "Projektets namn",
   "year": 2026,
-  "category": "Web",
-  "summary": "One sentence that appears on the label under the frame.",
-  "role": "What you did, e.g. Design & development",
-  "tools": ["HTML", "CSS", "JavaScript"],
+  "category": "Webb",
+  "summary": "En mening som syns på skylten under ramen.",
+  "role": "Vad du gjorde, t.ex. Design & utveckling",
+  "team": "Soloprojekt, eller t.ex. 4 personer",
+  "duration": "T.ex. 6 veckor",
+  "tools": [
+    "HTML",
+    "CSS",
+    "JavaScript"
+  ],
   "cover": {
     "src": "cover.jpg",
-    "alt": "Describe the cover image for people using screen readers"
+    "alt": "Beskriv omslagsbilden för den som använder skärmläsare"
   },
-  "description": [
-    "First paragraph: what the project is and why you made it. This one is shown larger, as an introduction.",
-    "Next paragraphs: how you built it, what was hard, and what you learned."
+  "metrics": [
+    {
+      "value": "1,2 s",
+      "label": "Vad siffran betyder, t.ex. laddtid"
+    },
+    {
+      "value": "500+",
+      "label": "T.ex. användare"
+    }
   ],
+  "description": [
+    "Första stycket: vad projektet är och varför du gjorde det. Det här stycket visas större, som en inledning.",
+    "Nästa stycken: hur du byggde det och vad du lärde dig."
+  ],
+  "challenge": "Vilket problem skulle projektet lösa, och vad gjorde det svårt?",
+  "contributions": [
+    "Vad du själv gjorde, en sak per rad",
+    "Börja gärna med ett verb: byggde, designade, testade …"
+  ],
+  "outcome": "Vad blev resultatet? Användare, betyg, snabbare laddning, något du lärde dig …",
   "images": [
-    { "src": "screenshot-1.png", "alt": "What the image shows", "caption": "Optional caption under the image" }
+    {
+      "src": "screenshot-1.png",
+      "alt": "Vad bilden visar",
+      "caption": "Valfri bildtext under bilden"
+    }
   ],
   "links": [
-    { "label": "Live site", "url": "https://example.com" },
-    { "label": "Source code", "url": "https://github.com/your-username/your-repo" }
+    {
+      "label": "Se live",
+      "url": "https://example.com"
+    },
+    {
+      "label": "Källkod",
+      "url": "https://github.com/your-username/your-repo"
+    }
   ],
   "frame": "oak",
   "order": 10,

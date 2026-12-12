@@ -1,37 +1,116 @@
 /**
- * Reads content/site.json: your name, intro text and contact links.
- * In development the file is re-read on every request so edits show on refresh.
+ * Reads the site-wide content:
+ *   content/site.json   your name, intro, availability, CV and contact links
+ *   content/about.json  the About page: bio, experience, education, skills, quotes
+ *
+ * In development the files are re-read on every request so edits show on refresh.
  */
 const fs = require('fs')
+const path = require('path')
 const config = require('../config')
-const { isSafeUrl } = require('../utils/url')
+const { isSafeUrl, isExternal } = require('../utils/url')
 
-const DEFAULTS = {
-  name: 'Portfolio',
+const SITE_DEFAULTS = {
+  name: 'Portfölj',
   role: '',
   intro: '',
   description: '',
+  url: '',
+  location: '',
+  availability: '',
+  cv: '',
   email: '',
   social: [],
+  portrait: null,
 }
 
-let cached = null
+const cache = new Map()
+const warned = new Set()
 
-function readSite() {
-  const data = JSON.parse(fs.readFileSync(config.paths.siteFile, 'utf8'))
-  const social = Array.isArray(data.social) ? data.social : []
+function warnOnce(message) {
+  if (warned.has(message)) return
+  warned.add(message)
+  console.warn(message)
+}
 
-  return {
-    ...DEFAULTS,
-    ...data,
-    social: social.filter((link) => link && link.label && isSafeUrl(link.url)),
+/** Reads and cleans a JSON file; cached in production. */
+function load(file, clean) {
+  if (config.isProduction && cache.has(file)) return cache.get(file)
+  let data = {}
+  try {
+    data = JSON.parse(fs.readFileSync(file, 'utf8'))
+  } catch (err) {
+    // site.json is required; about.json is optional.
+    if (err.code !== 'ENOENT' || file === config.paths.siteFile) throw err
   }
+  const value = clean(data && typeof data === 'object' ? data : {})
+  cache.set(file, value)
+  return value
 }
+
+/* ---------- Small cleaners ---------- */
+
+const text = (value) => (typeof value === 'number' ? String(value) : typeof value === 'string' ? value.trim() : '')
+const list = (value) => (Array.isArray(value) ? value : [])
+const textList = (value) => list(value).map(text).filter(Boolean)
+const paragraphs = (value) =>
+  typeof value === 'string' ? value.split(/\n\s*\n/).map(text).filter(Boolean) : textList(value)
+
+/** "https://lukas.se/" → "https://lukas.se"; anything that is not http(s) → "" */
+function siteUrl(value) {
+  const url = text(value).replace(/\/+$/, '')
+  return /^https?:\/\/[^/]+/i.test(url) ? url : ''
+}
+
+/** The CV link: a file in public/ (e.g. "/files/cv.pdf") or a link to another site. */
+function cvLink(value) {
+  const cv = text(value)
+  if (!cv) return ''
+  if (isExternal(cv)) return isSafeUrl(cv) ? cv : ''
+  if (cv.startsWith('/') && !cv.startsWith('//')) {
+    if (fs.existsSync(path.join(config.paths.public, cv))) return cv
+    warnOnce(`[site] "cv" in site.json points to ${cv}, but public${cv} does not exist. The CV button is hidden.`)
+  }
+  return ''
+}
+
+/* ---------- Public API ---------- */
 
 function getSite() {
-  if (!config.isProduction) return readSite()
-  cached ??= readSite()
-  return cached
+  return load(config.paths.siteFile, (data) => ({
+    ...SITE_DEFAULTS,
+    ...data,
+    url: siteUrl(data.url),
+    location: text(data.location),
+    availability: text(data.availability),
+    cv: cvLink(data.cv),
+    social: list(data.social).filter((link) => link && link.label && isSafeUrl(link.url)),
+  }))
 }
 
-module.exports = { getSite }
+/** Timeline entries: { period, title, place, text } */
+const entries = (value) =>
+  list(value)
+    .filter((entry) => entry && text(entry.title))
+    .map((entry) => ({
+      period: text(entry.period),
+      title: text(entry.title),
+      place: text(entry.place),
+      text: text(entry.text),
+    }))
+
+function getAbout() {
+  return load(config.paths.aboutFile, (data) => ({
+    bio: paragraphs(data.bio),
+    experience: entries(data.experience),
+    education: entries(data.education),
+    skills: list(data.skills)
+      .filter((group) => group && textList(group.items).length)
+      .map((group) => ({ group: text(group.group), items: textList(group.items) })),
+    testimonials: list(data.testimonials)
+      .filter((quote) => quote && text(quote.quote))
+      .map((quote) => ({ quote: text(quote.quote), name: text(quote.name), role: text(quote.role) })),
+  }))
+}
+
+module.exports = { getSite, getAbout }

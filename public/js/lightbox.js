@@ -16,15 +16,15 @@
   function build() {
     dialog = document.createElement('dialog')
     dialog.className = 'lightbox'
-    dialog.setAttribute('aria-label', 'Image viewer')
+    dialog.setAttribute('aria-label', 'Bildvisare')
     dialog.innerHTML = `
       <figure class="lightbox__figure">
         <img class="lightbox__image" alt="">
         <figcaption class="lightbox__caption"></figcaption>
       </figure>
-      <button class="lightbox__button lightbox__close" type="button" aria-label="Close">✕</button>
-      <button class="lightbox__button lightbox__prev" type="button" aria-label="Previous image">←</button>
-      <button class="lightbox__button lightbox__next" type="button" aria-label="Next image">→</button>
+      <button class="lightbox__button lightbox__close" type="button" aria-label="Stäng">✕</button>
+      <button class="lightbox__button lightbox__prev" type="button" aria-label="Föregående bild">←</button>
+      <button class="lightbox__button lightbox__next" type="button" aria-label="Nästa bild">→</button>
     `
     document.body.append(dialog)
 

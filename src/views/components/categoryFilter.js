@@ -12,8 +12,8 @@ function categoryFilter(categories, total) {
     html`<button class="filters__button" type="button" data-filter="${key}" aria-pressed="${pressed}">${label}<span class="filters__count">${count}</span></button>`
 
   return html`
-  <div class="filters" role="group" aria-label="Filter works by category" data-filter-bar hidden>
-    ${button('all', 'All', total, 'true')}
+  <div class="filters" role="group" aria-label="Filtrera verk efter kategori" data-filter-bar hidden>
+    ${button('all', 'Alla', total, 'true')}
     ${categories.map((category) => button(category.key, category.label, category.count, 'false'))}
   </div>`
 }

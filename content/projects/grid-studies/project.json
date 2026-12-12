@@ -2,20 +2,49 @@
   "title": "Grid Studies",
   "year": 2025,
   "category": "Design",
-  "summary": "A poster series exploring how far a strict grid can bend.",
-  "role": "Graphic design",
-  "tools": ["Illustrator", "Risograph print"],
+  "summary": "En affischserie som undersöker hur långt ett strikt rutnät kan böjas.",
+  "role": "Grafisk design",
+  "team": "Soloprojekt",
+  "duration": "3 veckor",
+  "tools": [
+    "Illustrator",
+    "Risotryck"
+  ],
   "cover": {
     "src": "cover.svg",
-    "alt": "Geometric composition of circles, triangles and squares in blue, yellow and red"
+    "alt": "Geometrisk komposition av cirklar, trianglar och kvadrater i blått, gult och rött"
   },
-  "description": [
-    "Grid Studies is a series of posters built on one rule: every shape must sit on the same twelve-column grid.",
-    "Each poster tests a single idea, such as form, colour or rhythm, to see how much variety a fixed system can hold before it stops feeling like a system."
+  "metrics": [
+    {
+      "value": "3",
+      "label": "affischer"
+    },
+    {
+      "value": "12",
+      "label": "kolumner i rutnätet"
+    }
   ],
+  "description": [
+    "Grid Studies är en serie affischer byggda på en enda regel: varje form måste ligga i samma rutnät med tolv kolumner.",
+    "Varje affisch prövar en idé, som form, färg eller rytm, för att se hur mycket variation ett fast system rymmer innan det slutar kännas som ett system."
+  ],
+  "challenge": "Att få fram variation och överraskning utan att bryta mot rutnätet en enda gång.",
+  "contributions": [
+    "Tog fram rutnätet och reglerna för serien",
+    "Designade och tryckte tre affischer i risograf"
+  ],
+  "outcome": "Serien visade att rutnätet tålde mer än jag trodde: tre helt olika affischer ur samma regler.",
   "images": [
-    { "src": "poster-form.svg", "alt": "Poster with a red circle, blue square and yellow triangle above the word FORM", "caption": "No. 1: Form" },
-    { "src": "poster-colour.svg", "alt": "Dark poster with a three-by-three grid of coloured shapes above the word COLOUR", "caption": "No. 2: Colour" }
+    {
+      "src": "poster-form.svg",
+      "alt": "Affisch med en röd cirkel, en blå kvadrat och en gul triangel ovanför ordet FORM",
+      "caption": "Nr 1: Form"
+    },
+    {
+      "src": "poster-colour.svg",
+      "alt": "Mörk affisch med ett rutnät av färgade former ovanför ordet COLOUR",
+      "caption": "Nr 2: Färg"
+    }
   ],
   "links": [],
   "order": 2

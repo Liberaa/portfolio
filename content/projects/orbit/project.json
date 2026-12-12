@@ -1,18 +1,39 @@
 {
   "title": "Orbit",
   "year": 2024,
-  "category": "Game",
-  "summary": "A one-button browser game about falling into orbit.",
-  "role": "Game design & programming",
-  "tools": ["JavaScript", "Canvas API"],
+  "category": "Spel",
+  "summary": "Ett webbläsarspel med en enda knapp, om att falla in i omloppsbana.",
+  "role": "Speldesign & programmering",
+  "team": "2 personer",
+  "duration": "Game jam, 48 timmar",
+  "tools": [
+    "JavaScript",
+    "Canvas API"
+  ],
   "cover": {
     "src": "cover.svg",
-    "alt": "Planets on circular orbits around a yellow star against a dark sky"
+    "alt": "Planeter i cirkelbanor runt en gul stjärna mot en mörk himmel"
   },
-  "description": [
-    "In Orbit you have one button: hold it to boost. The challenge is to slip into a stable orbit around each planet without crashing or drifting off into space.",
-    "The physics runs at a fixed time step, so the game feels the same on a fast desktop and on an old phone."
+  "metrics": [
+    {
+      "value": "48 h",
+      "label": "från idé till spelbart"
+    },
+    {
+      "value": "12",
+      "label": "banor"
+    }
   ],
+  "description": [
+    "I Orbit har du en knapp: håll in den för att accelerera. Utmaningen är att glida in i en stabil bana runt varje planet utan att krascha eller driva ut i rymden.",
+    "Fysiken körs med fast tidssteg, så spelet känns likadant på en snabb dator och på en gammal mobil."
+  ],
+  "challenge": "Att göra ett spel med en enda knapp som ändå känns djupt, på 48 timmar.",
+  "contributions": [
+    "Programmerade fysiken med fast tidssteg",
+    "Designade och balanserade alla tolv banor"
+  ],
+  "outcome": "Spelet blev klart inom jammet och går att spela direkt i webbläsaren, på dator och mobil.",
   "links": [],
   "order": 4
 }

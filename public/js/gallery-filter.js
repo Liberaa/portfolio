@@ -27,7 +27,7 @@
       button.setAttribute('aria-pressed', String(button.dataset.filter === filter))
     })
 
-    if (status) status.textContent = `${visible} ${visible === 1 ? 'work' : 'works'}`
+    if (status) status.textContent = `${visible} verk`
   }
 
   function filterWithTransition(filter) {

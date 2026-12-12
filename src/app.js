@@ -14,6 +14,10 @@ const errorHandler = require('./middleware/errorHandler')
 
 const app = express()
 
+// Hosting providers put a proxy in front of the app: trust it for the visitor's
+// protocol and host, so absolute links (share cards, sitemap) use https.
+app.set('trust proxy', config.isProduction ? 1 : false)
+
 app.use(
   helmet({
     contentSecurityPolicy: {

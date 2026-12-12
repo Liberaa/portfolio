@@ -4,8 +4,10 @@
  */
 const { html } = require('../utils/html')
 const { renderPage } = require('../views/render')
+const { getSite } = require('../services/siteService')
 const projectService = require('../services/projectService')
 const details = require('../views/components/projectDetails')
+const { shareImage, projectSchema } = require('../views/seo')
 
 async function show(req, res, next) {
   const entry = await projectService.getProject(req.params.slug)
@@ -13,21 +15,26 @@ async function show(req, res, next) {
 
   const { project, previous, following, total } = entry
   const totalText = String(total).padStart(2, '0')
+  const site = getSite()
 
   renderPage(res, 'project', {
     title: project.title,
     description: project.summary,
     nav: 'work',
     scripts: project.images.length ? ['/js/lightbox.js'] : [],
+    share: { image: project.slug, type: 'article' },
+    structuredData: (base) => projectSchema(project, site, base, shareImage(project.slug)),
     data: {
       slug: project.slug,
-      position: `No. ${project.number} / ${totalText}`,
+      position: `Nr ${project.number} / ${totalText}`,
       number: project.number,
-      eyebrow: [`No. ${project.number}`, project.category, project.year].filter(Boolean).join(' · '),
+      eyebrow: [`Nr ${project.number}`, project.category, project.year].filter(Boolean).join(' · '),
       projectTitle: project.title,
       summary: project.summary ? html`<p class="project__summary">${project.summary}</p>` : '',
       exhibit: details.exhibit(project),
+      metrics: details.metrics(project),
       description: details.description(project),
+      caseStudy: details.caseStudy(project),
       wallLabel: details.wallLabel(project),
       gallery: details.detailGallery(project),
       adjacent: details.adjacentNav(previous, following),

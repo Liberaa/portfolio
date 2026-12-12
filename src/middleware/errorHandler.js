@@ -16,17 +16,17 @@ function errorHandler(err, req, res, next) {
   if (res.headersSent) return next(err)
 
   let message = isServerError
-    ? 'Something went wrong on our side. Please try again in a moment.'
-    : 'That request could not be completed.'
+    ? 'Något gick fel hos oss. Försök igen om en liten stund.'
+    : 'Det gick inte att slutföra begäran.'
   if (!config.isProduction) message += ` (${err.message})`
 
   try {
     renderPage(res, 'error', {
       status,
-      title: isServerError ? 'Error' : 'Bad request',
+      title: isServerError ? 'Fel' : 'Felaktig begäran',
       data: {
         code: String(status),
-        heading: isServerError ? 'The lights went out' : 'That did not work',
+        heading: isServerError ? 'Ljuset gick ut' : 'Det där gick inte',
         message,
       },
     })

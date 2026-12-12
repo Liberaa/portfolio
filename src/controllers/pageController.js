@@ -3,8 +3,10 @@
  */
 const { html } = require('../utils/html')
 const { renderPage } = require('../views/render')
-const { getSite } = require('../services/siteService')
+const { getSite, getAbout } = require('../services/siteService')
 const contactList = require('../views/components/contactList')
+const aboutSections = require('../views/components/aboutSections')
+const { personSchema } = require('../views/seo')
 
 /** Optional framed portrait: set "portrait": { "src": "/images/me.jpg", "alt": "…" } in site.json. */
 function portrait(site) {
@@ -21,14 +23,23 @@ function portrait(site) {
 
 function about(req, res) {
   const site = getSite()
+  const content = getAbout()
 
   renderPage(res, 'about', {
-    title: 'About',
+    title: 'Om mig',
     nav: 'about',
+    structuredData: (base) => personSchema(site, base, content),
     data: {
       name: site.name,
+      bio: content.bio.map((paragraph) => html`<p>${paragraph}</p>`),
       portrait: portrait(site),
       contact: contactList(site),
+      cv: site.cv
+        ? html`<a class="button wall-label__cv" href="${site.cv}" download>Ladda ner CV <span aria-hidden="true">↓</span></a>`
+        : '',
+      history: aboutSections.history(content),
+      skills: aboutSections.skills(content),
+      testimonials: aboutSections.testimonials(content),
     },
   })
 }

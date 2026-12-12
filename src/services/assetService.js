@@ -43,8 +43,9 @@ const modifiedAt = (file) => {
   }
 }
 
-/** The file in public/ that a URL path points to, or null (never anything outside public/). */
+/** The file in public/ that a URL path points to, or null (never outside public/, never a dotfile). */
 function publicFile(urlPath) {
+  if (urlPath.split(/[\\/]/).some((part) => part.startsWith('.'))) return null
   const file = path.join(config.paths.public, urlPath)
   const relative = path.relative(config.paths.public, file)
   if (!relative || relative.startsWith('..') || path.isAbsolute(relative)) return null

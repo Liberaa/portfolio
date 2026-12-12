@@ -31,3 +31,160 @@
 .portrait .frame__image {
   aspect-ratio: 4 / 5;
 }
+
+.wall-label__cv {
+  width: 100%;
+  margin-top: 1.5rem;
+}
+
+/* ---------- The CV part: experience, education, skills, quotes ---------- */
+
+.about > .cv-section,
+.cv-history {
+  margin-top: var(--section-gap);
+}
+
+.cv-history {
+  display: grid;
+  gap: clamp(3.5rem, 7vw, 5rem);
+}
+
+@media (min-width: 56rem) {
+  .cv-history {
+    grid-template-columns: 1fr 1fr;
+    gap: 6rem;
+  }
+}
+
+.cv-section__title {
+  padding-bottom: 1.1rem;
+  border-bottom: 1px solid var(--color-ink);
+  font-size: clamp(2.2rem, 4.5vw, 3.4rem);
+  font-weight: 300;
+  line-height: 1;
+  letter-spacing: -0.04em;
+}
+
+/* Timeline: the period on the left, like the dates in an exhibition history. */
+.timeline__entry {
+  display: grid;
+  grid-template-columns: 7.5rem minmax(0, 1fr);
+  gap: 1.5rem;
+  padding-block: 1.6rem;
+  border-bottom: 1px solid var(--color-line);
+}
+
+@media (max-width: 34rem) {
+  .timeline__entry {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.4rem;
+  }
+}
+
+.timeline__period {
+  padding-top: 0.5rem;
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--color-accent);
+  font-variant-numeric: tabular-nums;
+}
+
+.timeline__title {
+  font-size: 1.45rem;
+  font-weight: 400;
+  letter-spacing: -0.015em;
+}
+
+.timeline__place {
+  margin-top: 0.15rem;
+  font-family: var(--font-serif);
+  font-style: italic;
+  color: var(--color-ink-soft);
+}
+
+.timeline__text {
+  max-width: 36rem;
+  margin-top: 0.6rem;
+  line-height: 1.65;
+  color: var(--color-ink-soft);
+}
+
+.skills {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+  gap: 2.5rem 3rem;
+  margin-top: 2.25rem;
+}
+
+.skills__title {
+  font-family: var(--font-sans);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--color-ink-soft);
+}
+
+.skills .tag-list {
+  margin-top: 0.9rem;
+}
+
+.skills .tag-list li {
+  padding: 0.4rem 1rem;
+  background: var(--color-surface);
+  font-size: 0.95rem;
+}
+
+.quotes {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 24rem), 1fr));
+  gap: 2rem;
+  margin-top: 2.25rem;
+}
+
+.quote {
+  position: relative;
+  isolation: isolate;
+  padding: clamp(1.75rem, 3vw, 2.5rem);
+  border-top: 2px solid var(--color-accent);
+  background: var(--color-surface);
+  box-shadow: var(--shadow-card);
+}
+
+/* A large quotation mark in the corner. */
+.quote::before {
+  content: "\201D";
+  position: absolute;
+  top: 0.1rem;
+  right: 1.5rem;
+  z-index: -1;
+  font-family: var(--font-serif);
+  font-size: 7rem;
+  line-height: 1;
+  color: var(--color-line);
+}
+
+.quote__text p {
+  font-family: var(--font-serif);
+  font-size: clamp(1.25rem, 2vw, 1.5rem);
+  font-style: italic;
+  font-weight: 350;
+  line-height: 1.45;
+}
+
+.quote__by {
+  display: grid;
+  gap: 0.15rem;
+  margin-top: 1.5rem;
+}
+
+.quote__name {
+  font-weight: 600;
+}
+
+.quote__role {
+  font-size: 0.9rem;
+  color: var(--color-ink-soft);
+}

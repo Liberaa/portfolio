@@ -17,6 +17,7 @@ module.exports = {
     public: path.join(ROOT, 'public'),
     views: path.join(ROOT, 'src', 'views'),
     siteFile: path.join(ROOT, 'content', 'site.json'),
+    aboutFile: path.join(ROOT, 'content', 'about.json'),
     projects: path.join(ROOT, 'content', 'projects'),
   },
 }

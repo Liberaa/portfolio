@@ -1,6 +1,6 @@
 <article class="project" data-slug="{{ slug }}" data-position="{{ position }}">
   <header class="project__header container">
-    <a class="back-link" href="/"><span aria-hidden="true">←</span> Back to the collection</a>
+    <a class="back-link" href="/"><span aria-hidden="true">←</span> Tillbaka till samlingen</a>
     <span class="project__numeral" aria-hidden="true">{{ number }}</span>
     <p class="eyebrow">{{ eyebrow }}</p>
     <h1 class="project__title">{{ projectTitle }}</h1>
@@ -9,13 +9,17 @@
 
   <div class="container">
     {{ exhibit }}
+    {{ metrics }}
   </div>
 
   <div class="project__body container">
-    <div class="project__text prose">
-      {{ description }}
+    <div class="project__text">
+      <div class="prose">
+        {{ description }}
+      </div>
+      {{ caseStudy }}
     </div>
-    <aside class="wall-label" aria-label="Project details">
+    <aside class="wall-label" aria-label="Om projektet">
       {{ wallLabel }}
     </aside>
   </div>

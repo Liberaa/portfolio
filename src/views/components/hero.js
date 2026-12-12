@@ -16,12 +16,34 @@ function splitLetters(text) {
   )}</span>`
 }
 
-/** Exhibition-style facts next to the intro: works, disciplines, years. */
-function exhibitionFacts({ count, categories, years }) {
+/** The line above the name: "open to work" (with a green light) or the exhibition title. */
+function heroEyebrow(site, years) {
+  if (site.availability) {
+    return html`<p class="hero__eyebrow eyebrow hero__eyebrow--available"><span class="hero__dot" aria-hidden="true"></span>${site.availability}</p>`
+  }
+  const title = years ? `Portfölj — utvalda verk ${years}` : 'Portfölj — utvalda verk'
+  return html`<p class="hero__eyebrow eyebrow"><span class="hero__dot" aria-hidden="true"></span>${title}</p>`
+}
+
+/** What a recruiter looks for first: the CV and a way to get in touch. */
+function heroActions(site) {
+  const contactUrl = site.email ? `mailto:${site.email}` : '#contact'
+  return html`
+  <div class="hero__actions">
+    ${site.cv
+      ? html`<a class="button" href="${site.cv}" download>Ladda ner CV <span aria-hidden="true">↓</span></a>`
+      : ''}
+    <a class="button${site.cv ? ' button--ghost' : ''}" href="${contactUrl}">Kontakta mig</a>
+  </div>`
+}
+
+/** Exhibition-style facts next to the intro: where you are, works, disciplines, years. */
+function exhibitionFacts({ location, count, categories, years }) {
   const rows = [
-    ['Works', String(count).padStart(2, '0')],
-    ['Disciplines', categories.map((category) => category.label).join(', ')],
-    ['Years', years],
+    ['Baserad i', location],
+    ['Verk', String(count).padStart(2, '0')],
+    ['Områden', categories.map((category) => category.label).join(', ')],
+    ['År', years],
   ].filter(([, value]) => value)
 
   return html`
@@ -30,4 +52,4 @@ function exhibitionFacts({ count, categories, years }) {
   </dl>`
 }
 
-module.exports = { splitLetters, exhibitionFacts }
+module.exports = { splitLetters, heroEyebrow, heroActions, exhibitionFacts }

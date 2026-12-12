@@ -1,17 +1,22 @@
 {
   "title": "Pixel Garden",
   "year": 2024,
-  "category": "Generative",
-  "summary": "Pixel flowers that grow from the time of day.",
-  "role": "Creative coding",
-  "tools": ["JavaScript", "SVG"],
+  "category": "Generativ konst",
+  "summary": "Pixelblommor som växer fram ur tiden på dygnet.",
+  "role": "Kreativ kodning",
+  "team": "Soloprojekt",
+  "duration": "2 veckor",
+  "tools": [
+    "JavaScript",
+    "SVG"
+  ],
   "cover": {
     "src": "cover.svg",
-    "alt": "Five blocky pixel flowers in pink, blue, white, red and purple against a dark green background"
+    "alt": "Fem kantiga pixelblommor i rosa, blått, vitt, rött och lila mot en mörkgrön bakgrund"
   },
   "description": [
-    "Pixel Garden plants a new flower every hour. Its height, colour and position come from the current time, so the garden is different every time you visit.",
-    "The project was an exercise in doing a lot with very little: every flower is made from seven squares."
+    "Pixel Garden planterar en ny blomma varje timme. Höjd, färg och plats bestäms av klockan, så trädgården ser annorlunda ut varje gång du kommer tillbaka.",
+    "Projektet var en övning i att göra mycket med väldigt lite: varje blomma består av sju kvadrater."
   ],
   "links": [],
   "order": 5

@@ -43,6 +43,15 @@
   color: var(--color-ink-soft);
 }
 
+/* What the work is made with, like the medium line on a museum label. */
+.placard__medium {
+  margin-top: 0.45rem;
+  font-size: 0.8rem;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  color: var(--color-ink-soft);
+}
+
 .placard__summary {
   margin-top: 0.7rem;
   padding-top: 0.7rem;

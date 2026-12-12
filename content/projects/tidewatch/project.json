@@ -1,22 +1,57 @@
 {
   "title": "Tidewatch",
   "year": 2026,
-  "category": "Web",
-  "summary": "A calm dashboard for tide times, water levels and wind.",
-  "role": "Design & development",
-  "tools": ["Node.js", "Express", "JavaScript", "CSS"],
+  "category": "Webb",
+  "summary": "En lugn instrumentpanel för tidvatten, vattennivå och vind.",
+  "role": "Design & utveckling",
+  "team": "Soloprojekt",
+  "duration": "8 veckor",
+  "tools": [
+    "Node.js",
+    "Express",
+    "JavaScript",
+    "CSS"
+  ],
   "cover": {
     "src": "cover.svg",
-    "alt": "Layered blue waves under an orange sun"
+    "alt": "Blå vågor i lager under en orange sol"
   },
-  "description": [
-    "Tidewatch shows when the next high and low tide arrive, together with the water level and wind, on one quiet screen.",
-    "The server fetches forecast data, caches it, and sends the browser a small, ready-to-draw summary, so the page stays fast even on a weak mobile connection.",
-    "The hardest part was the tide curve: drawing a smooth line through irregular measurements without making the forecast look more certain than it is."
+  "metrics": [
+    {
+      "value": "1,2 s",
+      "label": "laddtid över 3G"
+    },
+    {
+      "value": "48 h",
+      "label": "prognos framåt"
+    },
+    {
+      "value": "14 kB",
+      "label": "data per besök"
+    }
   ],
+  "description": [
+    "Tidewatch visar när nästa hög- och lågvatten kommer, tillsammans med vattennivå och vind, på en enda lugn skärm.",
+    "Servern hämtar prognosdata, cachar den och skickar en liten, färdig sammanfattning till webbläsaren, så att sidan är snabb även på en svag mobilanslutning."
+  ],
+  "challenge": "Prognosdatan kommer i oregelbundna mätpunkter från flera källor, och sidan måste fungera på en svag mobilanslutning nere vid vattnet.",
+  "contributions": [
+    "Gjorde skisser och designade gränssnittet mobil först",
+    "Byggde ett API i Node.js och Express som hämtar, cachar och sammanfattar prognoser",
+    "Ritade tidvattenkurvan som en mjuk linje utan att få prognosen att se säkrare ut än den är"
+  ],
+  "outcome": "Sidan laddar på drygt en sekund över 3G och skickar bara 14 kB data per besök.",
   "images": [
-    { "src": "dashboard.svg", "alt": "Dashboard with tide time, water level, wind and a 48-hour tide chart", "caption": "The desktop dashboard" },
-    { "src": "mobile.svg", "alt": "Phone screen showing the current water level", "caption": "The mobile view, built first" }
+    {
+      "src": "dashboard.svg",
+      "alt": "Instrumentpanel med tid för tidvatten, vattennivå, vind och ett diagram över 48 timmar",
+      "caption": "Instrumentpanelen på dator"
+    },
+    {
+      "src": "mobile.svg",
+      "alt": "Mobilskärm som visar aktuell vattennivå",
+      "caption": "Mobilvyn, som byggdes först"
+    }
   ],
   "links": [],
   "order": 1

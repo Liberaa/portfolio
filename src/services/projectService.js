@@ -116,7 +116,7 @@ function normalizeProject(slug, data) {
   if (!coverSrc) throw new Error('"cover.src" is required (an image file in the project folder)')
 
   const media = (file) => `/media/projects/${slug}/${encodeURI(file)}`
-  const category = text(data.category) || 'Other'
+  const category = text(data.category) || 'Övrigt'
 
   return {
     slug,
@@ -127,8 +127,17 @@ function normalizeProject(slug, data) {
     categoryKey: slugify(category),
     summary: text(data.summary),
     role: text(data.role),
+    team: text(data.team),
+    duration: text(data.duration),
     tools: textList(data.tools),
     description: paragraphs(data.description),
+    // The case study: what the problem was, what you did, and what came of it.
+    challenge: paragraphs(data.challenge),
+    contributions: textList(data.contributions),
+    outcome: paragraphs(data.outcome),
+    metrics: list(data.metrics)
+      .filter((metric) => metric && text(metric.value) && text(metric.label))
+      .map((metric) => ({ value: text(metric.value), label: text(metric.label) })),
     cover: { src: media(coverSrc), alt: text(data.cover.alt) },
     images: list(data.images)
       .filter((image) => image && text(image.src))
@@ -139,7 +148,7 @@ function normalizeProject(slug, data) {
       })),
     links: list(data.links)
       .filter((link) => link && isSafeUrl(link.url))
-      .map((link) => ({ label: text(link.label) || 'Visit', url: link.url })),
+      .map((link) => ({ label: text(link.label) || 'Besök', url: link.url })),
     frame: FRAMES.includes(data.frame) ? data.frame : null,
     order: Number.isFinite(data.order) ? data.order : Infinity,
     draft: data.draft === true,

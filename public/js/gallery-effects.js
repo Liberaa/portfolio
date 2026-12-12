@@ -1,7 +1,7 @@
 /**
  * Pointer effects for the gallery wall (mouse / trackpad only):
  *  - each frame tilts towards the pointer, with a glass glare that follows it
- *  - a round "View" label follows the pointer over works
+ *  - a round "Visa" (view) label follows the pointer over works
  * Skipped on touch screens and for visitors who prefer reduced motion.
  *
  * Performance: the event listeners only note where the pointer is. The real
@@ -21,7 +21,7 @@
   const label = document.createElement('div')
   label.className = 'cursor-label'
   label.setAttribute('aria-hidden', 'true')
-  label.textContent = 'View'
+  label.textContent = 'Visa'
   document.body.append(label)
   document.documentElement.classList.add('has-cursor-label')
 

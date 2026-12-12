@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="{{ theme }}">
+<html lang="sv" data-theme="{{ theme }}">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -8,16 +8,14 @@
   <meta name="color-scheme" content="light dark">
   <meta name="theme-color" content="#eeeae3" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#141210" media="(prefers-color-scheme: dark)">
-  <meta property="og:type" content="website">
-  <meta property="og:title" content="{{ title }}">
-  <meta property="og:description" content="{{ description }}">
+  {{ seo }}
   <link rel="icon" href="{{ favicon }}" type="image/svg+xml">
   {{ fontPreloads }}
   <link rel="stylesheet" href="{{ stylesheet }}">
   {{ scripts }}
 </head>
 <body class="{{ bodyClass }}">
-  <a class="skip-link" href="#main">Skip to content</a>
+  <a class="skip-link" href="#main">Hoppa till innehållet</a>
   {{ header }}
   <main id="main" class="site-main">
     {{ content }}

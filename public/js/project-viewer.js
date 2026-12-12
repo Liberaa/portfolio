@@ -21,12 +21,12 @@
 
   const viewer = document.createElement('dialog')
   viewer.className = 'viewer'
-  viewer.setAttribute('aria-label', 'Project')
+  viewer.setAttribute('aria-label', 'Projekt')
   viewer.innerHTML = `
     <div class="viewer__bar">
       <div class="container viewer__bar-inner">
-        <span class="viewer__position">The collection</span>
-        <button class="viewer__close" type="button">Close <span aria-hidden="true">✕</span></button>
+        <span class="viewer__position">Samlingen</span>
+        <button class="viewer__close" type="button">Stäng <span aria-hidden="true">✕</span></button>
       </div>
     </div>
     <div class="viewer__content"></div>
@@ -100,7 +100,7 @@
   function show({ article, title }) {
     content.replaceChildren(article)
     document.title = title
-    position.textContent = article.dataset.position || 'The collection'
+    position.textContent = article.dataset.position || 'Samlingen'
     viewer.scrollTop = 0
   }
 

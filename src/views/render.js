@@ -14,6 +14,7 @@ const { toHtml, trusted, html } = require('../utils/html')
 const { getSite } = require('../services/siteService')
 const { STYLESHEET, assetUrl } = require('../services/assetService')
 const { getTheme } = require('../utils/theme')
+const seo = require('./seo')
 const siteHeader = require('./components/header')
 const siteFooter = require('./components/footer')
 
@@ -52,23 +53,44 @@ function fill(template, data, templateName) {
  * @param {string} [options.nav]          Which nav item is current: "work" | "about".
  * @param {string[]} [options.scripts]    Browser scripts to load, e.g. ["/js/lightbox.js"].
  * @param {number} [options.status]       HTTP status, default 200.
+ * @param {object} [options.share]        Link previews: { image: share card name (default "site"), type: "website" | "article" }.
+ * @param {Function} [options.structuredData]  (baseUrl) => schema.org data for search engines.
  * @param {object} [options.data]         Values for the page's {{ placeholders }}.
  */
 function renderPage(res, page, options = {}) {
-  const { title, description, nav = null, scripts = [], status = 200, data = {} } = options
+  const { title, description, nav = null, scripts = [], status = 200, share = {}, structuredData, data = {} } = options
   const site = getSite()
+  const req = res.req
 
   const content = fill(readTemplate(`pages/${page}.html`), data, `pages/${page}.html`)
 
   const defaultTitle = site.role ? `${site.name} — ${site.role}` : site.name
   const documentTitle = title ? `${title} — ${site.name}` : defaultTitle
+  const metaDescription = description || site.description
+
+  // Error pages stay out of search results; every other page gets share and search tags.
+  let seoTags = html`<meta name="robots" content="noindex">`
+  if (status < 400) {
+    const base = seo.baseUrl(req, site)
+    seoTags = seo.headTags({
+      base,
+      path: req.path,
+      title: documentTitle,
+      description: metaDescription,
+      siteName: site.name,
+      image: seo.shareImage(share.image),
+      type: share.type,
+      structuredData: structuredData?.(base),
+    })
+  }
 
   const document = fill(
     readTemplate('layout.html'),
     {
-      theme: getTheme(res.req),
+      theme: getTheme(req),
       title: documentTitle,
-      description: description || site.description,
+      description: metaDescription,
+      seo: seoTags,
       favicon: assetUrl('/images/favicon.svg'),
       fontPreloads: FONTS.map(
         (font) => html`<link rel="preload" href="${assetUrl(font)}" as="font" type="font/woff2" crossorigin>`,
