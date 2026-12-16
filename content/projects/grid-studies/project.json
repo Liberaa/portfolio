@@ -1,6 +1,6 @@
 {
   "title": "Grid Studies",
-  "featured": true,
+  "featured": false,
   "year": 2025,
   "category": "Design",
   "summary": "En affischserie som undersöker hur långt ett strikt rutnät kan böjas.",
@@ -48,5 +48,5 @@
     }
   ],
   "links": [],
-  "order": 2
+  "order": 3
 }

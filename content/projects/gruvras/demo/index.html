@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Gruvras</title>
+  <meta name="description" content="Ett slotspel med sex hjul, laviner och gratissnurr. Spelas med låtsaspengar.">
+  <link rel="preload" href="fonts/fraunces.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="icon" href="symbols/guld.webp" type="image/webp">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="game-container" id="game">
+    <header class="header">
+      <h1 class="title">Gruvras</h1>
+      <p class="badge" aria-live="polite">
+        <span class="badge__label" id="multiplier-label">Multiplikator</span>
+        <strong id="multiplier">x1</strong>
+      </p>
+    </header>
+
+    <div class="reels-frame">
+      <div class="reels" id="reels" aria-label="Sex hjul med symboler" role="img"></div>
+      <div class="banner" id="banner" hidden>
+        <p class="banner__kicker">Bonus</p>
+        <p class="banner__title">10 gratissnurr</p>
+        <p class="banner__text">Multiplikatorn stiger från x3 till x15</p>
+      </div>
+    </div>
+
+    <p class="message" id="message" aria-live="polite">Snurra för att spela. Låtsaspengar, inga riktiga.</p>
+
+    <div class="controls">
+      <div class="meter">
+        <span class="meter__label">Saldo</span>
+        <output class="meter__value" id="balance">1 000,00 kr</output>
+      </div>
+
+      <div class="meter meter--bet">
+        <span class="meter__label" id="bet-label">Insats</span>
+        <div class="stepper" role="group" aria-labelledby="bet-label">
+          <button class="stepper__button" type="button" id="bet-down" aria-label="Lägre insats">−</button>
+          <output class="meter__value" id="bet-amount" value="10">10 kr</output>
+          <button class="stepper__button" type="button" id="bet-up" aria-label="Högre insats">+</button>
+        </div>
+      </div>
+
+      <button class="spin" type="button" id="spinButton">
+        <span class="spin__icon" aria-hidden="true"></span>
+        <span class="spin__text">Snurra</span>
+      </button>
+
+      <div class="meter">
+        <span class="meter__label">Vinst</span>
+        <output class="meter__value meter__value--win" id="win">0,00 kr</output>
+      </div>
+    </div>
+
+    <p class="footer">
+      <button class="link" type="button" id="rules-open">Så spelar du</button>
+      <span class="keyhint" aria-hidden="true">·</span>
+      <span class="keyhint">Mellanslag snurrar</span>
+      <button class="link" type="button" id="refill" hidden>Fyll på 1 000 kr</button>
+    </p>
+  </main>
+
+  <dialog class="rules" id="rules" aria-labelledby="rules-title">
+    <form class="rules__close" method="dialog"><button type="submit" aria-label="Stäng">×</button></form>
+    <h2 id="rules-title">Så spelar du</h2>
+    <ul>
+      <li>Varje hjul får mellan 2 och 7 rader i varje snurr, så det finns upp till 117 649 sätt att vinna.</li>
+      <li>Samma symbol på minst tre hjul i rad, från vänster, ger vinst. Var på hjulet den ligger spelar ingen roll.</li>
+      <li><strong>Wild</strong> ersätter alla symboler utom bonus.</li>
+      <li>Vinnande symboler sprängs och nya rasar in. Varje ras i rad höjer multiplikatorn: x1, x2, x3, x5.</li>
+      <li><strong>Bonus</strong> på de tre första hjulen ger 10 gratissnurr med multiplikator från x3 upp till x15.</li>
+    </ul>
+    <h3>Vinst per väg vid din insats</h3>
+    <table class="paytable" id="paytable">
+      <thead><tr><th scope="col">Symbol</th><th scope="col">3 hjul</th><th scope="col">4</th><th scope="col">5</th><th scope="col">6</th></tr></thead>
+      <tbody></tbody>
+    </table>
+  </dialog>
+
+  <script src="game.js"></script>
+</body>
+</html>

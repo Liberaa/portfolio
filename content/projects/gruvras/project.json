@@ -1,0 +1,52 @@
+{
+  "title": "Gruvras",
+  "featured": true,
+  "year": 2025,
+  "category": "Spel",
+  "summary": "Ett slotspel med sex hjul, laviner och gratissnurr, byggt från grunden i JavaScript.",
+  "role": "Spellogik och gränssnitt",
+  "team": "2 personer",
+  "duration": "1 vecka",
+  "tools": [
+    "JavaScript",
+    "CSS",
+    "HTML",
+    "Express",
+    "EJS",
+    "SQLite"
+  ],
+  "cover": {
+    "src": "cover.jpg",
+    "alt": "Slotspelet Gruvras: sex hjul med ädelstenar, guld och gruvvagnar i en träram, där en vinst lyser och 1,38 kr flyger upp"
+  },
+  "video": "preview.mp4",
+  "demo": "demo",
+  "description": [
+    "Gruvras är ett slotspel i Megaways-stil. Varje hjul får mellan två och sju rader i varje snurr, så antalet sätt att vinna ändras hela tiden och kan bli 117 649.",
+    "Vinnande symboler sprängs i bitar, resten faller ner och nya rasar in uppifrån. Varje ras i rad höjer multiplikatorn, och tre bonussymboler ger tio gratissnurr där multiplikatorn går upp till x15. Allt är vanlig JavaScript och CSS, utan spelmotor eller bibliotek.",
+    "Spelet byggdes som en del av en kasinosajt i ett grupparbete på två personer, där saldot hörde till användarkontot på servern. Versionen här körs fristående i webbläsaren med låtsaspengar och en vinsttabell som betalar tillbaka omkring 96 procent."
+  ],
+  "challenge": "Med upp till 117 649 vinstvägar ska varje vinst hittas, visas och sprängas i rätt ordning medan nya symboler rasar in, utan att animationerna krockar med varandra.",
+  "contributions": [
+    "Skrev vinstberäkningen som följer varje väg från första hjulet och framåt, där wild ersätter andra symboler",
+    "Byggde lavinen: vinnande symboler sprängs, resten faller på plats och nya fyller på tills inga vinster finns kvar",
+    "Stigande multiplikator för varje ras i rad, och en bonus med tio gratissnurr",
+    "Animerade landningar, grus, explosioner och skakande hjul med CSS",
+    "Gjorde spelets utseende, medan min gruppkamrat kopplade saldot till kontona på servern"
+  ],
+  "outcome": "Spelet går att spela direkt i ramen, med låtsaspengar.",
+  "images": [
+    {
+      "src": "gratissnurr.jpg",
+      "alt": "Gratissnurr med multiplikator x5: ramen lyser guld och tre lyktor på de tre första hjulen vinner",
+      "caption": "Gratissnurren, där multiplikatorn stiger till x15"
+    },
+    {
+      "src": "mobil.jpg",
+      "alt": "Spelet i en mobilskärm, med smalare hjul och knapparna i två rader under",
+      "caption": "På mobil"
+    }
+  ],
+  "frame": "oak",
+  "order": 1
+}

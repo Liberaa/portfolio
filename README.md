@@ -174,7 +174,7 @@ archive.
 
 Recruiters skim, so lead with the result: what you built, for whom, and what
 came of it. Numbers in `metrics` (users, speed, grade, size) catch the eye
-first. The six sample projects (all but DirektHem), including their figures and results, are
+first. The six sample projects (all but DirektHem and Gruvras), including their figures and results, are
 invented: replace them with your own work before the site goes live.
 
 ## Making it yours
