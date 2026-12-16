@@ -9,6 +9,7 @@ const config = require('./config')
 const routes = require('./routes')
 const assets = require('./middleware/assets')
 const mediaStatic = require('./middleware/mediaStatic')
+const imageCopies = require('./middleware/imageCopies')
 const notFound = require('./middleware/notFound')
 const errorHandler = require('./middleware/errorHandler')
 
@@ -41,9 +42,10 @@ app.use(
   }),
 )
 
-// Images that live next to each project's project.json.
+// Images that live next to each project's project.json: resized copies, and the files themselves.
 app.use(
   '/media/projects',
+  imageCopies,
   mediaStatic(config.paths.projects, { maxAge: config.isProduction ? '1d' : 0 }),
 )
 

@@ -226,10 +226,25 @@
     open(link.href, { card: link.closest('li[data-slug]'), mode: 'push' })
   })
 
-  // Start loading a project as soon as the pointer or keyboard focus reaches it.
+  /** Have the browser fetch a project's large cover, so its frame can fly in without waiting. */
+  function preloadExhibit(markup) {
+    const source = new DOMParser().parseFromString(markup, 'text/html').querySelector('.exhibit img')
+    if (!source) return
+    const image = new Image()
+    image.sizes = source.sizes
+    image.srcset = source.srcset
+    image.src = source.getAttribute('src')
+  }
+
+  // Start loading a project (and its cover) as soon as the pointer or keyboard focus reaches it.
+  const warmed = new Set()
   const prefetch = (event) => {
     const link = event.target.closest?.('li[data-slug]')?.querySelector('[data-project-link]')
-    if (link) fetchPage(link.href).catch(() => {})
+    if (!link || warmed.has(link.href)) return
+    warmed.add(link.href)
+    fetchPage(link.href)
+      .then(preloadExhibit)
+      .catch(() => warmed.delete(link.href))
   }
   main.addEventListener('pointerover', prefetch)
   main.addEventListener('focusin', prefetch)

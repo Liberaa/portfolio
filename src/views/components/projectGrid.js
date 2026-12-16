@@ -1,6 +1,10 @@
 const { html } = require('../../utils/html')
+const { imageAttrs } = require('./projectImage')
 
 const MEDIUM_TOOLS = 4
+// How wide a cover is shown on the wall (one, two or three columns, see pages/home.css),
+// measured inside the frame and mat.
+const WALL_SIZES = '(min-width: 90rem) 18.5rem, (min-width: 64rem) 21vw, (min-width: 40rem) 33vw, 66vw'
 
 /**
  * One framed artwork on the gallery wall, with its museum-style label.
@@ -17,7 +21,7 @@ function projectCard(project, index) {
     <span class="artwork__lamp" aria-hidden="true"></span>
     <div class="frame frame--${project.frame}">
       <div class="frame__mat">
-        <img class="frame__image" src="${project.cover.src}" alt="${project.cover.alt}"
+        <img class="frame__image"${imageAttrs(project.cover, WALL_SIZES)} alt="${project.cover.alt}"
              loading="${index < 3 ? 'eager' : 'lazy'}" decoding="async">
       </div>
     </div>

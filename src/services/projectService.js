@@ -17,6 +17,7 @@ const fs = require('fs/promises')
 const path = require('path')
 const config = require('../config')
 const { isSafeUrl, linkLabel } = require('../utils/url')
+const imageService = require('./imageService')
 
 const SLUG_PATTERN = /^[a-z0-9]+(?:-[a-z0-9]+)*$/
 const FRAMES = ['black', 'oak', 'white']
@@ -120,12 +121,7 @@ async function readProject(slug) {
   const file = path.join(config.paths.projects, slug, 'project.json')
   try {
     const data = JSON.parse(await fs.readFile(file, 'utf8'))
-    const project = normalizeProject(slug, data)
-    if (project.cover && !(await exists(slug, project.coverFile))) {
-      warn(`"${slug}": cover image "${project.coverFile}" not found, showing it without one`)
-      project.cover = null
-    }
-    return project
+    return await withImages(normalizeProject(slug, data))
   } catch (err) {
     const reason = err.code === 'ENOENT' ? 'no project.json found' : err.message
     warn(`Skipping "${slug}": ${reason}`)
@@ -145,7 +141,6 @@ function normalizeProject(slug, data) {
 
   const coverSrc = data.cover && text(data.cover.src)
 
-  const media = (file) => `/media/projects/${slug}/${encodeURI(file)}`
   const category = text(data.category) || 'Övrigt'
 
   return {
@@ -168,12 +163,12 @@ function normalizeProject(slug, data) {
     metrics: list(data.metrics)
       .filter((metric) => metric && text(metric.value) && text(metric.label))
       .map((metric) => ({ value: text(metric.value), label: text(metric.label) })),
-    cover: coverSrc ? { src: media(coverSrc), alt: text(data.cover.alt) } : null,
-    coverFile: coverSrc,
+    // File names for now; withImages() swaps in what the page needs (sizes, srcset).
+    cover: coverSrc ? { file: coverSrc, alt: text(data.cover.alt) } : null,
     images: list(data.images)
       .filter((image) => image && text(image.src))
       .map((image) => ({
-        src: media(text(image.src)),
+        file: text(image.src),
         alt: text(image.alt),
         caption: text(image.caption),
       })),
@@ -187,16 +182,19 @@ function normalizeProject(slug, data) {
   }
 }
 
-/** Whether a file in the project's folder exists (and stays inside it). */
-async function exists(slug, file) {
-  const folder = path.join(config.paths.projects, slug)
-  const target = path.resolve(folder, file)
-  if (!target.startsWith(folder + path.sep)) return false
-  try {
-    return (await fs.stat(target)).isFile()
-  } catch {
-    return false
+/** Looks up the cover and detail images; a missing file is left out with a warning. */
+async function withImages(project) {
+  const find = async ({ file, alt, ...rest }, what) => {
+    const image = await imageService.describe(project.slug, file, alt)
+    if (!image) warn(`"${project.slug}": ${what} "${file}" not found, showing the project without it`)
+    return image && { ...image, ...rest }
   }
+
+  const [cover, ...images] = await Promise.all([
+    project.cover && find(project.cover, 'cover image'),
+    ...project.images.map((image) => find(image, 'image')),
+  ])
+  return { ...project, cover: cover || null, images: images.filter(Boolean) }
 }
 
 /** Lowest "order" first; then newest year; then title A–Z. */

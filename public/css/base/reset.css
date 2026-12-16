@@ -27,6 +27,11 @@ video {
   max-width: 100%;
 }
 
+/* Images carry width and height attributes for their shape while loading; the CSS sets the size. */
+img {
+  height: auto;
+}
+
 input,
 button,
 textarea,

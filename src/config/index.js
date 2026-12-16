@@ -19,5 +19,7 @@ module.exports = {
     siteFile: path.join(ROOT, 'content', 'site.json'),
     aboutFile: path.join(ROOT, 'content', 'about.json'),
     projects: path.join(ROOT, 'content', 'projects'),
+    // Resized copies of project images, made by the server (safe to delete).
+    imageCache: process.env.IMAGE_CACHE_DIR || path.join(ROOT, '.cache', 'images'),
   },
 }

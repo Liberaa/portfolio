@@ -65,7 +65,8 @@ npm run dev      # http://localhost:3000, restarts when server code changes
     ├── routes/               URL → controller
     ├── controllers/          Gathers data for a page and renders it
     ├── services/             Reads content/ (projects and site settings);
-    │                         assetService bundles and fingerprints CSS, JS, fonts
+    │                         assetService bundles and fingerprints CSS, JS, fonts;
+    │                         imageService makes resized copies of project images
     ├── middleware/           404 page, error page, project images, cached assets
     ├── utils/                Safe HTML escaping, URL helpers
     └── views/
@@ -101,10 +102,13 @@ category, tech and links, and needs no image or text at all: a title and a
 link is enough. (Until any project is featured, every project with a cover
 hangs on the wall.)
 
-**Images.** Put them in the project's folder (`.jpg`, `.png`, `.webp`, `.svg`,
-`.gif` or `.avif`). Images are sent exactly as they are, so keep them light:
-around 2000 px wide at most, saved as `.webp` or a compressed `.jpg` (a few
-hundred KB each).
+**Images.** Put them in the project's folder (`.jpg`, `.png`, `.webp`, `.avif`,
+`.svg` or `.gif`), straight from your camera, phone or screenshot tool: no
+need to shrink them first. The server makes WebP copies 480, 800, 1200, 1600
+and 2400 px wide (never wider than the original) and each visitor's browser
+downloads the one that fits their screen, so a phone gets a small file and a
+large screen a sharp one. Phone photos are turned upright. SVG and GIF are sent
+as they are.
 
 | Field         | Required | What it does                                                         |
 | ------------- | -------- | -------------------------------------------------------------------- |
@@ -191,7 +195,9 @@ directly (from a shared link or Google) shows the full project page.
 CSS, JavaScript and font file a URL with a content hash
 (`/js/theme.f67693da2f.js`). Browsers keep those files for a year, and the URL
 changes the moment the file does, so returning visitors only download the page
-itself. Every animation moves things with `transform` and `opacity` only, which
+itself. Project images are resized with [sharp](https://sharp.pixelplumbing.com)
+and listed in `srcset`, and the cover of a work starts loading as soon as the
+pointer reaches it. Every animation moves things with `transform` and `opacity` only, which
 the GPU handles without repainting, and the page does no work at all while
 nobody touches it.
 
@@ -219,3 +225,8 @@ Search Console with the sitemap.
 
 In production, content and templates are cached in memory, so restart the app
 after changing content (redeploying does this automatically).
+
+On start, the server makes every resized image copy in the background and
+keeps them in `.cache/images` (and removes copies of images that are gone).
+The folder can be deleted at any time; set `IMAGE_CACHE_DIR` to keep it
+somewhere else, such as a disk that survives redeploys.

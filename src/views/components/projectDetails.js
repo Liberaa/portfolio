@@ -3,8 +3,25 @@
  */
 const { html } = require('../../utils/html')
 const { linkAttrs, newTabMark } = require('../../utils/url')
+const { imageAttrs } = require('./projectImage')
 
 const NUMERALS = ['I', 'II', 'III', 'IV']
+
+// How wide the detail images are shown: one, two or three columns (see .detail-grid).
+const DETAIL_SIZES =
+  '(min-width: 90rem) 23.5rem, (min-width: 71rem) calc(33vw - 4.5rem), (min-width: 46rem) calc(50vw - 5.5rem), calc(100vw - 5rem)'
+
+/**
+ * How wide the exhibit is shown: the page's width inside the frame, but no
+ * taller than 72% of the screen (see .frame__image--natural) and never
+ * larger than the image itself. The image takes its size from this, so each
+ * limit errs on the large side and the CSS has the final say.
+ */
+function exhibitSizes({ width, height }) {
+  const limits = ['82vw', '70rem']
+  if (width && height) limits.push(`${((72 * width) / height).toFixed(1)}vh`, `${width}px`)
+  return `min(${limits.join(', ')})`
+}
 
 /** The cover, hung large in its frame. Archive projects may have none. */
 function exhibit(project) {
@@ -13,11 +30,19 @@ function exhibit(project) {
   <figure class="exhibit">
     <div class="frame frame--large frame--${project.frame}">
       <div class="frame__mat">
-        <img class="frame__image frame__image--natural" src="${project.cover.src}"
-             alt="${project.cover.alt}" fetchpriority="high">
+        <img class="frame__image frame__image--natural"${imageAttrs(project.cover, exhibitSizes(project.cover))}
+             alt="${project.cover.alt}" fetchpriority="high"${naturalCap(project.cover)}>
       </div>
     </div>
   </figure>`
+}
+
+/**
+ * The exhibit is never shown larger than the image itself: a small
+ * screenshot stays crisp instead of being blown up to fill the frame.
+ */
+function naturalCap(image) {
+  return image.srcset && image.width ? html` style="max-width: min(100%, ${image.width}px)"` : ''
 }
 
 /** Key figures in large type, e.g. "1,2 s — load time on 3G". */
@@ -98,8 +123,8 @@ function detailGallery(project) {
         (image) => html`
         <li>
           <figure class="detail">
-            <a class="detail__link" href="${image.src}" data-lightbox data-caption="${image.caption}">
-              <img src="${image.src}" alt="${image.alt}" loading="lazy" decoding="async">
+            <a class="detail__link" href="${image.full}" data-lightbox data-caption="${image.caption}">
+              <img${imageAttrs(image, DETAIL_SIZES)} alt="${image.alt}" loading="lazy" decoding="async">
             </a>
             ${image.caption ? html`<figcaption class="detail__caption">${image.caption}</figcaption>` : ''}
           </figure>
