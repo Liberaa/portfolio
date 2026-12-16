@@ -1,6 +1,7 @@
 /**
  * Builds the Express app: security headers, static files, routes and error pages.
  */
+const path = require('path')
 const express = require('express')
 const helmet = require('helmet')
 const compression = require('compression')
@@ -10,6 +11,8 @@ const routes = require('./routes')
 const assets = require('./middleware/assets')
 const mediaStatic = require('./middleware/mediaStatic')
 const imageCopies = require('./middleware/imageCopies')
+const demos = require('./middleware/demos')
+const { getLiveOrigins } = require('./services/projectService')
 const notFound = require('./middleware/notFound')
 const errorHandler = require('./middleware/errorHandler')
 
@@ -19,17 +22,31 @@ const app = express()
 // protocol and host, so absolute links (share cards, sitemap) use https.
 app.set('trust proxy', config.isProduction ? 1 : false)
 
+app.use(compression())
+
+// Built demos run by their own rules (see middleware/demos.js), so they come before the portfolio's.
+app.use('/demos', demos)
+
+// Pages may show the live version of a project in a frame: allow those sites, and nothing else.
+app.use(async (req, res, next) => {
+  res.locals.liveOrigins = path.extname(req.path) ? [] : await getLiveOrigins()
+  next()
+})
+const liveOrigins = (req, res) => res.locals.liveOrigins.join(' ')
+
 app.use(
   helmet({
     contentSecurityPolicy: {
       directives: {
+        frameSrc: ["'self'", liveOrigins],
+        // Lets a page wake a sleeping live site up before the visitor presses Start.
+        connectSrc: ["'self'", liveOrigins],
         // Only force https once the site runs on a real domain.
         upgradeInsecureRequests: config.isProduction ? [] : null,
       },
     },
   }),
 )
-app.use(compression())
 
 // The pages link to CSS, JavaScript and fonts by fingerprinted URL, cached for a year.
 app.use(assets)

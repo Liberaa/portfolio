@@ -1,0 +1,310 @@
+/*
+ * Interactive works: the exhibit frame becomes a screen.
+ * .exhibit--interactive  the figure (data-stage = the address to run)
+ * .stage                 what is inside the mat: the cover, then the running project
+ * .stage__start          the Start button on the cover
+ * .stage__bar            the line under the frame: note and tools
+ * State classes from public/js/stage.js: .is-running, .is-loaded
+ */
+
+.exhibit--interactive {
+  flex-direction: column;
+  align-items: center;
+}
+
+.stage {
+  position: relative;
+  min-width: 0;
+}
+
+/* ---------- Start button ---------- */
+
+.stage__start {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  translate: -50% -50%;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.85rem;
+  padding: 0.7rem 1.45rem 0.7rem 0.7rem;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--color-ink) 90%, transparent);
+  color: var(--color-on-ink);
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  text-decoration: none;
+  white-space: nowrap;
+  box-shadow: 0 14px 34px -12px rgb(0 0 0 / 0.55);
+  transition: scale 0.45s var(--ease-spring), background-color 0.3s;
+}
+
+.stage__start:hover,
+.stage__start:focus-visible {
+  scale: 1.06;
+  color: var(--color-on-ink);
+  background: var(--color-ink);
+}
+
+/* On the dark blank screen the button is always light, in both themes. */
+.stage__blank ~ .stage__start,
+.stage__blank ~ .stage__start:hover,
+.stage__blank ~ .stage__start:focus-visible {
+  background: #f4efe6;
+  color: #1c1915;
+}
+
+/* Round accent disc with a play triangle and a slow pulse around it. */
+.stage__play {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 2.4rem;
+  height: 2.4rem;
+  border-radius: 50%;
+  background: var(--color-accent);
+}
+
+.stage__play::before {
+  content: "";
+  margin-left: 0.18rem;
+  border-style: solid;
+  border-width: 0.42rem 0 0.42rem 0.7rem;
+  border-color: transparent transparent transparent var(--color-on-accent);
+}
+
+.stage__play::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border: 2px solid var(--color-accent);
+  border-radius: 50%;
+  animation: stage-pulse 2.6s var(--ease-out) infinite;
+}
+
+@keyframes stage-pulse {
+  from {
+    scale: 1;
+    opacity: 0.75;
+  }
+  to {
+    scale: 1.85;
+    opacity: 0;
+  }
+}
+
+/* A work with nothing to show before it starts: a dark screen, its name under the button. */
+.stage__blank {
+  display: grid;
+  place-items: end center;
+  width: min(60rem, 82vw);
+  aspect-ratio: 16 / 10;
+  padding: 0 1.5rem 13%;
+  background:
+    radial-gradient(circle at 50% 45%, rgb(255 255 255 / 0.07), transparent 55%),
+    linear-gradient(#24211d, #131110);
+  color: rgb(255 255 255 / 0.4);
+  font-family: var(--font-serif);
+  font-size: clamp(1.4rem, 3.5vw, 2.6rem);
+  font-style: italic;
+  font-weight: 300;
+  letter-spacing: -0.02em;
+  text-align: center;
+}
+
+/* ---------- Running ---------- */
+
+.exhibit.is-running .frame {
+  width: 100%;
+}
+
+.exhibit.is-running .frame__mat {
+  padding: clamp(0.4rem, 1.1vw, 0.9rem);
+}
+
+.exhibit.is-running .stage {
+  flex: 1;
+}
+
+.exhibit.is-running .stage > :not(.stage__screen, .stage__loading) {
+  display: none;
+}
+
+.stage__screen {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  max-height: 80vh;
+  border: 0;
+  background: #fff;
+}
+
+/* On a phone the screen stands upright, like the phone itself. */
+@media (max-width: 40rem) {
+  .stage__screen {
+    aspect-ratio: 9 / 16;
+    max-height: 74svh;
+  }
+}
+
+.stage__loading {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 1.1rem;
+  padding: 2rem;
+  background: var(--color-surface);
+  color: var(--color-ink-soft);
+  font-family: var(--font-serif);
+  font-size: clamp(1rem, 1.6vw, 1.2rem);
+  font-style: italic;
+  text-align: center;
+  text-wrap: balance;
+  /* Quick demos never flash it: it only fades in if starting takes a moment. */
+  animation: stage-fade-in 0.4s 0.35s var(--ease) both;
+}
+
+.stage__spinner {
+  width: 2.25rem;
+  height: 2.25rem;
+  border: 2px solid var(--color-line);
+  border-top-color: var(--color-accent);
+  border-radius: 50%;
+  animation: stage-spin 0.9s linear infinite;
+}
+
+@keyframes stage-spin {
+  to {
+    rotate: 1turn;
+  }
+}
+
+@keyframes stage-fade-in {
+  from {
+    opacity: 0;
+  }
+}
+
+/* Fullscreen: the project fills the screen. */
+.stage:fullscreen {
+  background: var(--color-wall);
+}
+
+.stage:fullscreen .stage__screen {
+  width: 100vw;
+  height: 100vh;
+  max-height: none;
+  aspect-ratio: auto;
+}
+
+/* ---------- The line under the frame ---------- */
+
+.stage__bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem 1.75rem;
+  margin-top: clamp(1.25rem, 3vw, 1.75rem);
+  font-size: 0.85rem;
+  color: var(--color-ink-soft);
+}
+
+.stage__note {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  font-family: var(--font-serif);
+  font-size: 1rem;
+  font-style: italic;
+}
+
+.stage__tools {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.stage__tool {
+  padding: 0.4rem 0.9rem;
+  border: 1px solid var(--color-line);
+  border-radius: 999px;
+  background: none;
+  color: var(--color-ink);
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  text-decoration: none;
+  cursor: pointer;
+  transition: border-color 0.3s, background-color 0.3s, color 0.3s;
+}
+
+.stage__tool:hover,
+.stage__tool:focus-visible {
+  border-color: var(--color-ink);
+  background: var(--color-ink);
+  color: var(--color-on-ink);
+}
+
+.stage__tool[hidden] {
+  display: none;
+}
+
+/* ---------- "Interaktiv" badge (bar, wall placard, archive row) ---------- */
+
+.stage__badge,
+.placard__badge,
+.archive__badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.22rem 0.6rem 0.22rem 0.5rem;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--color-accent) 13%, transparent);
+  color: var(--color-accent);
+  font-family: var(--font-sans);
+  font-size: 0.6rem;
+  font-style: normal;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  line-height: 1.4;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.stage__badge::before,
+.placard__badge::before,
+.archive__badge::before {
+  content: "";
+  border-style: solid;
+  border-width: 0.24rem 0 0.24rem 0.4rem;
+  border-color: transparent transparent transparent currentColor;
+}
+
+.placard__badge {
+  float: right;
+  margin-top: -0.15rem;
+}
+
+.archive__badge {
+  position: relative;
+  top: -0.2em;
+  margin-left: 0.7rem;
+  vertical-align: middle;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .stage__play::after,
+  .stage__spinner {
+    animation: none;
+  }
+
+  .stage__start {
+    transition: none;
+  }
+}

@@ -51,6 +51,9 @@
       "url": "https://github.com/your-username/your-repo"
     }
   ],
+  "live": "https://your-project.onrender.com",
+  "demo": "demo",
+  "video": "preview.mp4",
   "frame": "oak",
   "order": 10,
   "draft": true

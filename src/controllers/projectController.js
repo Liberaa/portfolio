@@ -23,7 +23,11 @@ async function show(req, res, next) {
     title: project.title,
     description: project.summary,
     nav: 'work',
-    scripts: project.images.length ? ['/js/lightbox.js'] : [],
+    scripts: [
+      ...(project.images.length ? ['/js/lightbox.js'] : []),
+      ...(project.stage ? ['/js/stage.js'] : []),
+      ...(project.video ? ['/js/loops.js'] : []),
+    ],
     share: { image: project.slug, type: 'article' },
     structuredData: (base) => projectSchema(project, site, base, shareImage(project.slug)),
     data: {

@@ -36,7 +36,9 @@ npm run dev      # http://localhost:3000, restarts when server code changes
 │       ├── _template/        Every field a project can have (ignored by the site)
 │       └── <project-name>/   One folder per project
 │           ├── project.json  Title, year, description, links…
-│           └── cover.svg     The cover image + any other images
+│           ├── cover.svg     The cover image + any other images
+│           ├── preview.mp4   Optional: a short film that loops in the frame
+│           └── demo/         Optional: a built web project to run in the frame
 ├── public/                   Files sent to the browser as-is
 │   ├── css/
 │   │   ├── main.css          Imports all the files below, in order
@@ -51,7 +53,9 @@ npm run dev      # http://localhost:3000, restarts when server code changes
 │   │   ├── gallery-filter.js Category buttons in the archive
 │   │   ├── gallery-effects.js 3D tilt, glass glare and the "Visa" cursor
 │   │   ├── project-viewer.js Opens projects in place, frame flies in and out
-│   │   └── lightbox.js       Full-screen detail images
+│   │   ├── lightbox.js       Full-screen detail images
+│   │   ├── stage.js          "Starta": runs a project inside its frame
+│   │   └── loops.js          Plays project films while they are on screen
 │   ├── files/                Create it and put your CV here (cv.pdf)
 │   ├── fonts/                Fraunces (self-hosted, SIL Open Font License)
 │   └── images/               Favicon and other site images
@@ -67,7 +71,7 @@ npm run dev      # http://localhost:3000, restarts when server code changes
     ├── services/             Reads content/ (projects and site settings);
     │                         assetService bundles and fingerprints CSS, JS, fonts;
     │                         imageService makes resized copies of project images
-    ├── middleware/           404 page, error page, project images, cached assets
+    ├── middleware/           404 page, error page, project images, demos, cached assets
     ├── utils/                Safe HTML escaping, URL helpers
     └── views/
         ├── layout.html       The <html> shell shared by every page
@@ -129,6 +133,9 @@ as they are.
 | `metrics`     |          | Key figures in large type: `{ "value": "1,2 s", "label": "laddtid" }` |
 | `images`      |          | Extra images: `{ "src", "alt", "caption" }`, open in a lightbox     |
 | `links`       |          | `{ "url": "https://…" }`, named from the address; add `"label"` to choose the name |
+| `live`        |          | Address of the running project: it can be started inside its frame  |
+| `demo`        |          | Folder in the project folder with a built site (`index.html`) to run in the frame |
+| `video`       |          | `"preview.mp4"` (or `.webm`): a short silent film that loops instead of the still cover |
 | `frame`       |          | `"black"`, `"oak"` or `"white"`; alternates automatically if left out |
 | `order`       |          | Lower numbers come first; otherwise newest year first                |
 | `draft`       |          | `true` hides the project from the site                               |
@@ -137,9 +144,37 @@ If a `project.json` has a mistake, that project is skipped and the reason is
 printed in the terminal. The rest of the site keeps working. A featured project
 whose cover image is missing is listed in the archive until the image is there.
 
+**Show the real thing.** A recruiter remembers the project they could try.
+Three ways, depending on the project:
+
+- **A website or app with a server** (Express, a database …): deploy it (Render,
+  Railway, Fly.io) and set `live` to its address. The frame gets a **Starta**
+  button that runs the site right there, with Fullscreen, Open in new tab and
+  Close under it. The site must allow being shown in a frame (no
+  `X-Frame-Options` or `frame-ancestors` that forbids it) and, if it has a
+  login, its session cookie needs `SameSite=None; Secure; Partitioned`. Free
+  servers fall asleep, so the page wakes the server up as soon as a visitor
+  points at the work. A demo account and data that resets itself let anyone
+  try everything; see [DirektHem](https://github.com/Liberaa/direktHemis) for one
+  way to do it.
+- **A website or game that runs in the browser alone** (HTML/CSS/JS, a Vite or
+  React build, a Godot or Unity web export): copy the built files into a
+  folder in the project, e.g. `demo/` with `index.html` in it, and set
+  `"demo": "demo"`. It is served from `/demos/<name>/` and runs in the frame.
+  Use relative paths in the build (Vite: `base: './'`).
+- **Anything else** (a desktop program, a mobile app, a microcontroller): record
+  10–20 seconds of it in use, save it as `preview.mp4` (H.264, under ~2 MB)
+  and set `"video": "preview.mp4"`. It loops silently in the frame on the wall
+  and the project page, only while on screen, and never for visitors who
+  prefer reduced motion or save data. Keep a `cover` too: it is shown until
+  the film plays. A film works together with `live` or `demo` as well.
+
+Works that can be started are marked **Interaktiv** on the wall and in the
+archive.
+
 Recruiters skim, so lead with the result: what you built, for whom, and what
 came of it. Numbers in `metrics` (users, speed, grade, size) catch the eye
-first. The six sample projects, including their figures and results, are
+first. The six sample projects (all but DirektHem), including their figures and results, are
 invented: replace them with your own work before the site goes live.
 
 ## Making it yours
@@ -190,6 +225,14 @@ while the frame flies off the wall into the panel (and back to its spot on
 close). The address bar changes to `/projects/<name>`, so the link can be
 shared, and the browser's back button closes the panel. Opening a project URL
 directly (from a shared link or Google) shows the full project page.
+
+**Projects run in their frame.** For a project with `live` or `demo`, the
+cover has a Starta button. `stage.js` swaps the picture for an `<iframe>`
+with the project, and the frame grows from picture to screen (a View
+Transition), upright on a phone. The security headers only let pages be
+framed from the project addresses given in `live`, and demo files are served
+from inside their own folder only. Without JavaScript, Starta opens the
+project in a new tab.
 
 **Fast by design.** The server joins all CSS into one file and gives every
 CSS, JavaScript and font file a URL with a content hash

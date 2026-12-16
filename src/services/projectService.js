@@ -121,7 +121,7 @@ async function readProject(slug) {
   const file = path.join(config.paths.projects, slug, 'project.json')
   try {
     const data = JSON.parse(await fs.readFile(file, 'utf8'))
-    return await withImages(normalizeProject(slug, data))
+    return await withMedia(await withImages(normalizeProject(slug, data)))
   } catch (err) {
     const reason = err.code === 'ENOENT' ? 'no project.json found' : err.message
     warn(`Skipping "${slug}": ${reason}`)
@@ -175,6 +175,12 @@ function normalizeProject(slug, data) {
     links: list(data.links)
       .filter((link) => link && isSafeUrl(link.url))
       .map((link) => ({ label: text(link.label) || linkLabel(link.url), url: link.url })),
+    // The working project, playable in its frame: a site that runs somewhere
+    // ("live"), or a built copy in the project folder ("demo"). Checked in withMedia().
+    live: webAddress(data.live),
+    demo: text(data.demo) ? { folder: text(data.demo) } : null,
+    // A short silent film that loops in the frame instead of the still cover.
+    video: text(data.video) ? { file: text(data.video) } : null,
     frame: FRAMES.includes(data.frame) ? data.frame : null,
     order: Number.isFinite(data.order) ? data.order : Infinity,
     featured: data.featured === true,
@@ -195,6 +201,61 @@ async function withImages(project) {
     ...project.images.map((image) => find(image, 'image')),
   ])
   return { ...project, cover: cover || null, images: images.filter(Boolean) }
+}
+
+/**
+ * Checks the demo folder and the film, and settles what the frame can run
+ * ("stage"): the demo in the project folder if there is one, else the live site.
+ */
+async function withMedia(project) {
+  const folder = path.join(config.paths.projects, project.slug)
+  let { demo, video } = project
+
+  if (demo) {
+    const dir = path.resolve(folder, demo.folder)
+    const inside = dir.startsWith(folder + path.sep) && !path.relative(folder, dir).split(path.sep).some((part) => part.startsWith('.'))
+    if (inside && (await isFile(path.join(dir, 'index.html')))) {
+      demo = { dir, url: `/demos/${project.slug}/` }
+    } else {
+      warn(`"${project.slug}": demo folder "${demo.folder}" has no index.html, so there is nothing to start`)
+      demo = null
+    }
+  }
+
+  if (video) {
+    const type = VIDEO_TYPES[path.extname(video.file).toLowerCase()]
+    const file = path.resolve(folder, video.file)
+    if (type && file.startsWith(folder + path.sep) && (await isFile(file))) {
+      video = { src: `/media/projects/${project.slug}/${video.file.split('/').map(encodeURIComponent).join('/')}`, type }
+    } else {
+      warn(`"${project.slug}": video "${video.file}" not found (use an .mp4 or .webm file), showing the cover instead`)
+      video = null
+    }
+  }
+
+  const stage = demo
+    ? { url: demo.url, kind: 'demo' }
+    : project.live
+      ? { url: project.live, kind: 'live' }
+      : null
+
+  return { ...project, demo, video, stage }
+}
+
+const VIDEO_TYPES = { '.mp4': 'video/mp4', '.webm': 'video/webm' }
+
+const isFile = (file) => fs.stat(file).then((stat) => stat.isFile(), () => false)
+
+/** An http(s) address, or '' for anything else. */
+function webAddress(value) {
+  const url = text(value)
+  return /^https?:\/\//i.test(url) && isSafeUrl(url) ? url : ''
+}
+
+/** Every site a live project runs on, e.g. ["https://direkthem.onrender.com"]: the pages may frame them. */
+async function getLiveOrigins() {
+  const projects = await getProjects()
+  return [...new Set(projects.filter((project) => project.live).map((project) => new URL(project.live).origin))]
 }
 
 /** Lowest "order" first; then newest year; then title A–Z. */
@@ -232,4 +293,4 @@ function slugify(value) {
     .replace(/^-+|-+$/g, '')
 }
 
-module.exports = { getProjects, getProject, getCategories, getYearRange, slugify }
+module.exports = { getProjects, getProject, getCategories, getYearRange, getLiveOrigins, slugify }

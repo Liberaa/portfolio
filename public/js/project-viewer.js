@@ -226,11 +226,15 @@
     open(link.href, { card: link.closest('li[data-slug]'), mode: 'push' })
   })
 
-  /** Have the browser fetch a project's large cover, so its frame can fly in without waiting. */
+  /** Have the browser fetch a project's large cover (or its film's poster), so its frame can fly in without waiting. */
   function preloadExhibit(markup) {
-    const source = new DOMParser().parseFromString(markup, 'text/html').querySelector('.exhibit img')
+    const source = new DOMParser().parseFromString(markup, 'text/html').querySelector('.exhibit img, .exhibit video')
     if (!source) return
     const image = new Image()
+    if (source.matches('video')) {
+      if (source.poster) image.src = source.getAttribute('poster')
+      return
+    }
     image.sizes = source.sizes
     image.srcset = source.srcset
     image.src = source.getAttribute('src')

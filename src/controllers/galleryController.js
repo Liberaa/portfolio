@@ -26,7 +26,15 @@ async function index(req, res) {
 
   renderPage(res, 'home', {
     nav: 'work',
-    scripts: ['/js/gallery-filter.js', '/js/gallery-effects.js', '/js/project-viewer.js', '/js/lightbox.js'],
+    scripts: [
+      '/js/gallery-filter.js',
+      '/js/gallery-effects.js',
+      '/js/project-viewer.js',
+      '/js/lightbox.js',
+      // Interactive works and films, if any project has them (they can be opened in the viewer).
+      ...(projects.some((project) => project.stage) ? ['/js/stage.js'] : []),
+      ...(projects.some((project) => project.video) ? ['/js/loops.js'] : []),
+    ],
     structuredData: (base) => personSchema(site, base, getAbout()),
     data: {
       eyebrow: heroEyebrow(site, years),

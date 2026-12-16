@@ -1,6 +1,7 @@
 const { html } = require('../../utils/html')
 const { linkAttrs, newTabMark } = require('../../utils/url')
 const categoryFilter = require('./categoryFilter')
+const { interactiveBadge, wakeAttr } = require('./projectGrid')
 
 const TECH_SHOWN = 4
 
@@ -17,11 +18,11 @@ function archiveRow(project) {
   const tech = project.tools.slice(0, TECH_SHOWN).join(', ')
 
   return html`
-  <li class="archive__item" data-category="${project.categoryKey}" data-slug="${project.slug}">
+  <li class="archive__item" data-category="${project.categoryKey}" data-slug="${project.slug}"${wakeAttr(project)}>
     <span class="archive__number" aria-hidden="true">${project.number}</span>
     <div class="archive__work">
       <h3 class="archive__title">
-        <a class="archive__link" href="${project.url}" data-project-link>${project.title}</a>
+        <a class="archive__link" href="${project.url}" data-project-link>${project.title}</a>${project.stage ? interactiveBadge('archive__badge') : ''}
       </h3>
       ${project.summary ? html`<p class="archive__summary">${project.summary}</p>` : ''}
       ${project.links.length

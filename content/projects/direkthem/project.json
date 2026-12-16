@@ -1,0 +1,55 @@
+{
+  "title": "DirektHem",
+  "featured": true,
+  "year": 2025,
+  "category": "Webb",
+  "summary": "En bostadssajt där säljare lägger upp sina hus själva, utan mäklare.",
+  "role": "Utveckling",
+  "tools": [
+    "Node.js",
+    "Express",
+    "EJS",
+    "MongoDB",
+    "Mongoose",
+    "bcrypt",
+    "Multer"
+  ],
+  "cover": {
+    "src": "cover.png",
+    "alt": "Startsidan i DirektHem med sökfält och annonser för en röd och en gul villa"
+  },
+  "video": "preview.mp4",
+  "description": [
+    "DirektHem är en bostadssajt där säljare annonserar sina hus direkt. Köpare söker på adress, ort eller nyckelord, väljer bostadstyp och prisintervall och sorterar på pris eller det senaste.",
+    "Säljare skapar ett konto, lägger upp annonser med upp till tio bilder och ändrar eller tar bort dem under Mina fastigheter. Varje annons har en egen sida med bildgalleri, bostadsfakta, byggår och energideklaration.",
+    "Sajten har ett demoläge för den här portföljen: ett färdigt demokonto och tio exempelannonser som återställs automatiskt var sjätte timme. Då kan vem som helst prova allt på riktigt utan att något blir kvar."
+  ],
+  "challenge": "Vem som helst ska kunna logga in och ändra i en riktig app, utan att den går sönder eller fylls med skräp.",
+  "contributions": [
+    "Byggde sökningen med fritext, bostadstyp, prisintervall och sortering direkt mot MongoDB, med säker hantering av specialtecken",
+    "Sparar annonsernas bilder i databasen via Multer, med gränser för storlek och antal",
+    "Inloggning med bcrypt och sessioner som lagras i MongoDB",
+    "Skrev demoläget som återställer data automatiskt och skyddar demokontot från att ändras eller raderas",
+    "Spärrade formulär som skickas från andra sajter och gjorde sessionskakan säker för att kunna visas inbäddad"
+  ],
+  "outcome": "Med demoläget kan vem som helst logga in, söka bland annonserna och lägga upp egna, och sajten återställer sig själv efteråt.",
+  "images": [
+    {
+      "src": "annons.png",
+      "alt": "Annonssidan för en röd villa med bild, pris, adress, bostadsfakta och energiklass mot en mörk stjärnhimmel",
+      "caption": "Annonssidan i mörkt läge"
+    },
+    {
+      "src": "mobil.png",
+      "alt": "Startsidan i en mobilskärm: sökfälten överst och annonserna i en lista under, med bild till vänster och pris och boarea till höger",
+      "caption": "Startsidan på mobil"
+    }
+  ],
+  "links": [
+    {
+      "url": "https://github.com/Liberaa/direktHemis"
+    }
+  ],
+  "frame": "black",
+  "order": 0
+}

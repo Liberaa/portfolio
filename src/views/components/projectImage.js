@@ -13,4 +13,18 @@ function imageAttrs(image, sizes) {
   return html` src="${image.src}"${srcset}${box}`
 }
 
-module.exports = { imageAttrs }
+/**
+ * A short silent film that loops in a frame, showing the cover until it plays.
+ * public/js/loops.js plays it only while it is on screen, and never for
+ * visitors who prefer less motion or save data.
+ */
+function loopVideo(video, cover, { className, preload = 'none', style = '' }) {
+  const poster = cover ? html` poster="${cover.src}" aria-label="${cover.alt}"` : ''
+  const box = cover?.width && cover?.height ? html` width="${cover.width}" height="${cover.height}"` : ''
+  const css = style ? html` style="${style}"` : ''
+  return html`<video class="${className}" muted loop playsinline disablepictureinpicture preload="${preload}" data-loop${poster}${box}${css}>
+          <source src="${video.src}" type="${video.type}">
+        </video>`
+}
+
+module.exports = { imageAttrs, loopVideo }

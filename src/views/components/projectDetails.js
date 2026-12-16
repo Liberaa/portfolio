@@ -3,7 +3,7 @@
  */
 const { html } = require('../../utils/html')
 const { linkAttrs, newTabMark } = require('../../utils/url')
-const { imageAttrs } = require('./projectImage')
+const { imageAttrs, loopVideo } = require('./projectImage')
 
 const NUMERALS = ['I', 'II', 'III', 'IV']
 
@@ -23,18 +23,54 @@ function exhibitSizes({ width, height }) {
   return `min(${limits.join(', ')})`
 }
 
-/** The cover, hung large in its frame. Archive projects may have none. */
+/**
+ * The cover (or its film), hung large in its frame. Archive projects may have none.
+ *
+ * An interactive work (see "stage" in projectService) gets a Start button on
+ * the picture: public/js/stage.js then runs the project itself inside the
+ * frame. Without JavaScript the button simply opens the project in a new tab.
+ */
 function exhibit(project) {
-  if (!project.cover) return ''
+  const { cover, video, stage } = project
+  if (!cover && !video && !stage) return ''
+
+  const picture = cover || video ? exhibitPicture(project) : html`<div class="stage__blank"><span>${project.title}</span></div>`
+  const frame = (inner) => html`
+    <div class="frame frame--large frame--${project.frame || 'black'}">
+      <div class="frame__mat">${inner}</div>
+    </div>`
+
+  if (!stage) return html`<figure class="exhibit">${frame(picture)}</figure>`
+
+  const live = stage.kind === 'live'
   return html`
-  <figure class="exhibit">
-    <div class="frame frame--large frame--${project.frame}">
-      <div class="frame__mat">
-        <img class="frame__image frame__image--natural"${imageAttrs(project.cover, exhibitSizes(project.cover))}
-             alt="${project.cover.alt}" fetchpriority="high"${naturalCap(project.cover)}>
-      </div>
-    </div>
+  <figure class="exhibit exhibit--interactive" data-stage="${stage.url}" data-stage-kind="${stage.kind}"
+          data-stage-title="${project.title}"${live ? html` data-wake="${stage.url}"` : ''}>
+    ${frame(html`
+      <div class="stage">
+        ${picture}
+        <a class="stage__start" href="${stage.url}"${linkAttrs(stage.url)}>
+          <span class="stage__play" aria-hidden="true"></span>
+          Starta<span class="visually-hidden"> ${project.title} här</span>
+        </a>
+      </div>`)}
+    <figcaption class="stage__bar">
+      <p class="stage__note"><span class="stage__badge">Interaktiv</span> ${live ? 'Körs live: prova direkt i ramen.' : 'Prova direkt i ramen.'}</p>
+      <p class="stage__tools">
+        <button class="stage__tool" type="button" data-stage-fullscreen hidden>Helskärm</button>
+        <a class="stage__tool" href="${stage.url}" target="_blank" rel="noopener">Öppna i ny flik <span aria-hidden="true">↗</span></a>
+        <button class="stage__tool" type="button" data-stage-stop hidden>Stäng</button>
+      </p>
+    </figcaption>
   </figure>`
+}
+
+/** The large cover, or the film that loops in its place (with the cover shown until it plays). */
+function exhibitPicture(project) {
+  const { cover, video } = project
+  if (video) return loopVideo(video, cover, { className: 'frame__image frame__image--natural', preload: 'metadata', style: cover ? naturalCapStyle(cover) : '' })
+  return html`<img class="frame__image frame__image--natural"${imageAttrs(cover, exhibitSizes(cover))}
+             alt="${cover.alt}" fetchpriority="high"${naturalCap(cover)}>`
 }
 
 /**
@@ -42,7 +78,12 @@ function exhibit(project) {
  * screenshot stays crisp instead of being blown up to fill the frame.
  */
 function naturalCap(image) {
-  return image.srcset && image.width ? html` style="max-width: min(100%, ${image.width}px)"` : ''
+  const style = naturalCapStyle(image)
+  return style ? html` style="${style}"` : ''
+}
+
+function naturalCapStyle(image) {
+  return image.srcset && image.width ? `max-width: min(100%, ${image.width}px)` : ''
 }
 
 /** Key figures in large type, e.g. "1,2 s — load time on 3G". */
