@@ -10,6 +10,8 @@ const NUMERALS = ['I', 'II', 'III', 'IV']
 // How wide the detail images are shown: one, two or three columns (see .detail-grid).
 const DETAIL_SIZES =
   '(min-width: 90rem) 23.5rem, (min-width: 71rem) calc(33vw - 4.5rem), (min-width: 46rem) calc(50vw - 5.5rem), calc(100vw - 5rem)'
+// A wide image ("wide": true) spans the whole row: the page's width.
+const WIDE_DETAIL_SIZES = '(min-width: 86rem) 78.5rem, calc(100vw - 4rem)'
 
 /**
  * How wide the exhibit is shown: the page's width inside the frame, but no
@@ -162,10 +164,10 @@ function detailGallery(project) {
     <ul class="detail-grid" role="list">
       ${project.images.map(
         (image) => html`
-        <li>
+        <li${image.wide ? html` class="detail-grid__wide"` : ''}>
           <figure class="detail">
             <a class="detail__link" href="${image.full}" data-lightbox data-caption="${image.caption}">
-              <img${imageAttrs(image, DETAIL_SIZES)} alt="${image.alt}" loading="lazy" decoding="async">
+              <img${imageAttrs(image, image.wide ? WIDE_DETAIL_SIZES : DETAIL_SIZES)} alt="${image.alt}" loading="lazy" decoding="async">
             </a>
             ${image.caption ? html`<figcaption class="detail__caption">${image.caption}</figcaption>` : ''}
           </figure>

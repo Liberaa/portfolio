@@ -1,6 +1,6 @@
 {
   "title": "Tidewatch",
-  "featured": true,
+  "featured": false,
   "year": 2026,
   "category": "Webb",
   "summary": "En lugn instrumentpanel för tidvatten, vattennivå och vind.",
@@ -55,5 +55,5 @@
     }
   ],
   "links": [],
-  "order": 2
+  "order": 3
 }

@@ -1,0 +1,66 @@
+{
+  "title": "WalkOn",
+  "featured": true,
+  "year": 2026,
+  "category": "IoT",
+  "summary": "Blippa ditt kort vid entrén, så spelar din egen låt i kontorets högtalare.",
+  "role": "Frontend, backend och IoT",
+  "team": "3 personer",
+  "duration": "8 veckor",
+  "tools": [
+    "TypeScript",
+    "React",
+    "Vite",
+    "Node.js",
+    "Express",
+    "PostgreSQL",
+    "Python",
+    "Raspberry Pi",
+    "Spotify Web API",
+    "Azure",
+    "GitLab CI",
+    "Vitest"
+  ],
+  "cover": {
+    "src": "cover.png",
+    "alt": "Startsidan i WalkOn med rubriken Scan and Play och ett kort som visar att Eye of the Tiger spelas"
+  },
+  "video": "preview.mp4",
+  "demo": "demo",
+  "description": [
+    "WalkOn spelar din egen låt när du kommer till jobbet. Du blippar ditt kort på läsaren vid entrén, och låten börjar i kontorets högtalare. Vi byggde systemet åt Framna i kursen Cloud-Native vid Linnéuniversitetet, och det körs på Framnas Azure-konto.",
+    "En Raspberry Pi med NFC-läsare skickar kortets id till API:t. API:t slår upp vems kortet är i PostgreSQL och ber Spotify spela personens låt på högtalaren, från den startpunkt och så länge personen själv har valt. På webbsidan skapar man konto, kopplar sitt kort och söker fram sin låt.",
+    "I ramen här körs webbsidan mot sitt inbyggda låtsas-API: blippet simuleras och allt sparas bara i din webbläsare. Den riktiga sidan styr kontorets högtalare och är därför inte öppen för alla."
+  ],
+  "challenge": "Läsaren vid dörren har varken skärm eller knappar. Ändå ska ett nytt kort kopplas till rätt person, och ett blipp ska bli musik genom fyra system: Pi:n, API:t, databasen och Spotify.",
+  "contributions": [
+    "Byggde webbsidan i React och TypeScript: konto, inloggning, koppling av kort och låtval med sökning, startpunkt och längd",
+    "Skrev API:t i Express och TypeScript, med inloggning via JWT, sökning på Spotify, förhandslyssning och en knapp som stoppar musiken",
+    "Löste kopplingen av kort: webbsidan väntar på nästa blipp och kopplar kortet till den som är inloggad. Kortets id sparas bara som en nyckelad hash (HMAC-SHA256)",
+    "Styr Spotify från servern: låten startar på högtalaren från vald punkt och pausas efter 5 till 60 sekunder",
+    "Skrev Python-skriptet på Raspberry Pi:n som skickar varje blipp till API:t. Det körs som en systemd-tjänst, så det startar när Pi:n slås på och startar om när något går fel",
+    "Databasmigreringar som körs när servern startar, tester med Vitest och Supertest, och driftsättning av API:t på Azure via GitLab CI",
+    "Gruppkamraterna skrev Terraform-koden för Azure och projektets dokument"
+  ],
+  "outcome": "Webbsidan, API:t och databasen körs på Framnas Azure-konto, och kortläsaren vid entrén skickar sina blipp dit.",
+  "images": [
+    {
+      "src": "flode.png",
+      "alt": "Flödet i WalkOn: NFC-kortet blippas på en Raspberry Pi, som skickar kortets id till API:t i Azure. API:t slår upp låten i PostgreSQL och ber Spotify spela den i kontorets högtalare",
+      "caption": "Från blipp till musik",
+      "wide": true
+    },
+    {
+      "src": "kort.png",
+      "alt": "Sidan för att koppla kort: ett grönt kort i en lysande ring och texten Hold your card against the reader",
+      "caption": "Webbsidan väntar på nästa blipp och kopplar kortet till den som är inloggad"
+    },
+    {
+      "src": "mobil.png",
+      "alt": "Låtsidan i en mobilskärm: Mr. Blue Sky är vald, med reglage för startpunkt på 1:30 och längd på 30 sekunder",
+      "caption": "Startpunkt och längd för låten, på mobil"
+    }
+  ],
+  "frame": "white",
+  "order": 0
+}

@@ -131,7 +131,7 @@ as they are.
 | `contributions` |        | Case study II: what you did, one item per line                       |
 | `outcome`     |          | Case study III: the result                                           |
 | `metrics`     |          | Key figures in large type: `{ "value": "1,2 s", "label": "laddtid" }` |
-| `images`      |          | Extra images: `{ "src", "alt", "caption" }`, open in a lightbox     |
+| `images`      |          | Extra images: `{ "src", "alt", "caption", "wide" }`, open in a lightbox. `"wide": true` gives a diagram the whole row |
 | `links`       |          | `{ "url": "https://…" }`, named from the address; add `"label"` to choose the name |
 | `live`        |          | Address of the running project: it can be started inside its frame  |
 | `demo`        |          | Folder in the project folder with a built site (`index.html`) to run in the frame |
@@ -161,7 +161,12 @@ Three ways, depending on the project:
   React build, a Godot or Unity web export): copy the built files into a
   folder in the project, e.g. `demo/` with `index.html` in it, and set
   `"demo": "demo"`. It is served from `/demos/<name>/` and runs in the frame.
-  Use relative paths in the build (Vite: `base: './'`).
+  Use relative paths in the build (Vite: `base: './'`). An app with its own
+  pages (React Router and the like) can instead be built for its address
+  (`vite build --base=/demos/<name>/`, with the router's `basename` set to
+  match): a reload on one of its pages still works, because an address with no
+  file behind it answers with the demo's `index.html`. If the app normally
+  talks to a server, build it against mock data and say so on the page.
 - **Anything else** (a desktop program, a mobile app, a microcontroller): record
   10–20 seconds of it in use, save it as `preview.mp4` (H.264, under ~2 MB)
   and set `"video": "preview.mp4"`. It loops silently in the frame on the wall
@@ -174,8 +179,8 @@ archive.
 
 Recruiters skim, so lead with the result: what you built, for whom, and what
 came of it. Numbers in `metrics` (users, speed, grade, size) catch the eye
-first. The six sample projects (all but DirektHem and Gruvras), including their figures and results, are
-invented: replace them with your own work before the site goes live.
+first. The six sample projects (all but WalkOn, DirektHem and Gruvras), including
+their figures and results, are invented: replace them with your own work before the site goes live.
 
 ## Making it yours
 

@@ -245,6 +245,11 @@
   gap: 3rem 2.5rem;
 }
 
+/* A diagram or overview ("wide": true in project.json) gets the whole row. */
+.detail-grid__wide {
+  grid-column: 1 / -1;
+}
+
 .detail__link {
   display: block;
   padding: 0.8rem;

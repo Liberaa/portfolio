@@ -46,8 +46,29 @@ async function demos(req, res, next) {
   req.url = match[2] + (req.url.includes('?') ? req.url.slice(req.url.indexOf('?')) : '')
   serverFor(demo.dir)(req, res, (err) => {
     req.url = original
-    if (err?.status === 404 || err?.statusCode === 404) return next()
+    const missing = err?.status === 404 || err?.statusCode === 404
+    if (missing && isAppRoute(req, match[2])) return sendIndex(demo.dir, res, next)
+    if (missing) return next()
     next(err)
+  })
+}
+
+/**
+ * A single-page app (React Router and the like) has its own addresses, such
+ * as /demos/walkon/dashboard. When a page like that is reloaded there is no
+ * file for it, so the demo's index.html answers and the app takes over.
+ * Paths that look like files (with a dot) still get a real 404.
+ */
+function isAppRoute(req, path) {
+  if (req.method !== 'GET' && req.method !== 'HEAD') return false
+  if (path.split('/').pop().includes('.')) return false
+  return req.accepts(['html', 'json']) === 'html'
+}
+
+function sendIndex(dir, res, next) {
+  res.set('Cache-Control', 'no-cache')
+  res.sendFile('index.html', { root: dir, dotfiles: 'deny' }, (err) => {
+    if (err) next(err.status === 404 ? undefined : err)
   })
 }
 

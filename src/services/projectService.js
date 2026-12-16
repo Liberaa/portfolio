@@ -171,6 +171,8 @@ function normalizeProject(slug, data) {
         file: text(image.src),
         alt: text(image.alt),
         caption: text(image.caption),
+        // A diagram or overview that needs room: spans the whole row.
+        wide: image.wide === true,
       })),
     links: list(data.links)
       .filter((link) => link && isSafeUrl(link.url))
