@@ -14,8 +14,8 @@
       "value": "Jobb eller praktik som utvecklare"
     },
     {
-      "label": "Kvalitet",
-      "value": "Tester, CI och Docker i projekten"
+      "label": "Kvalitet och drift",
+      "value": "Tester, CI/CD-pipelines, Docker och Terraform"
     },
     {
       "label": "Utbildning",
@@ -41,7 +41,7 @@
     },
     {
       "title": "Klart är när det körs",
-      "text": "Jag tar projekten hela vägen till drift. WalkOn driftsätts på Framnas Azure-konto via GitLab CI, och Tvättid och Kvart startas med Docker.",
+      "text": "Jag tar projekten hela vägen till drift och bygger pipelines som testar och driftsätter koden vid varje push. WalkOn driftsätts på Framnas Azure-konto via GitLab CI, Tvättid och Kvart startas med Docker, och infrastruktur sätter jag upp med Terraform.",
       "projects": [
         "walkon",
         "tvattid",
@@ -170,14 +170,16 @@
       ]
     },
     {
-      "group": "Drift och verktyg",
+      "group": "Drift och CI/CD",
       "items": [
-        "Git",
-        "Docker",
+        "CI/CD-pipelines",
         "GitHub Actions",
         "GitLab CI",
+        "Docker",
+        "Terraform",
         "Azure",
-        "Render"
+        "Render",
+        "Git"
       ]
     },
     {

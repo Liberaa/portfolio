@@ -14,7 +14,8 @@
     { "label": "Frontend", "items": ["React", "Vite", "HTML", "CSS"] },
     { "label": "Data", "items": ["PostgreSQL", "MongoDB", "pandas"] },
     { "label": "Test", "items": ["TDD", "JUnit", "pytest", "Vitest"] },
-    { "label": "Drift", "items": ["Docker", "GitHub Actions", "Azure"] }
+    { "label": "CI/CD", "items": ["Pipelines", "GitHub Actions", "GitLab CI"] },
+    { "label": "Drift", "items": ["Docker", "Terraform", "Azure"] }
   ],
   "highlights": [
     {
