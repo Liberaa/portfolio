@@ -428,42 +428,35 @@
 }
 
 /*
- * The wall: one column on phones, two on tablets, three on desktop.
- * Every second (or middle) column hangs lower, like a real gallery hang.
- * "of .artwork:not([hidden])" counts only visible works, so filtering
- * keeps the rhythm.
+ * The wall: one column on phones. From tablets up a 12-column grid with
+ * wide and narrow works taking turns (7 + 5, then 5 + 7), so the rows
+ * never line up like a spreadsheet. "of .artwork:not([hidden])" counts only
+ * visible works, so filtering keeps the rhythm.
  */
 .gallery__grid {
-  --stagger: clamp(3rem, 8vw, 7.5rem);
-
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  align-items: start;
-  gap: clamp(7rem, 11vw, 9rem) clamp(2rem, 4.5vw, 4.5rem);
-  padding-top: clamp(6.5rem, 10vw, 8.5rem);
+  gap: clamp(3.5rem, 7vw, 5.5rem) clamp(1.5rem, 3vw, 2.5rem);
+  padding-top: clamp(3rem, 6vw, 4.5rem);
 }
 
-@media (min-width: 40rem) {
+@media (min-width: 48rem) {
   .gallery__grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-columns: repeat(12, minmax(0, 1fr));
   }
 
-  .artwork:nth-child(2n of .artwork:not([hidden])) {
-    margin-top: var(--stagger);
-  }
-}
-
-@media (min-width: 64rem) {
-  .gallery__grid {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+  .artwork {
+    grid-column: span 6;
   }
 
-  .artwork:nth-child(2n of .artwork:not([hidden])) {
-    margin-top: 0;
+  .artwork:nth-child(4n + 1 of .artwork:not([hidden])),
+  .artwork:nth-child(4n of .artwork:not([hidden])) {
+    grid-column: span 7;
   }
 
-  .artwork:nth-child(3n + 2 of .artwork:not([hidden])) {
-    margin-top: var(--stagger);
+  .artwork:nth-child(4n + 2 of .artwork:not([hidden])),
+  .artwork:nth-child(4n + 3 of .artwork:not([hidden])) {
+    grid-column: span 5;
   }
 }
 

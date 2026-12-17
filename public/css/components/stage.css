@@ -255,10 +255,10 @@
   display: none;
 }
 
-/* ---------- "Interaktiv" badge (bar, wall placard, archive row) ---------- */
+/* ---------- "Interaktiv" badge (bar, wall card, archive row) ---------- */
 
 .stage__badge,
-.placard__badge,
+.work__badge,
 .archive__badge {
   display: inline-flex;
   align-items: center;
@@ -286,9 +286,9 @@
   border-color: transparent transparent transparent currentColor;
 }
 
-.placard__badge {
-  float: right;
-  margin-top: -0.15rem;
+.work__badge {
+  margin-right: 0.7rem;
+  vertical-align: 0.1em;
 }
 
 .archive__badge {
