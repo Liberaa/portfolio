@@ -2,8 +2,8 @@
  * Picture frame: moulding (.frame) → mat (.frame__mat) → image.
  * Variants: .frame--black, .frame--oak, .frame--white, plus .frame--large.
  *
- * --rx / --ry (tilt) and --gx / --gy (glare position) are set by
- * public/js/gallery-effects.js while the pointer moves over a work.
+ * --rx / --ry (tilt) and --gx / --gy (glare position) can be set to tilt
+ * a frame and move the glare; both rest at their defaults.
  *
  * Performance: hover effects only animate transform and opacity, which the
  * GPU handles without repainting anything.

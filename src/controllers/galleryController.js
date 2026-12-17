@@ -28,7 +28,7 @@ async function index(req, res) {
     nav: 'work',
     scripts: [
       '/js/gallery-filter.js',
-      '/js/gallery-effects.js',
+      '/js/desk.js',
       '/js/project-viewer.js',
       '/js/lightbox.js',
       // Interactive works and films, if any project has them (they can be opened in the viewer).

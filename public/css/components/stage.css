@@ -255,10 +255,10 @@
   display: none;
 }
 
-/* ---------- "Interaktiv" badge (bar, wall card, archive row) ---------- */
+/* ---------- "Interaktiv" badge (bar, desk folder, archive row) ---------- */
 
 .stage__badge,
-.work__badge,
+.folder__badge,
 .archive__badge {
   display: inline-flex;
   align-items: center;
@@ -278,17 +278,12 @@
 }
 
 .stage__badge::before,
-.placard__badge::before,
+.folder__badge::before,
 .archive__badge::before {
   content: "";
   border-style: solid;
   border-width: 0.24rem 0 0.24rem 0.4rem;
   border-color: transparent transparent transparent currentColor;
-}
-
-.work__badge {
-  margin-right: 0.7rem;
-  vertical-align: 0.1em;
 }
 
 .archive__badge {
