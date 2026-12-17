@@ -23,7 +23,7 @@
       "period": "Även läst",
       "title": "Fördjupande kurser",
       "place": "Linnéuniversitetet",
-      "text": "Internet of Things, Databasteknik och Objektorienterad analys och design med UML (1DV607)."
+      "text": "Testdriven utveckling, Internet of Things, Databasteknik och Objektorienterad analys och design med UML (1DV607)."
     }
   ],
   "skills": [
@@ -45,7 +45,7 @@
     },
     {
       "group": "Test och kvalitet",
-      "items": ["JUnit", "pytest", "Vitest", "mypy", "UML"]
+      "items": ["Testdriven utveckling", "JUnit", "pytest", "Vitest", "mypy", "UML"]
     },
     {
       "group": "Drift och verktyg",
