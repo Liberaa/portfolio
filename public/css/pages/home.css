@@ -172,6 +172,170 @@
   animation: cue-line 2.8s var(--ease) infinite;
 }
 
+/* ---------- Materials: what the works are made of, on a label next to the name ---------- */
+
+.hero__top {
+  display: grid;
+  gap: 2rem 3rem;
+  align-items: end;
+  margin-block: clamp(1rem, 3vh, 2rem) clamp(2rem, 5vh, 3.5rem);
+}
+
+.hero__top .hero__name {
+  margin: 0;
+}
+
+@media (min-width: 64rem) {
+  .hero__top {
+    grid-template-columns: minmax(0, 1fr) minmax(19rem, 26rem);
+  }
+}
+
+.materials {
+  animation: fade-up 0.9s var(--ease-out) 0.55s both;
+}
+
+.materials__title {
+  margin-bottom: 1rem;
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--color-ink-soft);
+}
+
+.materials__list {
+  display: grid;
+  gap: 0.5rem;
+}
+
+.materials__row {
+  display: grid;
+  grid-template-columns: 4.6rem minmax(0, 1fr);
+  gap: 1rem;
+  align-items: baseline;
+  padding-bottom: 0.5rem;
+  border-bottom: 1px solid var(--color-line);
+}
+
+.materials__row:last-child {
+  padding-bottom: 0;
+  border-bottom: 0;
+}
+
+.materials dt {
+  font-size: 0.64rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--color-ink-soft);
+}
+
+.materials dd {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.15rem 0.45rem;
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: 0.98rem;
+  line-height: 1.35;
+}
+
+.materials__dot {
+  color: var(--color-accent);
+}
+
+/* ---------- Skills, each with the work that proves it ---------- */
+
+.showcase {
+  padding-block: clamp(3.5rem, 8vw, 6rem) clamp(1rem, 3vw, 2rem);
+}
+
+.showcase__head {
+  display: grid;
+  gap: 1rem;
+  margin-bottom: clamp(2rem, 4vw, 3rem);
+}
+
+.showcase__title {
+  font-size: clamp(2.3rem, 5.5vw, 4.4rem);
+  font-weight: 300;
+  line-height: 1;
+  letter-spacing: -0.035em;
+}
+
+.showcase__title em {
+  font-style: italic;
+  color: var(--color-ink-soft);
+}
+
+.showcase__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 15.5rem), 1fr));
+  gap: 1.25rem;
+}
+
+.skill-card {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  color: inherit;
+  text-decoration: none;
+  transition: translate 0.5s var(--ease-spring), box-shadow 0.4s var(--ease);
+}
+
+.skill-card:hover {
+  translate: 0 -4px;
+  box-shadow: var(--shadow-card), var(--shadow-lift);
+}
+
+.skill-card__work {
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--color-accent);
+}
+
+.skill-card__title {
+  margin-block: 0.7rem 0.55rem;
+  font-family: var(--font-serif);
+  font-size: 1.6rem;
+  font-weight: 350;
+  line-height: 1.1;
+  letter-spacing: -0.015em;
+}
+
+.skill-card__text {
+  font-size: 0.95rem;
+  line-height: 1.55;
+  color: var(--color-ink-soft);
+}
+
+.skill-card__tools {
+  margin-top: 1.1rem;
+}
+
+.skill-card__cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: auto;
+  padding-top: 1.4rem;
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.skill-card__cta span {
+  transition: translate 0.4s var(--ease-spring);
+}
+
+.skill-card:hover .skill-card__cta span {
+  translate: 0.3rem 0;
+}
+
 /* ---------- The collection ---------- */
 
 .gallery__head {

@@ -22,13 +22,12 @@ function siteFooter(site) {
       </section>
 
       <div class="site-footer__bottom">
-        <p>© ${new Date().getFullYear()} ${site.fullName}</p>
+        <p class="site-footer__name">${site.fullName}</p>
         ${links.length
           ? html`<ul class="footer-links" role="list">
               ${links.map((link) => html`<li><a href="${link.url}"${linkAttrs(link.url)}>${link.label}</a></li>`)}
             </ul>`
           : ''}
-        <a class="back-to-top" href="#main">Till toppen <span aria-hidden="true">↑</span></a>
       </div>
     </div>
   </footer>`

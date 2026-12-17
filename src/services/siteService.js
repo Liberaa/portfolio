@@ -16,6 +16,8 @@ const SITE_DEFAULTS = {
   areas: '',
   education: '',
   studying: '',
+  stack: [],
+  highlights: [],
   role: '',
   intro: '',
   description: '',
@@ -90,6 +92,19 @@ function getSite() {
     areas: text(data.areas),
     education: text(data.education),
     studying: text(data.studying),
+    // The tools you build with, in groups: [{ label, items }]
+    stack: list(data.stack)
+      .filter((group) => group && text(group.label) && textList(group.items).length)
+      .map((group) => ({ label: text(group.label), items: textList(group.items) })),
+    // Skills shown with the work that proves them: [{ project, title, text, tools }]
+    highlights: list(data.highlights)
+      .filter((item) => item && text(item.project) && text(item.title))
+      .map((item) => ({
+        project: text(item.project),
+        title: text(item.title),
+        text: text(item.text),
+        tools: textList(item.tools),
+      })),
     location: text(data.location),
     availability: text(data.availability),
     cv: cvLink(data.cv),

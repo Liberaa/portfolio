@@ -7,7 +7,7 @@ const { getSite, getAbout } = require('../services/siteService')
 const projectService = require('../services/projectService')
 const projectGrid = require('../views/components/projectGrid')
 const archiveSection = require('../views/components/archiveList')
-const { splitLetters, heroEyebrow, heroActions, exhibitionFacts } = require('../views/components/hero')
+const { splitLetters, heroEyebrow, heroActions, exhibitionFacts, materials, skillShowcase } = require('../views/components/hero')
 const { personSchema } = require('../views/seo')
 
 function yearsText(projects) {
@@ -42,6 +42,8 @@ async function index(req, res) {
       role: site.role,
       intro: site.intro,
       actions: heroActions(site),
+      materials: materials(site.stack),
+      showcase: skillShowcase(site.highlights, projects),
       facts: exhibitionFacts({
         location: site.location,
         count: projects.length,
@@ -49,6 +51,7 @@ async function index(req, res) {
         areas: site.areas,
         education: site.education,
         studying: site.studying,
+        stackShown: site.stack.length > 0,
       }),
       total: String(wall.length).padStart(2, '0'),
       wallNote: archive.length

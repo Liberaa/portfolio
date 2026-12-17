@@ -1,7 +1,10 @@
 <section class="hero container">
   {{ eyebrow }}
 
-  <h1 class="hero__name">{{ name }}</h1>
+  <div class="hero__top">
+    <h1 class="hero__name">{{ name }}</h1>
+    {{ materials }}
+  </div>
 
   <div class="hero__details">
     <p class="hero__role">{{ role }}</p>
@@ -17,6 +20,8 @@
     <span class="hero__cue-line" aria-hidden="true"></span>
   </a>
 </section>
+
+{{ showcase }}
 
 <section class="gallery container" id="collection" aria-labelledby="gallery-heading">
   <header class="gallery__head">

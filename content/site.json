@@ -1,14 +1,47 @@
 {
   "name": "Lukas",
   "fullName": "Lukas Ivan-Stig Söderlund",
-  "role": "Utvecklare & designer",
-  "intro": "Jag bygger webbplatser, spel och visuella experiment. Det här är en samling av sådant jag har gjort. Gå fram till ett verk för att se historien bakom det.",
-  "description": "Lukas Ivan-Stig Söderlund, webbutvecklare i Stockholm. En portfölj med projekt i Java, Python, Node.js och IoT.",
+  "role": "Fullstackutvecklare",
+  "intro": "Jag bygger kompletta webbappar: databas, API, gränssnitt, tester och driftsättning. Här hänger det jag gjort, från bokningssystem i Java och dataanalys i Python till livestreaming i Node och IoT med Raspberry Pi.",
+  "description": "Lukas Ivan-Stig Söderlund, fullstackutvecklare i Stockholm. En portfölj med projekt i Java, Python, Node.js och IoT.",
   "availability": "Öppen för jobb och praktik",
   "location": "Stockholm",
-  "areas": "Fullstack, backend, data och IoT",
   "education": "Webbprogrammerare, Linnéuniversitetet",
   "studying": "Sista terminen",
+  "stack": [
+    { "label": "Språk", "items": ["Java", "Python", "TypeScript", "JavaScript", "SQL"] },
+    { "label": "Backend", "items": ["Spring Boot", "FastAPI", "Node.js", "Express"] },
+    { "label": "Frontend", "items": ["React", "Vite", "HTML", "CSS"] },
+    { "label": "Data", "items": ["PostgreSQL", "MongoDB", "pandas"] },
+    { "label": "Test", "items": ["TDD", "JUnit", "pytest", "Vitest"] },
+    { "label": "Drift", "items": ["Docker", "GitHub Actions", "Azure"] }
+  ],
+  "highlights": [
+    {
+      "project": "tvattid",
+      "title": "Backend i Java",
+      "text": "Bokningsregler som håller även när två hushåll bokar samma pass i samma sekund.",
+      "tools": ["Java 21", "Spring Boot", "PostgreSQL", "JUnit"]
+    },
+    {
+      "project": "kvart",
+      "title": "Data i Python",
+      "text": "Elpriser sedan 2024, analyserade med pandas och ritade som egna SVG-diagram.",
+      "tools": ["Python", "FastAPI", "pandas", "mypy"]
+    },
+    {
+      "project": "streamsite",
+      "title": "Realtid i Node",
+      "text": "Livevideo, chatt och följare i en sajt byggd åt en kund.",
+      "tools": ["Node.js", "Socket.IO", "RTMP", "MongoDB"]
+    },
+    {
+      "project": "walkon",
+      "title": "IoT och fullstack",
+      "text": "Ett NFC-kort vid entrén spelar din låt i kontorets högtalare.",
+      "tools": ["TypeScript", "React", "Raspberry Pi", "Azure"]
+    }
+  ],
   "cv": "/files/cv.pdf",
   "url": "",
   "email": "lukas.soderlund.si@gmail.com",
