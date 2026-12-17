@@ -15,7 +15,7 @@ function portrait(site) {
   <figure class="portrait">
     <div class="frame frame--oak">
       <div class="frame__mat">
-        <img class="frame__image portrait__image" src="${site.portrait.src}" alt="${site.portrait.alt || ''}">
+        <img class="frame__image portrait__image" src="${site.portrait.src}" alt="${site.portrait.alt || ''}" width="720" height="900">
       </div>
     </div>
   </figure>`

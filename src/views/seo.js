@@ -80,6 +80,7 @@ function person(site, base, about) {
     url: `${base}/`,
     ...(site.role && { jobTitle: site.role }),
     ...(site.email && { email: `mailto:${site.email}` }),
+    ...(site.portrait?.src && { image: base + site.portrait.src }),
     ...(site.location && { address: { '@type': 'PostalAddress', addressLocality: site.location } }),
     ...(site.social.length && { sameAs: site.social.map((link) => link.url).filter((url) => /^https?:/i.test(url)) }),
     ...(about?.skills.length && { knowsAbout: about.skills.flatMap((group) => group.items) }),
