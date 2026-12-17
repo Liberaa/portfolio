@@ -1,0 +1,837 @@
+/* Bemanna: a calm, legible week. Light and dark follow the visitor's system. */
+
+:root {
+  color-scheme: light dark;
+
+  --bg: light-dark(#f4f1ea, #111311);
+  --surface: light-dark(#fffdf8, #1a1d1a);
+  --surface-2: light-dark(#f8f5ee, #202420);
+  --ink: light-dark(#1d1b18, #ece7dc);
+  --soft: light-dark(#6b645a, #9b958a);
+  --line: light-dark(#e4ded2, #2d322d);
+  --brand: light-dark(#1f3d36, #8fc7b4);
+  --brand-ink: light-dark(#f4efe6, #0f1a17);
+  --bad: light-dark(#b3261e, #ff8a80);
+  --bad-soft: light-dark(#fdecea, #3a1715);
+  --warn: light-dark(#8a5a00, #f3c46b);
+
+  --role-bagare: #c98a2b;
+  --role-barista: light-dark(#2f6f5e, #6fb59f);
+  --role-kassa: light-dark(#3d5fa8, #8ea8e6);
+
+  --radius: 0.75rem;
+  --shadow: 0 1px 2px rgb(0 0 0 / 0.05), 0 8px 24px -16px rgb(0 0 0 / 0.25);
+  --font: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+
+  font-family: var(--font);
+  font-size: 15px;
+  line-height: 1.45;
+  color: var(--ink);
+  background: var(--bg);
+}
+
+/* One colour per person, the same in the week, the staff list and the bars. */
+.c0 { --p: light-dark(#dbe8ff, #1e2f52); --p-ink: light-dark(#1d3f8f, #b9cdfa); }
+.c1 { --p: light-dark(#d6f1ea, #143a31); --p-ink: light-dark(#0f5e4b, #a6e3d2); }
+.c2 { --p: light-dark(#fbe7c6, #43310f); --p-ink: light-dark(#7a4b00, #f3cf8c); }
+.c3 { --p: light-dark(#ebe1fb, #33264d); --p-ink: light-dark(#5b2fa0, #d3c0f7); }
+.c4 { --p: light-dark(#e1f0d2, #263a17); --p-ink: light-dark(#3f6512, #c6e3a4); }
+.c5 { --p: light-dark(#fbe0ee, #47203a); --p-ink: light-dark(#9a2465, #f5bcdb); }
+.c6 { --p: light-dark(#e3e7ec, #2a3038); --p-ink: light-dark(#38424f, #c9d2dd); }
+.c7 { --p: light-dark(#fde3d2, #4a2614); --p-ink: light-dark(#9a400c, #f7c3a3); }
+.c8 { --p: light-dark(#d4eff6, #133943); --p-ink: light-dark(#0c5a6c, #a5dceb); }
+.c9 { --p: light-dark(#ecebd0, #37361a); --p-ink: light-dark(#5c5913, #dedb9c); }
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+}
+
+h1, h2, h3, p {
+  margin: 0;
+}
+
+button,
+input,
+select {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+:focus-visible {
+  outline: 2px solid var(--brand);
+  outline-offset: 2px;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* ---------- Top bar ---------- */
+
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.8rem clamp(1rem, 3vw, 2rem);
+  border-bottom: 1px solid var(--line);
+  background: color-mix(in srgb, var(--bg) 88%, transparent);
+  backdrop-filter: blur(10px);
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.brand__mark,
+.boot__mark {
+  display: grid;
+  place-items: center;
+  width: 2.25rem;
+  aspect-ratio: 1;
+  border-radius: 0.6rem;
+  background: var(--brand);
+  color: var(--brand-ink);
+  font-weight: 700;
+}
+
+.brand__name {
+  font-size: 1.1rem;
+  letter-spacing: -0.01em;
+}
+
+.brand__tag {
+  font-size: 0.8rem;
+  color: var(--soft);
+}
+
+.topbar__actions {
+  display: flex;
+  flex-shrink: 0;
+  gap: 0.5rem;
+}
+
+.button {
+  white-space: nowrap;
+}
+
+/* On a phone the bar keeps to one line: the name, and the two buttons. */
+@media (max-width: 30rem) {
+  .brand__tag,
+  .brand__mark {
+    display: none;
+  }
+
+  .topbar .button {
+    padding: 0.45rem 0.8rem;
+    font-size: 0.85rem;
+  }
+}
+
+.button {
+  padding: 0.55rem 1rem;
+  border: 1px solid var(--brand);
+  border-radius: 999px;
+  background: var(--brand);
+  color: var(--brand-ink);
+  font-weight: 600;
+  font-size: 0.9rem;
+  transition: transform 0.15s, background-color 0.2s;
+}
+
+.button:hover {
+  transform: translateY(-1px);
+}
+
+.button--ghost {
+  background: transparent;
+  color: var(--ink);
+  border-color: var(--line);
+}
+
+.button--small {
+  padding: 0.35rem 0.8rem;
+  font-size: 0.8rem;
+}
+
+/* The plan changed: the button asks to be pressed. */
+.button--pulse {
+  animation: pulse 1.6s ease-in-out infinite;
+}
+
+@keyframes pulse {
+  50% {
+    box-shadow: 0 0 0 6px color-mix(in srgb, var(--brand) 22%, transparent);
+  }
+}
+
+/* ---------- Layout ---------- */
+
+.layout {
+  display: grid;
+  gap: 1.25rem;
+  padding: 1.25rem clamp(1rem, 3vw, 2rem) 2.5rem;
+}
+
+@media (min-width: 70rem) {
+  .layout {
+    grid-template-columns: 23rem minmax(0, 1fr);
+    align-items: start;
+  }
+
+  /* The week comes first in the page, the people and rules sit beside it. */
+  .board {
+    grid-column: 2;
+    grid-row: 1;
+  }
+
+  .sidebar {
+    grid-column: 1;
+    grid-row: 1;
+    position: sticky;
+    top: 4.6rem;
+  }
+}
+
+.sidebar,
+.board {
+  display: grid;
+  gap: 1.25rem;
+  min-width: 0;
+}
+
+.board {
+  container: board / inline-size;
+}
+
+.panel {
+  padding: 1rem 1.1rem 1.1rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface);
+  box-shadow: var(--shadow);
+}
+
+.panel__head {
+  margin-bottom: 0.85rem;
+}
+
+.panel__title {
+  font-size: 0.95rem;
+}
+
+.panel__hint,
+.panel__foot {
+  margin-top: 0.15rem;
+  font-size: 0.8rem;
+  color: var(--soft);
+}
+
+.panel__foot {
+  margin-top: 0.85rem;
+}
+
+/* ---------- Staff ---------- */
+
+.staff__days,
+.person {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) repeat(7, 1.65rem) 3.1rem;
+  align-items: center;
+  gap: 0.2rem;
+}
+
+.staff__days {
+  padding-bottom: 0.3rem;
+  font-size: 0.68rem;
+  font-weight: 600;
+  text-align: center;
+  color: var(--soft);
+}
+
+.person {
+  padding: 0.3rem 0.35rem;
+  margin-inline: -0.35rem;
+  border-radius: 0.5rem;
+  transition: background-color 0.15s;
+}
+
+.person.is-lit {
+  background: var(--surface-2);
+}
+
+.person__who {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  column-gap: 0.45rem;
+  min-width: 0;
+}
+
+.person__name {
+  font-weight: 600;
+  font-size: 0.88rem;
+}
+
+.person__roles {
+  grid-column: 2;
+  overflow: hidden;
+  font-size: 0.72rem;
+  color: var(--soft);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.dot {
+  width: 0.65rem;
+  aspect-ratio: 1;
+  margin-top: 0.35rem;
+  border-radius: 50%;
+  background: var(--p-ink);
+}
+
+.day {
+  height: 1.65rem;
+  padding: 0;
+  border: 1px solid var(--line);
+  border-radius: 0.4rem;
+  background: var(--surface);
+  font-size: 0.78rem;
+  font-weight: 700;
+  transition: background-color 0.15s, border-color 0.15s;
+}
+
+.day--available {
+  color: var(--brand);
+}
+
+.day--prefersoff {
+  border-color: color-mix(in srgb, var(--warn) 40%, var(--line));
+  background: color-mix(in srgb, var(--warn) 12%, var(--surface));
+  color: var(--warn);
+}
+
+.day--unavailable {
+  border-color: color-mix(in srgb, var(--bad) 35%, var(--line));
+  background: var(--bad-soft);
+  color: var(--bad);
+}
+
+.target input {
+  width: 100%;
+  padding: 0.2rem 0.3rem;
+  border: 1px solid var(--line);
+  border-radius: 0.4rem;
+  background: var(--surface-2);
+  font-size: 0.82rem;
+  text-align: right;
+}
+
+/* ---------- Rules ---------- */
+
+.rules {
+  display: grid;
+  gap: 0.55rem;
+}
+
+.rule {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  font-size: 0.88rem;
+}
+
+.rule small {
+  margin-left: 0.25rem;
+  color: var(--soft);
+}
+
+.rule select {
+  padding: 0.3rem 0.5rem;
+  border: 1px solid var(--line);
+  border-radius: 0.45rem;
+  background: var(--surface-2);
+}
+
+.rule--toggle input {
+  width: 1.1rem;
+  height: 1.1rem;
+  accent-color: var(--brand);
+}
+
+/* ---------- Summary ---------- */
+
+.summary {
+  display: grid;
+  grid-template-columns: repeat(3, auto) 1fr;
+  align-items: center;
+  gap: 1rem 2rem;
+  padding: 1rem 1.2rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface);
+  box-shadow: var(--shadow);
+}
+
+.stat {
+  display: grid;
+}
+
+.stat__value {
+  font-size: 1.6rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
+}
+
+.stat__value small {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--soft);
+}
+
+.stat__label {
+  font-size: 0.75rem;
+  color: var(--soft);
+}
+
+.stat--bad .stat__value {
+  color: var(--bad);
+}
+
+.summary__note {
+  justify-self: end;
+  max-width: 28rem;
+  font-size: 0.8rem;
+  color: var(--soft);
+  text-align: right;
+}
+
+.note--stale {
+  color: var(--bad);
+}
+
+@media (max-width: 60rem) {
+  .summary {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .summary__note {
+    grid-column: 1 / -1;
+    justify-self: start;
+    text-align: left;
+  }
+}
+
+/* ---------- Week ---------- */
+
+.week {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(8.6rem, 1fr));
+  gap: 0.6rem;
+  overflow-x: auto;
+  padding-bottom: 0.4rem;
+  scroll-snap-type: x proximity;
+}
+
+.week__day {
+  display: grid;
+  align-content: start;
+  gap: 0.5rem;
+  scroll-snap-align: start;
+}
+
+.week__name {
+  padding: 0.2rem 0.1rem;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--soft);
+}
+
+.is-weekend .week__name {
+  color: var(--brand);
+}
+
+.shift {
+  --role: var(--role-barista);
+
+  display: grid;
+  gap: 0.3rem;
+  padding: 0.55rem;
+  border: 1px solid var(--line);
+  border-left: 3px solid var(--role);
+  border-radius: 0.6rem;
+  background: var(--surface);
+}
+
+.shift--bagare { --role: var(--role-bagare); }
+.shift--kassa { --role: var(--role-kassa); }
+
+.shift__head {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.4rem;
+  font-size: 0.74rem;
+}
+
+.shift__time {
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.shift__role {
+  color: var(--soft);
+}
+
+.slot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.3rem;
+  width: 100%;
+  padding: 0.35rem 0.5rem;
+  border: 1px solid transparent;
+  border-radius: 0.45rem;
+  background: var(--p, var(--surface-2));
+  color: var(--p-ink, var(--ink));
+  font-size: 0.82rem;
+  font-weight: 600;
+  text-align: left;
+  transition: opacity 0.15s, transform 0.15s, box-shadow 0.15s;
+}
+
+.slot:hover {
+  transform: translateY(-1px);
+}
+
+.slot--empty {
+  border: 1px dashed color-mix(in srgb, var(--bad) 55%, transparent);
+  background: transparent;
+  color: var(--bad);
+}
+
+.slot--bad {
+  box-shadow: 0 0 0 2px var(--bad);
+}
+
+.slot__why {
+  padding: 0.05rem 0.35rem;
+  border-radius: 999px;
+  background: var(--bad);
+  color: light-dark(#fff, #2a0d0b);
+  font-size: 0.62rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.slot.is-lit {
+  box-shadow: 0 0 0 2px var(--p-ink);
+}
+
+.slot.is-dim {
+  opacity: 0.35;
+}
+
+/*
+ * When the week has less room than seven full columns (beside the staff on a laptop, or in
+ * a frame), the time goes above the role and a rule's badge under the name, so all seven
+ * days still fit without scrolling sideways.
+ */
+@container board (max-width: 63.8rem) {
+  .week {
+    grid-template-columns: repeat(7, minmax(6.3rem, 1fr));
+    gap: 0.45rem;
+  }
+
+  .shift {
+    padding: 0.45rem;
+  }
+
+  .shift__head {
+    flex-direction: column;
+    gap: 0;
+  }
+
+  .slot {
+    flex-wrap: wrap;
+    padding: 0.3rem 0.45rem;
+  }
+}
+
+/* ---------- Hours ---------- */
+
+.bars {
+  display: grid;
+  gap: 0.35rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.bar {
+  display: grid;
+  grid-template-columns: 4.5rem minmax(0, 1fr) 8.5rem;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.15rem 0.35rem;
+  margin-inline: -0.35rem;
+  border-radius: 0.4rem;
+  font-size: 0.82rem;
+}
+
+.bar.is-lit {
+  background: var(--surface-2);
+}
+
+.bar__name {
+  font-weight: 600;
+}
+
+.bar__track {
+  position: relative;
+  height: 0.65rem;
+  border-radius: 999px;
+  background: var(--surface-2);
+  box-shadow: inset 0 0 0 1px var(--line);
+}
+
+.bar__fill {
+  position: absolute;
+  inset: 0 auto 0 0;
+  border-radius: inherit;
+  background: var(--p-ink);
+  transition: width 0.4s ease;
+}
+
+/* The target: a mark across the track, readable without colour. */
+.bar__target {
+  position: absolute;
+  top: -0.2rem;
+  bottom: -0.2rem;
+  width: 2px;
+  translate: -1px 0;
+  border-radius: 1px;
+  background: var(--ink);
+}
+
+.bar__value {
+  font-variant-numeric: tabular-nums;
+}
+
+.bar__value small {
+  color: var(--soft);
+}
+
+/* ---------- Who can take this slot ---------- */
+
+.scrim {
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+  background: rgb(0 0 0 / 0.3);
+  animation: fade 0.2s ease;
+}
+
+.picker {
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 11;
+  display: flex;
+  flex-direction: column;
+  gap: 0.8rem;
+  width: min(25rem, 100%);
+  padding: 1.1rem;
+  overflow-y: auto;
+  background: var(--surface);
+  box-shadow: -16px 0 40px -20px rgb(0 0 0 / 0.4);
+  animation: slide 0.25s ease;
+}
+
+.picker:focus {
+  outline: none;
+}
+
+.picker__head {
+  display: flex;
+  align-items: start;
+  justify-content: space-between;
+}
+
+.picker__eyebrow {
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--soft);
+}
+
+.picker__title {
+  font-size: 1.2rem;
+  text-transform: capitalize;
+}
+
+.picker__close {
+  padding: 0.3rem 0.55rem;
+  border: 1px solid var(--line);
+  border-radius: 0.5rem;
+  background: none;
+}
+
+.picker__intro {
+  font-size: 0.82rem;
+  color: var(--soft);
+}
+
+.options {
+  display: grid;
+  gap: 0.4rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.option {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: start;
+  gap: 0.6rem;
+  padding: 0.6rem 0.7rem;
+  border: 1px solid var(--line);
+  border-radius: 0.6rem;
+}
+
+.option.is-current {
+  border-color: var(--brand);
+}
+
+.option--blocked {
+  background: var(--surface-2);
+}
+
+.option--blocked .option__name {
+  color: var(--soft);
+}
+
+.option__name {
+  font-weight: 600;
+  font-size: 0.9rem;
+}
+
+.option__hours {
+  margin-left: 0.35rem;
+  font-weight: 400;
+  font-size: 0.78rem;
+  color: var(--soft);
+}
+
+.option__note,
+.option__reason {
+  margin-top: 0.15rem;
+  font-size: 0.78rem;
+  color: var(--soft);
+}
+
+.option__reason strong {
+  color: var(--bad);
+}
+
+.picker__clear {
+  align-self: start;
+}
+
+@keyframes fade {
+  from { opacity: 0; }
+}
+
+@keyframes slide {
+  from { translate: 100% 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+/* ---------- Booting .NET ---------- */
+
+.boot {
+  display: grid;
+  place-items: center;
+  align-content: center;
+  gap: 0.8rem;
+  min-height: 100vh;
+}
+
+.boot__text {
+  font-size: 0.9rem;
+  color: var(--soft);
+}
+
+.boot__bar {
+  width: 10rem;
+  height: 3px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: var(--line);
+}
+
+/* Blazor reports how far the download is in --blazor-load-percentage. */
+.boot__bar span {
+  display: block;
+  width: var(--blazor-load-percentage, 10%);
+  height: 100%;
+  background: var(--brand);
+  transition: width 0.2s;
+}
+
+.missing {
+  padding: 3rem;
+  text-align: center;
+}
+
+#blazor-error-ui {
+  position: fixed;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 20;
+  display: none;
+  padding: 0.7rem 1.25rem;
+  background: var(--bad-soft);
+  color: var(--bad);
+}
+
+#blazor-error-ui .dismiss {
+  position: absolute;
+  right: 0.9rem;
+  cursor: pointer;
+}

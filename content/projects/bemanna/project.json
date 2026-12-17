@@ -1,0 +1,59 @@
+{
+  "title": "Bemanna",
+  "featured": true,
+  "year": 2026,
+  "category": "Webb",
+  "summary": "Lägger veckoschemat för personal i C#, och följer arbetstidslagen om dygnsvila och veckovila.",
+  "role": "Domänmodell, algoritm och gränssnitt",
+  "team": "Soloprojekt",
+  "tools": [
+    "C#",
+    ".NET 8",
+    "Blazor WebAssembly",
+    "xUnit",
+    "LINQ",
+    "Razor",
+    "CSS"
+  ],
+  "cover": {
+    "src": "cover.png",
+    "alt": "Bemanna med veckans schema för Kafé Lyktan: personalen och deras tillgänglighet till vänster, passen måndag till söndag med namn i färg till höger"
+  },
+  "video": "preview.mp4",
+  "demo": "demo",
+  "description": [
+    "Bemanna lägger veckoschemat för en arbetsplats. Du talar om vilka som jobbar där, vad de kan och när de kan, och vilka pass som behöver bemannas. Lösaren fördelar passen och följer arbetstidslagen: elva timmars dygnsvila mellan passen, 36 timmars sammanhängande veckovila och ingen över sina maxtimmar.",
+    "Allt är skrivet i C#. Reglerna och lösaren ligger i ett eget klassbibliotek utan beroenden, och gränssnittet är byggt med Blazor WebAssembly, så samma C#-kod körs direkt i webbläsaren utan någon server.",
+    "I ramen här kör du exemplet Kafé Lyktan: tio anställda och 35 platser på en vecka. Ändra någons tillgänglighet eller skärp en regel, så blir passen som inte längre håller röda. Klicka på en plats för att se vem som kan ta den, och varför de andra inte kan."
+  ],
+  "challenge": "Ett schema ska följa reglerna helt, men också vara rättvist: alla ska hamna nära sina måltimmar, helgerna ska delas och ingen ska jobba en dag den helst vill vara ledig om någon annan kan. Och när ett pass inte går att fylla ska appen kunna säga varför.",
+  "contributions": [
+    "Modellerade domänen i C# med records: anställda, roller, pass och regler. Ett schema är oföränderligt, och varje ändring ger en ny kopia som kan kontrolleras mot reglerna",
+    "Skrev reglerna som egna klasser bakom ett gemensamt interface: behörighet, tillgänglighet, krockar, maxtimmar, dygnsvila och veckovila, var och en med en förklaring på svenska",
+    "Byggde lösaren som en djupet först-sökning med branch and bound: platsen med minst antal möjliga personer fylls först, och grenar som redan kostar mer än det bästa schemat klipps bort",
+    "Lade till ett förbättringssteg som flyttar och byter pass medan schemat blir rättvisare, och som bara räknar om de två personer som berörs. Det gjorde lösaren ungefär tio gånger snabbare",
+    "Skrev 69 tester i xUnit, bland annat gränsfall som att exakt elva timmars vila räcker men 10 h 59 min inte gör det, och 40 slumpade planer där inget schema får bryta en regel",
+    "Byggde gränssnittet i Blazor med Razor-komponenter, ljust och mörkt läge, och brotli-komprimerade filer så att hela appen laddas ner som 1,9 MB"
+  ],
+  "outcome": "Kaféets vecka läggs utan regelbrott och med alla nära sina måltimmar, helt i webbläsaren.",
+  "frame": "white",
+  "order": 3,
+  "images": [
+    {
+      "src": "regelbrott.png",
+      "alt": "Schemat efter att Saga inte kan på onsdag och dygnsvilan höjts till 12 timmar: fem platser är röda och visar regeln de bryter, Dygnsvila eller Tillgänglighet, och knappen Lägg schema lyser",
+      "caption": "Ändra planen så blir det som inte håller rött",
+      "wide": true
+    },
+    {
+      "src": "varfor.png",
+      "alt": "Platsväljaren i mörkt läge för tisdag 05:00–13:00: Johan har passet, och alla andra står med skälen till att de inte kan, som Behörighet: Är inte bagare och Dygnsvila: Bara 0 h vila mot passet",
+      "caption": "Vem kan ta passet, och varför inte de andra"
+    },
+    {
+      "src": "mobil.png",
+      "alt": "Bemanna på en mobil i mörkt läge: veckans pass för måndag till onsdag och timmar mot mål för varje person",
+      "caption": "På mobil, i mörkt läge"
+    }
+  ]
+}
