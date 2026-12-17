@@ -16,8 +16,8 @@ const SPOTS = [
 
 /**
  * One work on the desktop: a folder with the cover tucked inside like a sheet
- * of paper, and its name under it. The folder's colour follows the project's
- * "frame" setting (black, oak or white).
+ * of paper, and its name under it. A project with a black frame gets a dark
+ * folder; every other one a light folder.
  */
 function projectCard(project, index) {
   const [left, top] = SPOTS[index % SPOTS.length]

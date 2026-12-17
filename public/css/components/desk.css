@@ -129,12 +129,6 @@
   --folder-edge: rgb(255 255 255 / 0.1);
 }
 
-.folder[data-tone="oak"] {
-  --folder-back: light-dark(#b9834f, #7c5330);
-  --folder-front: light-dark(#d29c63, #9a6a3f);
-  --folder-edge: rgb(255 240 220 / 0.35);
-}
-
 .folder__icon {
   position: relative;
   aspect-ratio: 5 / 3.9;
