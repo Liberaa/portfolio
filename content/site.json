@@ -38,7 +38,7 @@
     {
       "project": "walkon",
       "title": "IoT och fullstack",
-      "text": "Ett NFC-kort vid entrén spelar din låt i kontorets högtalare.",
+      "text": "Kunduppdrag åt Framna: ett NFC-kort vid entrén spelar din låt i kontorets högtalare.",
       "tools": ["TypeScript", "React", "Raspberry Pi", "Azure"]
     }
   ],

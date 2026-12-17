@@ -111,6 +111,111 @@
   color: var(--color-ink-soft);
 }
 
+.timeline__tools {
+  margin-top: 1rem;
+}
+
+.timeline__tools li {
+  padding: 0.25rem 0.75rem;
+  font-size: 0.82rem;
+}
+
+.timeline__work {
+  display: inline-flex;
+  gap: 0.5rem;
+  margin-top: 1.1rem;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  text-decoration: none;
+  color: var(--color-ink);
+}
+
+.timeline__work span {
+  transition: transform 0.35s var(--ease-out);
+}
+
+.timeline__work:hover span,
+.timeline__work:focus-visible span {
+  transform: translateX(0.3rem);
+}
+
+/* How I work: four wall labels in a row, numbered like works in a catalogue. */
+.approach__list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 15.5rem), 1fr));
+  gap: 1.5rem;
+  margin-top: 2.25rem;
+}
+
+.approach__item {
+  display: flex;
+  flex-direction: column;
+  padding: clamp(1.5rem, 2.4vw, 2rem);
+  border-top: 2px solid var(--color-accent);
+  background: var(--color-surface);
+  box-shadow: var(--shadow-card);
+}
+
+.approach__number {
+  font-family: var(--font-serif);
+  font-size: 2.6rem;
+  font-weight: 300;
+  font-style: italic;
+  line-height: 1;
+  color: var(--color-accent);
+  font-variant-numeric: lining-nums;
+}
+
+.approach__title {
+  margin-top: 1.1rem;
+  font-size: 1.4rem;
+  font-weight: 400;
+  line-height: 1.2;
+  letter-spacing: -0.015em;
+}
+
+.approach__text {
+  margin-top: 0.75rem;
+  line-height: 1.65;
+  color: var(--color-ink-soft);
+}
+
+/* The proof sits at the bottom of every card, whatever the length of the text. */
+.approach__proof {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.35rem 0.9rem;
+  margin-top: auto;
+  padding-top: 1.4rem;
+}
+
+.approach__proof-label {
+  width: 100%;
+  font-size: 0.66rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--color-ink-soft);
+}
+
+.approach__work {
+  font-family: var(--font-serif);
+  font-size: 1.05rem;
+  color: var(--color-ink);
+  text-decoration: underline;
+  text-decoration-color: var(--color-line);
+  text-underline-offset: 0.25em;
+  transition: text-decoration-color 0.25s var(--ease);
+}
+
+.approach__work:hover,
+.approach__work:focus-visible {
+  text-decoration-color: var(--color-accent);
+}
+
 .skills {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));

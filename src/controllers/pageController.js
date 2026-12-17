@@ -4,6 +4,7 @@
 const { html } = require('../utils/html')
 const { renderPage } = require('../views/render')
 const { getSite, getAbout } = require('../services/siteService')
+const projectService = require('../services/projectService')
 const contactList = require('../views/components/contactList')
 const aboutSections = require('../views/components/aboutSections')
 const { personSchema } = require('../views/seo')
@@ -21,9 +22,11 @@ function portrait(site) {
   </figure>`
 }
 
-function about(req, res) {
+async function about(req, res) {
   const site = getSite()
   const content = getAbout()
+  const projects = await projectService.getProjects()
+  const works = new Map(projects.map((project) => [project.slug, { title: project.title, url: project.url }]))
 
   renderPage(res, 'about', {
     title: 'Om mig',
@@ -37,7 +40,8 @@ function about(req, res) {
       cv: site.cv
         ? html`<a class="button wall-label__cv" href="${site.cv}" download>Ladda ner CV <span aria-hidden="true">↓</span></a>`
         : '',
-      history: aboutSections.history(content),
+      approach: aboutSections.approach(content, works),
+      history: aboutSections.history(content, works),
       skills: aboutSections.skills(content),
       testimonials: aboutSections.testimonials(content),
     },

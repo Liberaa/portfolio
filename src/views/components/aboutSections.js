@@ -1,12 +1,42 @@
 /**
  * The CV part of the About page, filled from content/about.json:
- * experience and education as timelines, skills as groups of tags,
- * and quotes from people you have worked with.
+ * how you work, experience and education as timelines, skills as groups
+ * of tags, and quotes from people you have worked with.
  * Each section is left out when its list is empty.
+ *
+ * `works` maps a project slug to { title, url }, so an entry can link to the
+ * work that shows it. A slug that is not in the collection is skipped.
  */
 const { html } = require('../../utils/html')
 
-function timeline(id, title, entries) {
+const pad = (number) => String(number).padStart(2, '0')
+
+/** Habits a team cares about, each with links to the works that prove it. */
+function approach(about, works) {
+  if (!about.approach.length) return ''
+  return html`
+  <section class="cv-section approach" aria-labelledby="approach-heading">
+    <h2 id="approach-heading" class="cv-section__title">Så jag arbetar</h2>
+    <ol class="approach__list" role="list">
+      ${about.approach.map((item, index) => {
+        const proof = item.projects.map((slug) => works.get(slug)).filter(Boolean)
+        return html`
+        <li class="approach__item">
+          <p class="approach__number" aria-hidden="true">${pad(index + 1)}</p>
+          <h3 class="approach__title">${item.title}</h3>
+          ${item.text ? html`<p class="approach__text">${item.text}</p>` : ''}
+          ${proof.length
+            ? html`<p class="approach__proof"><span class="approach__proof-label">Syns i</span>${proof.map(
+              (work) => html`<a class="approach__work" href="${work.url}">${work.title}</a>`,
+            )}</p>`
+            : ''}
+        </li>`
+      })}
+    </ol>
+  </section>`
+}
+
+function timeline(id, title, entries, works) {
   if (!entries.length) return ''
   return html`
   <section class="cv-section" aria-labelledby="${id}">
@@ -20,6 +50,12 @@ function timeline(id, title, entries) {
             <h3 class="timeline__title">${entry.title}</h3>
             ${entry.place ? html`<p class="timeline__place">${entry.place}</p>` : ''}
             ${entry.text ? html`<p class="timeline__text">${entry.text}</p>` : ''}
+            ${entry.tools.length
+              ? html`<ul class="tag-list timeline__tools" role="list">${entry.tools.map((tool) => html`<li>${tool}</li>`)}</ul>`
+              : ''}
+            ${works.get(entry.project)
+              ? html`<a class="timeline__work" href="${works.get(entry.project).url}">Se ${works.get(entry.project).title} <span aria-hidden="true">→</span></a>`
+              : ''}
           </div>
         </li>`,
       )}
@@ -28,9 +64,9 @@ function timeline(id, title, entries) {
 }
 
 /** Experience and education side by side on wide screens. */
-function history(about) {
-  const experience = timeline('experience-heading', 'Erfarenhet', about.experience)
-  const education = timeline('education-heading', 'Utbildning', about.education)
+function history(about, works = new Map()) {
+  const experience = timeline('experience-heading', 'Erfarenhet', about.experience, works)
+  const education = timeline('education-heading', 'Utbildning', about.education, works)
   if (!experience && !education) return ''
   return html`<div class="cv-history">${experience}${education}</div>`
 }
@@ -71,4 +107,4 @@ function testimonials(about) {
   </section>`
 }
 
-module.exports = { history, skills, testimonials }
+module.exports = { approach, history, skills, testimonials }

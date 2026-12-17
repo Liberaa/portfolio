@@ -1,15 +1,75 @@
 {
   "bio": [
     "Jag heter Lukas Ivan-Stig Söderlund och bor i Stockholm. Jag studerar till webbprogrammerare vid Linnéuniversitetet, har klarat årskurs ett och två och börjar nu programmets sista termin.",
-    "Jag gillar att bygga hela kedjan: gränssnittet, servern, databasen och driften. Här finns en bokningsapp i Java och Spring Boot, en dataapp i Python med pandas, en livestreamingsajt byggd åt en kund och ett IoT-system där ett NFC-kort spelar din låt i kontorets högtalare.",
+    "Jag gillar att bygga hela kedjan: gränssnittet, servern, databasen och driften. Två av projekten här är beställda av riktiga kunder: WalkOn åt Framna, där ett NFC-kort vid entrén spelar din låt i kontorets högtalare, och StreamSite, en livestreamingsajt åt en privat kund. Bredvid dem finns en bokningsapp i Java och Spring Boot och en dataapp i Python med pandas.",
     "Nu söker jag ett jobb eller en praktikplats som utvecklare, där jag får bygga saker som används på riktigt och lära mig av erfarna kollegor."
+  ],
+  "approach": [
+    {
+      "title": "Testerna är en del av koden",
+      "text": "Jag har läst testdriven utveckling och skriver tester medan jag bygger. Tvättid testar bokningsreglerna även mot samtidiga anrop i PostgreSQL, och Kvart har 61 tester med 94 % täckning och strikt typkontroll.",
+      "projects": [
+        "tvattid",
+        "kvart"
+      ]
+    },
+    {
+      "title": "Klart är när det körs",
+      "text": "Jag tar projekten hela vägen till drift. WalkOn driftsätts på Framnas Azure-konto via GitLab CI, och Tvättid och Kvart startas med Docker.",
+      "projects": [
+        "walkon",
+        "tvattid",
+        "kvart"
+      ]
+    },
+    {
+      "title": "Säkerhet från början",
+      "text": "Kortens id i WalkOn sparas bara som en nyckelad hash, Tvättid har CSRF-skydd och spärrar mot dubbelbokning, och StreamSite begränsar inloggningsförsök och kontrollerar varje strömnyckel.",
+      "projects": [
+        "walkon",
+        "tvattid",
+        "streamsite"
+      ]
+    },
+    {
+      "title": "Byggt för den som använder det",
+      "text": "Två projekt är beställda av kunder, och jag tänker på dem som ska använda resultatet. Kvarts diagram har en tabellvy för skärmläsare och egna versioner för mobil.",
+      "projects": [
+        "walkon",
+        "streamsite",
+        "kvart"
+      ]
+    }
   ],
   "experience": [
     {
       "period": "2026",
+      "title": "Fullstack- och IoT-utvecklare, kunduppdrag",
+      "place": "Framna",
+      "text": "Byggde WalkOn åt Framna i ett team om tre under åtta veckor, inom kursen Cloud-Native. Jag gjorde webbsidan, API:t och skriptet på Raspberry Pi:n vid entrén. Systemet körs på Framnas Azure-konto och driftsätts via GitLab CI.",
+      "tools": [
+        "React",
+        "TypeScript",
+        "Express",
+        "PostgreSQL",
+        "Raspberry Pi",
+        "Azure"
+      ],
+      "project": "walkon"
+    },
+    {
+      "period": "2026",
       "title": "Fullstackutvecklare, kunduppdrag",
-      "place": "StreamSite",
-      "text": "Byggde en livestreamingsajt i Twitch-anda åt en kund: sändning från OBS och mobil, uppspelning med kort fördröjning, chatt i realtid och en kreatörspanel."
+      "place": "StreamSite, privat kund",
+      "text": "Byggde en livestreamingsajt i Twitch-anda på egen hand åt en kund: sändning från OBS och mobil, uppspelning med kort fördröjning, chatt i realtid och en kreatörspanel.",
+      "tools": [
+        "Node.js",
+        "Express",
+        "Socket.IO",
+        "MongoDB",
+        "RTMP"
+      ],
+      "project": "streamsite"
     }
   ],
   "education": [
@@ -29,31 +89,77 @@
   "skills": [
     {
       "group": "Språk",
-      "items": ["JavaScript", "TypeScript", "Python", "Java", "SQL", "HTML", "CSS"]
+      "items": [
+        "JavaScript",
+        "TypeScript",
+        "Python",
+        "Java",
+        "SQL",
+        "HTML",
+        "CSS"
+      ]
     },
     {
       "group": "Backend",
-      "items": ["Node.js", "Express", "Spring Boot", "FastAPI", "Socket.IO", "REST och OpenAPI"]
+      "items": [
+        "Node.js",
+        "Express",
+        "Spring Boot",
+        "FastAPI",
+        "Socket.IO",
+        "REST och OpenAPI"
+      ]
     },
     {
       "group": "Frontend",
-      "items": ["React", "Vite", "EJS", "Thymeleaf", "SVG", "Tillgänglighet"]
+      "items": [
+        "React",
+        "Vite",
+        "EJS",
+        "Thymeleaf",
+        "SVG",
+        "Tillgänglighet"
+      ]
     },
     {
       "group": "Data och databaser",
-      "items": ["PostgreSQL", "MongoDB", "SQLite", "pandas", "Flyway", "Databasmodellering"]
+      "items": [
+        "PostgreSQL",
+        "MongoDB",
+        "SQLite",
+        "pandas",
+        "Flyway",
+        "Databasmodellering"
+      ]
     },
     {
       "group": "Test och kvalitet",
-      "items": ["Testdriven utveckling", "JUnit", "pytest", "Vitest", "mypy", "UML"]
+      "items": [
+        "Testdriven utveckling",
+        "JUnit",
+        "pytest",
+        "Vitest",
+        "mypy",
+        "UML"
+      ]
     },
     {
       "group": "Drift och verktyg",
-      "items": ["Git", "Docker", "GitHub Actions", "GitLab CI", "Azure", "Render"]
+      "items": [
+        "Git",
+        "Docker",
+        "GitHub Actions",
+        "GitLab CI",
+        "Azure",
+        "Render"
+      ]
     },
     {
       "group": "IoT",
-      "items": ["Raspberry Pi", "NFC"]
+      "items": [
+        "Raspberry Pi",
+        "NFC"
+      ]
     }
   ],
   "testimonials": []

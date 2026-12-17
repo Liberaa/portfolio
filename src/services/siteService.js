@@ -112,7 +112,7 @@ function getSite() {
   }))
 }
 
-/** Timeline entries: { period, title, place, text } */
+/** Timeline entries: { period, title, place, text, tools, project } */
 const entries = (value) =>
   list(value)
     .filter((entry) => entry && text(entry.title))
@@ -121,11 +121,17 @@ const entries = (value) =>
       title: text(entry.title),
       place: text(entry.place),
       text: text(entry.text),
+      tools: textList(entry.tools),
+      project: text(entry.project),
     }))
 
 function getAbout() {
   return load(config.paths.aboutFile, (data) => ({
     bio: paragraphs(data.bio),
+    // How you work, each habit backed by the projects that show it: [{ title, text, projects }]
+    approach: list(data.approach)
+      .filter((item) => item && text(item.title))
+      .map((item) => ({ title: text(item.title), text: text(item.text), projects: textList(item.projects) })),
     experience: entries(data.experience),
     education: entries(data.education),
     skills: list(data.skills)
