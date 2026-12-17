@@ -1,5 +1,5 @@
 <!--
-  The text on this page comes from content/about.json (bio, approach,
+  The text on this page comes from content/about.json (bio, glance, approach,
   experience, education, skills, quotes) and content/site.json (name, portrait, contact).
 -->
 <section class="about container">
@@ -9,8 +9,12 @@
   </header>
 
   <div class="about__grid">
-    <div class="about__text prose">
-      {{ bio }}
+    <div class="about__main">
+      <div class="about__text prose">
+        {{ bio }}
+      </div>
+      {{ glance }}
+      {{ actions }}
     </div>
 
     <aside class="about__aside">

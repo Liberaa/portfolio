@@ -7,6 +7,7 @@ const { getSite, getAbout } = require('../services/siteService')
 const projectService = require('../services/projectService')
 const contactList = require('../views/components/contactList')
 const aboutSections = require('../views/components/aboutSections')
+const { heroActions } = require('../views/components/hero')
 const { personSchema } = require('../views/seo')
 
 /** Optional framed portrait: set "portrait": { "src": "/images/me.jpg", "alt": "…" } in site.json. */
@@ -40,6 +41,8 @@ async function about(req, res) {
       cv: site.cv
         ? html`<a class="button wall-label__cv" href="${site.cv}" download>Ladda ner CV <span aria-hidden="true">↓</span></a>`
         : '',
+      glance: aboutSections.glance(content),
+      actions: heroActions(site),
       approach: aboutSections.approach(content, works),
       history: aboutSections.history(content, works),
       skills: aboutSections.skills(content),

@@ -128,6 +128,10 @@ const entries = (value) =>
 function getAbout() {
   return load(config.paths.aboutFile, (data) => ({
     bio: paragraphs(data.bio),
+    // Short facts beside the bio: [{ label, value }]
+    glance: list(data.glance)
+      .filter((item) => item && text(item.label) && text(item.value))
+      .map((item) => ({ label: text(item.label), value: text(item.value) })),
     // How you work, each habit backed by the projects that show it: [{ title, text, projects }]
     approach: list(data.approach)
       .filter((item) => item && text(item.title))

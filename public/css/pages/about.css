@@ -28,6 +28,54 @@
   gap: 3rem;
 }
 
+/* "I korthet": the facts a recruiter scans for, set like the label beside a work. */
+.glance {
+  margin-top: clamp(2.5rem, 5vw, 3.5rem);
+}
+
+.glance__title {
+  padding-bottom: 0.9rem;
+  border-bottom: 1px solid var(--color-ink);
+  font-family: var(--font-sans);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.glance__list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
+  column-gap: 2.5rem;
+}
+
+.glance__item {
+  padding-block: 1.1rem;
+  border-bottom: 1px solid var(--color-line);
+}
+
+.glance__item dt {
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--color-ink-soft);
+}
+
+.glance__item dd {
+  margin-top: 0.35rem;
+  font-family: var(--font-serif);
+  font-size: 1.2rem;
+  line-height: 1.35;
+}
+
+.about__main .hero__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 2.25rem;
+}
+
 .portrait .frame__image {
   aspect-ratio: 4 / 5;
 }

@@ -4,6 +4,32 @@
     "Jag gillar att bygga hela kedjan: gränssnittet, servern, databasen och driften. Två av projekten här är beställda av riktiga kunder: WalkOn åt Framna, där ett NFC-kort vid entrén spelar din låt i kontorets högtalare, och StreamSite, en livestreamingsajt åt en privat kund. Bredvid dem finns en bokningsapp i Java och Spring Boot och en dataapp i Python med pandas.",
     "Nu söker jag ett jobb eller en praktikplats som utvecklare, där jag får bygga saker som används på riktigt och lära mig av erfarna kollegor."
   ],
+  "glance": [
+    {
+      "label": "Roll",
+      "value": "Fullstackutvecklare"
+    },
+    {
+      "label": "Söker",
+      "value": "Jobb eller praktik som utvecklare"
+    },
+    {
+      "label": "Kvalitet",
+      "value": "Tester, CI och Docker i projekten"
+    },
+    {
+      "label": "Utbildning",
+      "value": "Webbprogrammerare, 180 hp, sista terminen"
+    },
+    {
+      "label": "Kunduppdrag",
+      "value": "Framna och en privat kund"
+    },
+    {
+      "label": "Språk i projekten",
+      "value": "Java, Python, TypeScript och SQL"
+    }
+  ],
   "approach": [
     {
       "title": "Testerna är en del av koden",

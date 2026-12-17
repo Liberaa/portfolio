@@ -11,6 +11,24 @@ const { html } = require('../../utils/html')
 
 const pad = (number) => String(number).padStart(2, '0')
 
+/** The facts a recruiter scans for first, right under the bio. */
+function glance(about) {
+  if (!about.glance.length) return ''
+  return html`
+  <section class="glance" aria-labelledby="glance-heading">
+    <h2 id="glance-heading" class="glance__title">I korthet</h2>
+    <dl class="glance__list">
+      ${about.glance.map(
+        (item) => html`
+        <div class="glance__item">
+          <dt>${item.label}</dt>
+          <dd>${item.value}</dd>
+        </div>`,
+      )}
+    </dl>
+  </section>`
+}
+
 /** Habits a team cares about, each with links to the works that prove it. */
 function approach(about, works) {
   if (!about.approach.length) return ''
@@ -107,4 +125,4 @@ function testimonials(about) {
   </section>`
 }
 
-module.exports = { approach, history, skills, testimonials }
+module.exports = { glance, approach, history, skills, testimonials }
