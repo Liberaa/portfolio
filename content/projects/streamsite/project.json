@@ -1,0 +1,71 @@
+{
+  "title": "StreamSite",
+  "featured": true,
+  "year": 2026,
+  "category": "Webb",
+  "summary": "En livestreamingsajt i Twitch-anda, byggd åt en kund.",
+  "role": "Fullstack",
+  "team": "Soloprojekt åt en kund",
+  "tools": [
+    "Node.js",
+    "Express",
+    "MongoDB",
+    "Mongoose",
+    "EJS",
+    "Socket.IO",
+    "RTMP",
+    "node-media-server",
+    "ffmpeg",
+    "mpegts.js",
+    "Helmet"
+  ],
+  "cover": {
+    "src": "cover.png",
+    "alt": "En kanal i StreamSite som sänder live: ett spel i videospelaren och en chatt där kreatören, märkt Creator, svarar tittarna"
+  },
+  "video": "preview.mp4",
+  "description": [
+    "StreamSite är en livestreamingsajt som jag byggde åt en kund som ville ha en egen sajt i Twitch-anda. Kreatörer sänder live och tittare kan titta, chatta och följa dem i realtid.",
+    "Det går att sända från OBS, från en mobilapp som Larix eller direkt med mobilens kamera i webbläsaren, utan någon app. Varje konto är också en kanal med profil, egen färg och länkar, och kreatören styr allt från en egen panel.",
+    "Mappstrukturen är upplagd så att större funktioner som inspelningar, moderering och prenumerationer har en självklar plats när kunden vill bygga vidare."
+  ],
+  "challenge": "Video ska komma in på flera sätt men nå tittarna på ett och samma sätt, med kort fördröjning och även på mobil. Bara den som har rätt strömnyckel får sända, och en tappad uppkoppling ska inte avsluta sändningen.",
+  "contributions": [
+    "Kopplade in en RTMP-server (node-media-server) och kontrollerar varje kreatörs strömnyckel mot MongoDB innan en sändning släpps in.",
+    "Byggde sändning direkt från mobilens webbläsare: kameran spelas in i halvsekundsbitar som skickas över Socket.IO, och ffmpeg på servern gör om dem till en vanlig RTMP-ström.",
+    "Skickar videon vidare genom webbplatsens egen adress och spelar upp den med mpegts.js, så tittarna bara behöver nå webbplatsen.",
+    "Byggde chatt i realtid med kreatörsmärke, långsamt läge och antal tittare, och livestatus som startar spelaren när kreatören går live.",
+    "Skyddade sajten med sessioner i MongoDB, Helmet, begränsning av inloggningsförsök och en egen spärr mot en krasch i mediaservern."
+  ],
+  "outcome": "En fungerande grund för kundens streamingsajt: konton, kanaler, sändning från dator och mobil, uppspelning, chatt, följare och en kreatörspanel.",
+  "images": [
+    {
+      "src": "sandning.png",
+      "alt": "Diagram: OBS och mobilappar sänder RTMP med strömnyckel, mobilens webbläsare skickar kamerabitar över Socket.IO till ffmpeg som gör om dem till RTMP. Mediaservern kontrollerar nyckeln och videon går via webbplatsen till tittaren, med chatt och livestatus över Socket.IO",
+      "caption": "Två vägar in, en väg ut: så tar sig videon från kreatör till tittare",
+      "wide": true
+    },
+    {
+      "src": "hem.png",
+      "alt": "StreamSites startsida med rubriken Watch people make things, live och tre kanaler som sänder live",
+      "caption": "Startsidan med kanaler som sänder live"
+    },
+    {
+      "src": "mobil.png",
+      "alt": "En kanal på mobilen: videon överst, kreatörens namn med live-märke och chatten under",
+      "caption": "Att titta och chatta på mobilen"
+    },
+    {
+      "src": "dashboard.png",
+      "alt": "Kreatörspanelen med livestatus, antal tittare och följare, inställningar för OBS med dold strömnyckel och fält för sändningens titel och kategori",
+      "caption": "Kreatörspanelen"
+    }
+  ],
+  "links": [
+    {
+      "url": "https://github.com/Liberaa/StreamSite"
+    }
+  ],
+  "frame": "black",
+  "order": 3
+}
