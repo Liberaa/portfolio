@@ -1,0 +1,72 @@
+{
+  "title": "Tvättid",
+  "featured": true,
+  "year": 2026,
+  "category": "Webb",
+  "summary": "Boka tvättstugan, följ reglerna och ge styrelsen verktyg att sköta passen.",
+  "role": "Backend och helhetslösning",
+  "team": "Soloprojekt",
+  "tools": [
+    "Java 21",
+    "Spring Boot",
+    "Spring Security",
+    "JPA/Hibernate",
+    "Flyway",
+    "PostgreSQL",
+    "Thymeleaf",
+    "OpenAPI",
+    "JUnit 5",
+    "Mockito",
+    "Docker",
+    "GitHub Actions"
+  ],
+  "cover": {
+    "src": "cover.png",
+    "alt": "Tvättids bokningsvy med veckans lediga och bokade tvättpass"
+  },
+  "video": "preview.mp4",
+  "description": [
+    "Tvättid är ett bokningssystem för en bostadsrättsförening. Boende ser veckans lediga pass, bokar på några klick och kan avboka sina egna tider. Styrelsen kan spärra pass för service och se vem som bokat.",
+    "Sidorna är serverrenderade med Thymeleaf och fungerar utan JavaScript. Ett separat JSON API gör samma bokningsregler tillgängliga för andra program.",
+    "Demot använder en påhittad förening. Logga in med ett klick som boende eller styrelsemedlem; demodatan återställs automatiskt."
+  ],
+  "challenge": "Bokningsgränser måste hålla även när två personer agerar samtidigt. Samtidigt ska boende bara kunna ändra sina egna tider, medan styrelsen behöver hantera service och alla bokningar.",
+  "contributions": [
+    "Byggde bokningsflödet med fem pass per dag, högst två kommande pass per hushåll och högst ett per dag.",
+    "Hanterade samtidiga bokningar med låsning av hushållet och en unik databasregel för varje rum, datum och pass.",
+    "Skilde på webbinloggning med session och CSRF-skydd och API-inloggning med HTTP Basic och problem details.",
+    "Skrev schemamigreringar med Flyway och tester för regler, API och samtidiga PostgreSQL-anrop.",
+    "Byggde ett återställande demoläge med boende- och styrelseroller och stöd för inbäddning i portföljen."
+  ],
+  "outcome": "En komplett bokningsapp med webbgränssnitt, styrelsevy och dokumenterat API. Demot kan provas direkt och återställs automatiskt var sjätte timme.",
+  "images": [
+    {
+      "src": "kapplopning.png",
+      "alt": "Diagram: två hushåll bokar samma tvättpass samtidigt. Båda klarar kontrollerna i Java, men PostgreSQL:s unika index släpper bara in den första; den andra får 409 Conflict",
+      "caption": "Två hushåll, samma pass, samma sekund: databasen har sista ordet",
+      "wide": true
+    },
+    {
+      "src": "mobil.png",
+      "alt": "Tvättids veckovy på en mobil i mörkt läge: två spärrade pass, ett eget pass, lediga och bokade pass",
+      "caption": "Veckoschemat på mobil, i mörkt läge"
+    },
+    {
+      "src": "styrelsen.png",
+      "alt": "Styrelsens översikt med verktyg för att spärra tvättpass",
+      "caption": "Styrelsens vy"
+    },
+    {
+      "src": "api.png",
+      "alt": "Översikt över Tvättids API-dokumentation",
+      "caption": "API-dokumentation"
+    }
+  ],
+  "links": [
+    {
+      "url": "https://github.com/Liberaa/tvattid"
+    }
+  ],
+  "frame": "white",
+  "order": 1
+}
