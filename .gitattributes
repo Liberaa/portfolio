@@ -1,0 +1,3 @@
+# Built demos are shipped exactly as built: their files are checked against hashes
+# (and come with precompressed copies), so git must never change their line endings.
+content/projects/*/demo/** -text

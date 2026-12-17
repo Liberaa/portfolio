@@ -1,7 +1,7 @@
 {
   "bio": [
     "Jag heter Lukas Ivan-Stig Söderlund och bor i Stockholm. Jag studerar till webbprogrammerare vid Linnéuniversitetet, har klarat årskurs ett och två och börjar nu programmets sista termin.",
-    "Jag gillar att bygga hela kedjan: gränssnittet, servern, databasen och driften. Två av projekten här är beställda av riktiga kunder: WalkOn åt Framna, där ett NFC-kort vid entrén spelar din låt i kontorets högtalare, och StreamSite, en livestreamingsajt åt en privat kund. Bredvid dem finns en bokningsapp i Java och Spring Boot och en dataapp i Python med pandas.",
+    "Jag gillar att bygga hela kedjan: gränssnittet, servern, databasen och driften. Två av projekten här är beställda av riktiga kunder: WalkOn åt Framna, där ett NFC-kort vid entrén spelar din låt i kontorets högtalare, och StreamSite, en livestreamingsajt åt en privat kund. Bredvid dem finns en bokningsapp i Java och Spring Boot, ett schemaverktyg i C# och .NET och en dataapp i Python med pandas. C# var mitt första språk; jag började skriva det i nian.",
     "Nu söker jag ett jobb eller en praktikplats som utvecklare, där jag får bygga saker som används på riktigt och lära mig av erfarna kollegor."
   ],
   "glance": [
@@ -27,16 +27,17 @@
     },
     {
       "label": "Språk i projekten",
-      "value": "Java, Python, TypeScript och SQL"
+      "value": "Java, C#, Python, TypeScript och SQL"
     }
   ],
   "approach": [
     {
       "title": "Testerna är en del av koden",
-      "text": "Jag har läst testdriven utveckling och skriver tester medan jag bygger. Tvättid testar bokningsreglerna även mot samtidiga anrop i PostgreSQL, och Kvart har 61 tester med 94 % täckning och strikt typkontroll.",
+      "text": "Jag har läst testdriven utveckling och skriver tester medan jag bygger. Tvättid testar bokningsreglerna även mot samtidiga anrop i PostgreSQL, Kvart har 61 tester med 94 % täckning och strikt typkontroll, och Bemanna prövar arbetstidsreglerna på minuten: 11 timmars dygnsvila räcker, 10 h 59 min gör det inte.",
       "projects": [
         "tvattid",
-        "kvart"
+        "kvart",
+        "bemanna"
       ]
     },
     {
@@ -120,6 +121,7 @@
         "TypeScript",
         "Python",
         "Java",
+        "C#",
         "SQL",
         "HTML",
         "CSS"
@@ -131,6 +133,7 @@
         "Node.js",
         "Express",
         "Spring Boot",
+        ".NET",
         "FastAPI",
         "Socket.IO",
         "REST och OpenAPI"
@@ -140,6 +143,7 @@
       "group": "Frontend",
       "items": [
         "React",
+        "Blazor",
         "Vite",
         "EJS",
         "Thymeleaf",
@@ -163,6 +167,7 @@
       "items": [
         "Testdriven utveckling",
         "JUnit",
+        "xUnit",
         "pytest",
         "Vitest",
         "mypy",
