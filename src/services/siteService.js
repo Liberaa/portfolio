@@ -12,6 +12,10 @@ const { isSafeUrl, isExternal } = require('../utils/url')
 
 const SITE_DEFAULTS = {
   name: 'Portfölj',
+  fullName: '',
+  areas: '',
+  education: '',
+  studying: '',
   role: '',
   intro: '',
   description: '',
@@ -81,6 +85,11 @@ function getSite() {
     ...SITE_DEFAULTS,
     ...data,
     url: siteUrl(data.url),
+    // The short name is the brand; the full name goes in the footer and search results
+    fullName: text(data.fullName) || text(data.name) || SITE_DEFAULTS.name,
+    areas: text(data.areas),
+    education: text(data.education),
+    studying: text(data.studying),
     location: text(data.location),
     availability: text(data.availability),
     cv: cvLink(data.cv),

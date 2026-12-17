@@ -42,7 +42,14 @@ async function index(req, res) {
       role: site.role,
       intro: site.intro,
       actions: heroActions(site),
-      facts: exhibitionFacts({ location: site.location, count: projects.length, categories, years }),
+      facts: exhibitionFacts({
+        location: site.location,
+        count: projects.length,
+        categories,
+        areas: site.areas,
+        education: site.education,
+        studying: site.studying,
+      }),
       total: String(wall.length).padStart(2, '0'),
       wallNote: archive.length
         ? html`Ett urval. <a class="gallery__more" href="#archive">${archive.length} fler verk i magasinet <span aria-hidden="true">↓</span></a>`

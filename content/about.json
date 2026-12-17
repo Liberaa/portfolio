@@ -1,62 +1,60 @@
 {
   "bio": [
-    "Skriv en kort presentation här: vem du är, vad du gör och vad du bryr dig om när du gör det.",
-    "Lägg till ett stycke om din bakgrund: vad du studerar eller arbetar med, och vilka sorters projekt du tycker mest om.",
-    "Avsluta med vad du söker just nu, till exempel en praktikplats, ett första jobb som utvecklare eller frilansuppdrag."
+    "Jag heter Lukas Ivan-Stig Söderlund och bor i Stockholm. Jag studerar till webbprogrammerare vid Linnéuniversitetet, har klarat årskurs ett och två och börjar nu programmets sista termin.",
+    "Jag gillar att bygga hela kedjan: gränssnittet, servern, databasen och driften. Här finns en bokningsapp i Java och Spring Boot, en dataapp i Python med pandas, en livestreamingsajt byggd åt en kund och ett IoT-system där ett NFC-kort spelar din låt i kontorets högtalare.",
+    "Nu söker jag ett jobb eller en praktikplats som utvecklare, där jag får bygga saker som används på riktigt och lära mig av erfarna kollegor."
   ],
   "experience": [
     {
-      "period": "2025 – nu",
-      "title": "Din senaste roll",
-      "place": "Företag eller organisation",
-      "text": "En mening om vad du gjorde och vad du åstadkom, gärna med en siffra."
-    },
-    {
-      "period": "2023 – 2025",
-      "title": "En tidigare roll",
-      "place": "Företag eller organisation",
-      "text": "Extrajobb, praktik, föreningsuppdrag och egna uppdrag räknas också."
+      "period": "2026",
+      "title": "Fullstackutvecklare, kunduppdrag",
+      "place": "StreamSite",
+      "text": "Byggde en livestreamingsajt i Twitch-anda åt en kund: sändning från OBS och mobil, uppspelning med kort fördröjning, chatt i realtid och en kreatörspanel."
     }
   ],
   "education": [
     {
-      "period": "2023 – 2026",
-      "title": "Utbildningens namn",
-      "place": "Skola eller universitet",
-      "text": "Inriktning, examensarbete eller kurser som är relevanta för jobbet du söker."
+      "period": "2024 – 2027",
+      "title": "Webbprogrammerare, 180 hp",
+      "place": "Linnéuniversitetet",
+      "text": "Årskurs ett och två är avklarade. Den sista terminen består av ett kundprojekt och ett examensarbete. Programmet leder till en kandidatexamen i datavetenskap med inriktning mot webbprogrammering."
+    },
+    {
+      "period": "Även läst",
+      "title": "Fördjupande kurser",
+      "place": "Linnéuniversitetet",
+      "text": "Internet of Things, Databasteknik och Objektorienterad analys och design med UML (1DV607)."
     }
   ],
   "skills": [
     {
       "group": "Språk",
-      "items": [
-        "JavaScript",
-        "HTML",
-        "CSS"
-      ]
+      "items": ["JavaScript", "TypeScript", "Python", "Java", "SQL", "HTML", "CSS"]
     },
     {
-      "group": "Ramverk & verktyg",
-      "items": [
-        "Node.js",
-        "Express",
-        "Git"
-      ]
+      "group": "Backend",
+      "items": ["Node.js", "Express", "Spring Boot", "FastAPI", "Socket.IO", "REST och OpenAPI"]
     },
     {
-      "group": "Design",
-      "items": [
-        "Figma",
-        "Typografi",
-        "Tillgänglighet"
-      ]
+      "group": "Frontend",
+      "items": ["React", "Vite", "EJS", "Thymeleaf", "SVG", "Tillgänglighet"]
+    },
+    {
+      "group": "Data och databaser",
+      "items": ["PostgreSQL", "MongoDB", "SQLite", "pandas", "Flyway", "Databasmodellering"]
+    },
+    {
+      "group": "Test och kvalitet",
+      "items": ["JUnit", "pytest", "Vitest", "mypy", "UML"]
+    },
+    {
+      "group": "Drift och verktyg",
+      "items": ["Git", "Docker", "GitHub Actions", "GitLab CI", "Azure", "Render"]
+    },
+    {
+      "group": "IoT",
+      "items": ["Raspberry Pi", "NFC"]
     }
   ],
-  "testimonials": [
-    {
-      "quote": "Ett citat från en lärare, chef, kollega eller kund om hur det var att arbeta med dig.",
-      "name": "Förnamn Efternamn",
-      "role": "Titel, företag"
-    }
-  ]
+  "testimonials": []
 }

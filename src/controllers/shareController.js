@@ -10,6 +10,7 @@ const { html } = require('../utils/html')
 const { getSite } = require('../services/siteService')
 const projectService = require('../services/projectService')
 const { STYLESHEET, assetUrl } = require('../services/assetService')
+const { brandMark } = require('../views/components/header')
 
 const CARD_CSS = `
   html, body { width: 1200px; height: 630px; overflow: hidden; }
@@ -83,7 +84,7 @@ function card(site, { eyebrow, title, lead, covers }) {
 </head>
 <body>
   <div class="card__brand brand">
-    <span class="brand__mark" aria-hidden="true"></span>
+    ${brandMark(site)}
     <span class="brand__name">${site.name}</span>
     <span class="brand__tag">Portfölj</span>
   </div>

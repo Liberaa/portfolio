@@ -37,13 +37,17 @@ function heroActions(site) {
   </div>`
 }
 
-/** Exhibition-style facts next to the intro: where you are, works, disciplines, years. */
-function exhibitionFacts({ location, count, categories, years }) {
+/**
+ * Exhibition-style facts next to the intro: where you are, works, what you do
+ * and your education. "areas" in site.json wins over the list of categories.
+ */
+function exhibitionFacts({ location, count, categories, areas, education, studying }) {
   const rows = [
     ['Baserad i', location],
     ['Verk', String(count).padStart(2, '0')],
-    ['Områden', categories.map((category) => category.label).join(', ')],
-    ['År', years],
+    ['Områden', areas || categories.map((category) => category.label).join(', ')],
+    ['Utbildning', education],
+    ['Läser nu', studying],
   ].filter(([, value]) => value)
 
   return html`

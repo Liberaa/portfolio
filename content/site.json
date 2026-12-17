@@ -1,21 +1,21 @@
 {
   "name": "Lukas",
+  "fullName": "Lukas Ivan-Stig Söderlund",
   "role": "Utvecklare & designer",
   "intro": "Jag bygger webbplatser, spel och visuella experiment. Det här är en samling av sådant jag har gjort. Gå fram till ett verk för att se historien bakom det.",
-  "description": "Lukas portfölj: ett galleri med webb-, design- och spelprojekt.",
+  "description": "Lukas Ivan-Stig Söderlund, webbutvecklare i Stockholm. En portfölj med projekt i Java, Python, Node.js och IoT.",
   "availability": "Öppen för jobb och praktik",
-  "location": "Sverige",
+  "location": "Stockholm",
+  "areas": "Fullstack, backend, data och IoT",
+  "education": "Webbprogrammerare, Linnéuniversitetet",
+  "studying": "Sista terminen",
   "cv": "/files/cv.pdf",
   "url": "",
-  "email": "hej@example.com",
+  "email": "",
   "social": [
     {
       "label": "GitHub",
-      "url": "https://github.com/your-username"
-    },
-    {
-      "label": "LinkedIn",
-      "url": "https://www.linkedin.com/in/your-profile"
+      "url": "https://github.com/Liberaa"
     }
   ]
 }

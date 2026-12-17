@@ -24,13 +24,23 @@ function themeToggle() {
   </form>`
 }
 
+/** The monogram next to the name: the initials, framed like a small work on the wall. */
+function brandMark(site) {
+  const initials = (site.fullName || site.name)
+    .split(/[\s-]+/)
+    .filter(Boolean)
+  const first = initials[0]?.[0] || ''
+  const last = initials.length > 1 ? initials[initials.length - 1][0] : ''
+  return html`<span class="brand__mark" aria-hidden="true"><span class="brand__initial">${first}</span>${last ? html`<span class="brand__initial brand__initial--accent">${last}</span>` : ''}</span>`
+}
+
 /** Site header with the main navigation. `activeNav` marks the current section. */
 function siteHeader(site, activeNav) {
   return html`
   <header class="site-header">
     <div class="container site-header__inner">
       <a class="brand" href="/">
-        <span class="brand__mark" aria-hidden="true"></span>
+        ${brandMark(site)}
         <span class="brand__name">${site.name}</span>
         <span class="brand__tag">Portfölj</span>
       </a>
@@ -50,3 +60,4 @@ function siteHeader(site, activeNav) {
 }
 
 module.exports = siteHeader
+module.exports.brandMark = brandMark

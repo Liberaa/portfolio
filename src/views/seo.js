@@ -75,7 +75,8 @@ function person(site, base, about) {
   return {
     '@type': 'Person',
     '@id': `${base}/#person`,
-    name: site.name,
+    name: site.fullName,
+    ...(site.fullName !== site.name && { alternateName: site.name }),
     url: `${base}/`,
     ...(site.role && { jobTitle: site.role }),
     ...(site.email && { email: `mailto:${site.email}` }),
@@ -95,7 +96,7 @@ function personSchema(site, base, about) {
         '@type': 'WebSite',
         '@id': `${base}/#website`,
         url: `${base}/`,
-        name: `${site.name} — portfölj`,
+        name: `${site.fullName} — portfölj`,
         inLanguage: 'sv-SE',
         author: { '@id': `${base}/#person` },
       },

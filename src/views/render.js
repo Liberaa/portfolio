@@ -64,7 +64,7 @@ function renderPage(res, page, options = {}) {
 
   const content = fill(readTemplate(`pages/${page}.html`), data, `pages/${page}.html`)
 
-  const defaultTitle = site.role ? `${site.name} — ${site.role}` : site.name
+  const defaultTitle = site.role ? `${site.fullName} — ${site.role}` : site.fullName
   const documentTitle = title ? `${title} — ${site.name}` : defaultTitle
   const metaDescription = description || site.description
 
