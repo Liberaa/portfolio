@@ -1,10 +1,10 @@
 /*
  * The exhibition as a desktop (src/views/components/projectGrid.js):
- * a window with folders spread around a terminal that runs `pwd` and `ls`.
+ * a window with the works lying on it as folders.
  *
  * Wide screens (75rem and up): the folders lie where --x / --y put them (percent of the
  * surface), and public/js/desk.js lets visitors drag them around.
- * Narrower screens: the terminal on top, the folders in a tidy grid.
+ * Narrower screens: the folders in a tidy grid.
  *
  * Each folder keeps the .frame class on its sheet of paper, so the project
  * viewer can fly the cover out of the folder and into place.
@@ -41,14 +41,12 @@
   font-size: 0.75rem;
 }
 
-.desk__dots,
-.terminal__dots {
+.desk__dots {
   display: inline-flex;
   gap: 0.4rem;
 }
 
-.desk__dots i,
-.terminal__dots i {
+.desk__dots i {
   width: 0.7rem;
   aspect-ratio: 1;
   border-radius: 50%;
@@ -83,21 +81,14 @@
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(7.5rem, 1fr));
   gap: 2rem 1.25rem;
-  margin-top: 2rem;
-}
-
-/* Below the free layout the terminal sits on top, as wide as is comfortable to read. */
-.terminal {
-  max-width: 34rem;
 }
 
 @media (min-width: 75rem) {
   .desk__surface {
-    height: clamp(36rem, 52vw, 44rem);
+    height: clamp(30rem, 40vw, 36rem);
     padding: 0;
   }
 
-  /* The layer covers the terminal too: only the folders themselves catch the pointer. */
   .desk__folders {
     display: block;
     position: absolute;
@@ -117,13 +108,6 @@
     width: clamp(7.25rem, 9.5vw, 9rem);
   }
 
-  .terminal {
-    position: absolute;
-    top: 50%;
-    left: 50%;
-    width: min(28rem, 36%);
-    translate: -50% -50%;
-  }
 }
 
 /* ---------- A folder ---------- */
@@ -216,14 +200,12 @@
 }
 
 .folder:hover .folder__paper,
-.folder:has(:focus-visible) .folder__paper,
-.folder.is-lit .folder__paper {
+.folder:has(:focus-visible) .folder__paper {
   translate: 0 -22%;
 }
 
 .folder:hover .folder__front,
-.folder:has(:focus-visible) .folder__front,
-.folder.is-lit .folder__front {
+.folder:has(:focus-visible) .folder__front {
   transform: perspective(500px) rotateX(-24deg);
 }
 
@@ -254,8 +236,7 @@
 
 /* Selected like a file in Finder. */
 .folder:hover .folder__name a,
-.folder:has(:focus-visible) .folder__name a,
-.folder.is-lit .folder__name a {
+.folder:has(:focus-visible) .folder__name a {
   background: var(--color-accent);
   color: #fff;
 }
@@ -311,119 +292,6 @@
 
 .folder__icon {
   transition: scale 0.25s var(--ease-out);
-}
-
-/* ---------- The terminal ---------- */
-
-.terminal {
-  overflow: hidden;
-  border-radius: 0.7rem;
-  background: #15140f;
-  color: #e9e3d8;
-  font-family: var(--font-mono);
-  font-size: clamp(0.72rem, 0.95vw, 0.82rem);
-  line-height: 1.7;
-  box-shadow:
-    0 0 0 1px rgb(255 255 255 / 0.08),
-    0 24px 50px -20px rgb(0 0 0 / 0.55);
-}
-
-.terminal__bar {
-  display: flex;
-  align-items: center;
-  gap: 0.9rem;
-  padding: 0.55rem 0.8rem;
-  border-bottom: 1px solid rgb(255 255 255 / 0.08);
-  color: #8f877c;
-  font-size: 0.7rem;
-}
-
-.terminal__dots i {
-  width: 0.6rem;
-  background: rgb(255 255 255 / 0.16);
-}
-
-.terminal__dots i:first-child {
-  background: var(--color-accent);
-}
-
-.terminal__body {
-  padding: 0.9rem 1.1rem 1.1rem;
-}
-
-.terminal__prompt {
-  color: #7fb38b;
-}
-
-.terminal__path {
-  color: #c9a27a;
-}
-
-.terminal__out {
-  color: #b8b0a4;
-}
-
-.terminal__ls {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0 1.4rem;
-}
-
-.terminal__ls a {
-  color: #8fb4d9;
-  text-decoration: none;
-}
-
-.terminal__ls a:hover,
-.terminal__ls a.is-lit {
-  color: #fff;
-  text-decoration: underline;
-  text-underline-offset: 0.2em;
-}
-
-.terminal__cursor {
-  display: inline-block;
-  width: 0.55em;
-  height: 1.1em;
-  vertical-align: -0.2em;
-  background: #e9e3d8;
-  animation: blink 1.1s steps(1) infinite;
-}
-
-/* The commands appear one after another when the desk comes into view. */
-@media (prefers-reduced-motion: no-preference) {
-  .terminal.is-typing .terminal__line {
-    opacity: 0;
-    animation: type-in 0.01s linear forwards;
-  }
-
-  .terminal.is-typing .terminal__line:nth-child(2) { animation-delay: 0.45s; }
-  .terminal.is-typing .terminal__line:nth-child(3) { animation-delay: 0.8s; }
-  .terminal.is-typing .terminal__line:nth-child(4) { animation-delay: 1.25s; }
-  .terminal.is-typing .terminal__line:nth-child(5) { animation-delay: 1.6s; }
-  .terminal.is-typing .terminal__line:nth-child(6) { animation-delay: 2s; }
-
-  .terminal.is-waiting .terminal__line {
-    opacity: 0;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .terminal__cursor {
-    animation: none;
-  }
-}
-
-@keyframes type-in {
-  to {
-    opacity: 1;
-  }
-}
-
-@keyframes blink {
-  50% {
-    opacity: 0;
-  }
 }
 
 /* On phones the window bar keeps only the path. */

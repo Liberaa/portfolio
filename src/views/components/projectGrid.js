@@ -5,13 +5,13 @@ const { imageAttrs, loopVideo } = require('./projectImage')
 const FOLDER_SIZES = '(min-width: 75rem) 9rem, 40vw'
 
 /**
- * Where each folder lies on the desktop, as [left, top] in percent of the desk.
- * They ring the terminal in the middle. Works beyond the last spot follow on
- * from the first. desk.js lets visitors drag them somewhere else.
+ * Where each folder lies on the desktop, as [left, top] in percent of the desk,
+ * scattered like files someone actually uses. Works beyond the last spot
+ * follow on from the first. desk.js lets visitors drag them somewhere else.
  */
 const SPOTS = [
-  [4, 7], [17, 30], [72, 6], [85, 30], [9, 64], [74, 66],
-  [27, 74], [89, 70], [44, 3], [52, 80], [3, 38], [60, 3],
+  [7, 9], [33, 22], [62, 6], [85, 26], [16, 56], [50, 60],
+  [76, 64], [92, 4], [3, 34], [34, 84], [64, 34], [90, 78],
 ]
 
 /**
@@ -44,29 +44,6 @@ function projectCard(project, index) {
   </li>`
 }
 
-/**
- * The terminal in the middle of the desk: "pwd" says where you are, "ls" lists
- * the folders. Its names are shortcuts for the mouse; keyboard and screen
- * readers use the folders themselves.
- */
-function terminal(projects) {
-  const prompt = (path) => html`<span class="terminal__prompt">lukas@stockholm <span class="terminal__path">${path}</span> %</span>`
-  return html`
-  <div class="terminal" aria-hidden="true">
-    <div class="terminal__bar"><span class="terminal__dots"><i></i><i></i><i></i></span>zsh — utställningen</div>
-    <div class="terminal__body">
-      <p class="terminal__line">${prompt('~')} cd utställningen</p>
-      <p class="terminal__line">${prompt('~/utställningen')} pwd</p>
-      <p class="terminal__line terminal__out">/Users/lukas/utställningen</p>
-      <p class="terminal__line">${prompt('~/utställningen')} ls</p>
-      <p class="terminal__line terminal__out terminal__ls">${projects.map(
-        (project) => html`<a href="${project.url}" data-project-link data-ls="${project.slug}" tabindex="-1">${project.slug}/</a>`,
-      )}</p>
-      <p class="terminal__line">${prompt('~/utställningen')} <span class="terminal__cursor"></span></p>
-    </div>
-  </div>`
-}
-
 /** "Interaktiv": the work can be tried right here (see stage in projectDetails). */
 function interactiveBadge(className) {
   return html`<span class="${className}">Interaktiv</span>`
@@ -77,7 +54,7 @@ function wakeAttr(project) {
   return project.stage?.kind === 'live' ? html` data-wake="${project.stage.url}"` : ''
 }
 
-/** The whole desk: a window with the folders spread around a terminal. */
+/** The whole desk: a window with the folders spread over it. */
 function projectGrid(projects) {
   if (!projects.length) {
     return html`<p class="gallery__empty">Inga verk visas just nu. Titta in snart igen.</p>`
@@ -90,7 +67,6 @@ function projectGrid(projects) {
       <p class="desk__hint">Dra mapparna · klicka för att öppna</p>
     </div>
     <div class="desk__surface">
-      ${terminal(projects)}
       <ol class="gallery__grid desk__folders" role="list">${projects.map(projectCard)}</ol>
     </div>
   </div>`

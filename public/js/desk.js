@@ -1,54 +1,15 @@
 /**
- * The exhibition desktop (see components/desk.css):
- *  - the terminal types its commands when the desk comes into view
- *  - a name in `ls` and its folder light up together
- *  - on wide screens with a mouse, folders can be dragged around the desk.
- *    A drag never opens the work; a plain click still does. Where the
- *    visitor left them is kept for the rest of the visit.
+ * The exhibition desktop (see components/desk.css): on wide screens with a
+ * mouse, folders can be dragged around the desk. A drag never opens the
+ * work; a plain click still does. Where the visitor left them is kept for
+ * the rest of the visit.
  */
 (() => {
   const desk = document.querySelector('.desk')
   if (!desk) return
 
   const surface = desk.querySelector('.desk__surface')
-  const terminal = desk.querySelector('.terminal')
   const folders = Array.from(desk.querySelectorAll('.folder'))
-  const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)')
-
-  /* ---------- The terminal types when it is seen ---------- */
-
-  if (terminal && 'IntersectionObserver' in window && !reduceMotion.matches) {
-    terminal.classList.add('is-waiting')
-    const watcher = new IntersectionObserver((entries) => {
-      if (!entries.some((entry) => entry.isIntersecting)) return
-      terminal.classList.replace('is-waiting', 'is-typing')
-      watcher.disconnect()
-    }, { threshold: 0.4 })
-    watcher.observe(terminal)
-  }
-
-  /* ---------- `ls` and the folders light each other up ---------- */
-
-  const folderFor = (slug) => folders.find((folder) => folder.dataset.slug === slug)
-  const entryFor = (slug) => terminal?.querySelector(`[data-ls="${CSS.escape(slug)}"]`)
-
-  function light(slug, on) {
-    folderFor(slug)?.classList.toggle('is-lit', on)
-    entryFor(slug)?.classList.toggle('is-lit', on)
-  }
-
-  terminal?.addEventListener('pointerover', (event) => {
-    const entry = event.target.closest('[data-ls]')
-    if (entry) light(entry.dataset.ls, true)
-  })
-  terminal?.addEventListener('pointerout', (event) => {
-    const entry = event.target.closest('[data-ls]')
-    if (entry) light(entry.dataset.ls, false)
-  })
-  for (const folder of folders) {
-    folder.addEventListener('pointerenter', () => entryFor(folder.dataset.slug)?.classList.add('is-lit'))
-    folder.addEventListener('pointerleave', () => entryFor(folder.dataset.slug)?.classList.remove('is-lit'))
-  }
 
   /* ---------- Dragging ---------- */
 
