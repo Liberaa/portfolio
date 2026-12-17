@@ -1,0 +1,72 @@
+{
+  "title": "Kvart",
+  "featured": true,
+  "year": 2026,
+  "category": "Data",
+  "summary": "Elpriset kvart för kvart, och när det är billigast att köra disken.",
+  "role": "Dataflöde, analys och visualisering",
+  "team": "Soloprojekt",
+  "tools": [
+    "Python",
+    "FastAPI",
+    "pandas",
+    "SQLAlchemy",
+    "SQLite/PostgreSQL",
+    "httpx",
+    "Jinja2",
+    "SVG",
+    "pytest",
+    "mypy",
+    "Docker",
+    "GitHub Actions"
+  ],
+  "cover": {
+    "src": "cover.png",
+    "alt": "Kvarts startsida med elpriset just nu, rådet att starta tvättmaskinen i morgon kväll och ett stapeldiagram över dagens och morgondagens kvartspriser"
+  },
+  "video": "preview.mp4",
+  "description": [
+    "Kvart hämtar spotpriset på el för Sveriges fyra elområden, sparar det och räknar på det. Sidan visar vad elen kostar just nu och hur priset rör sig under dygnet. Den svarar också på frågan när det är billigast att köra diskmaskinen, tvättmaskinen, torktumlaren eller ladda elbilen.",
+    "All historik sedan januari 2024 finns med. Månadssnitten, dygnets rytm per timme och skillnaden mellan norr och söder räknas fram med pandas. Diagrammen ritas som SVG på servern, utan diagrambibliotek, så sidan är färdig innan någon JavaScript körs.",
+    "Ett JSON API med OpenAPI-dokumentation ger samma svar till andra program."
+  ],
+  "challenge": "Elmarknaden gick från timpriser till kvartspriser i oktober 2025, och två nätter om året har inte 24 timmar. Datan måste gå att jämföra över hela perioden. Det billigaste passet får aldrig räknas över ett hål i datan eller börja i en tid som redan har passerat.",
+  "contributions": [
+    "Byggde ett asynkront dataflöde med httpx som bara hämtar dagar som saknas, fyra åt gången, och tål dagar som inte är publicerade än.",
+    "Lagrade tider som UTC och avrundade i UTC, så natten då klockan blir 02:00 två gånger får 100 kvartar i stället för fel eller dubbletter.",
+    "Hittade det billigaste sammanhängande passet med ett glidande medelvärde i pandas, begränsat till obrutna serier från den pågående kvarten.",
+    "Ritade linjediagram, värmekarta och stapeldiagram som SVG med verktygstips, tabellvy för skärmläsare, mörkt läge och egna versioner för mobil.",
+    "Skrev 61 tester med 94 % täckning, strikt typkontroll med mypy och en CI som bygger och provstartar Docker-imagen."
+  ],
+  "outcome": "En snabb och tillgänglig dataapp med dokumenterat API. Den startar från en medföljande historikfil på under två sekunder och hämtar nya priser själv var trettionde minut.",
+  "images": [
+    {
+      "src": "sommartid.png",
+      "alt": "Diagram över natten då klockan ställs tillbaka: lokal tid 02:00 till 02:45 inträffar två gånger, först som 00:00 till 00:45 UTC och sedan som 01:00 till 01:45 UTC. Avrundning i lokal tid blir fel; avrundning i UTC ger varje kvart sin egen plats",
+      "caption": "Natten då 02:00 kommer två gånger: därför räknar Kvart i UTC",
+      "wide": true
+    },
+    {
+      "src": "historik.png",
+      "alt": "Linjediagram över månadssnittet i de fyra elområdena sedan januari 2024 med ett verktygstips för juni 2024, och under det en värmekarta över priset per timme och månad i SE4 Malmö",
+      "caption": "Priset sedan 2024 och dygnets rytm"
+    },
+    {
+      "src": "mobil.png",
+      "alt": "Kvart på en mobil i mörkt läge: rådet att ladda elbilen i morgon kväll och ett stapeldiagram per timme för SE1 Luleå",
+      "caption": "På mobil, i mörkt läge"
+    },
+    {
+      "src": "api.png",
+      "alt": "API-dokumentationen med ett svar från /api/v1/cheapest: det billigaste tvåtimmarspasset i SE1",
+      "caption": "API-dokumentation"
+    }
+  ],
+  "links": [
+    {
+      "url": "https://github.com/Liberaa/kvart"
+    }
+  ],
+  "frame": "white",
+  "order": 2
+}
