@@ -7,7 +7,7 @@ const { getSite, getAbout } = require('../services/siteService')
 const projectService = require('../services/projectService')
 const projectGrid = require('../views/components/projectGrid')
 const archiveSection = require('../views/components/archiveList')
-const { splitLetters, heroEyebrow, heroActions, exhibitionFacts, materials, skillShowcase } = require('../views/components/hero')
+const { splitLetters, heroEyebrow, heroAvatar, heroActions, exhibitionFacts, materials, skillShowcase } = require('../views/components/hero')
 const { personSchema } = require('../views/seo')
 
 function yearsText(projects) {
@@ -38,6 +38,7 @@ async function index(req, res) {
     structuredData: (base) => personSchema(site, base, getAbout()),
     data: {
       eyebrow: heroEyebrow(site, years),
+      avatar: heroAvatar(site),
       name: splitLetters(site.name),
       role: site.role,
       intro: site.intro,

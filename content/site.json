@@ -42,7 +42,7 @@
       "tools": ["TypeScript", "React", "Raspberry Pi", "Azure"]
     }
   ],
-  "portrait": { "src": "/images/portratt.jpg", "alt": "Lukas Ivan-Stig Söderlund" },
+  "portrait": { "src": "/images/portratt.jpg", "avatar": "/images/portratt-rund.jpg", "alt": "Lukas Ivan-Stig Söderlund" },
   "cv": "/files/cv.pdf",
   "url": "",
   "email": "lukas.soderlund.si@gmail.com",

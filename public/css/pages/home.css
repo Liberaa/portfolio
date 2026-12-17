@@ -185,9 +185,37 @@
   margin: 0;
 }
 
+/* Photo and name sit side by side, like a profile. */
+.hero__identity {
+  display: flex;
+  align-items: center;
+  gap: clamp(1rem, 2.6vw, 2.25rem);
+  min-width: 0;
+}
+
+/* A round portrait on a light mat with a hairline, the same treatment as the frames on the wall. */
+.hero__avatar {
+  flex: none;
+  width: clamp(4.75rem, 11vw, 10.5rem);
+  aspect-ratio: 1;
+  height: auto;
+  padding: clamp(0.2rem, 0.5vw, 0.4rem);
+  border-radius: 50%;
+  object-fit: cover;
+  background: var(--color-mat);
+  box-shadow: 0 0 0 1px var(--color-line), var(--shadow-card);
+  animation: fade-up 0.8s var(--ease-out) 0.15s both;
+}
+
 @media (min-width: 64rem) {
   .hero__top {
     grid-template-columns: minmax(0, 1fr) minmax(19rem, 26rem);
+  }
+
+  /* Beside the photo and the label the name gets what is left, so it never breaks inside the word. */
+  .hero__top .hero__name {
+    font-size: min(15.5rem, calc((86vw - 34rem) / 2));
+    white-space: nowrap;
   }
 }
 

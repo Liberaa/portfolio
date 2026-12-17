@@ -25,6 +25,13 @@ function heroEyebrow(site, years) {
   return html`<p class="hero__eyebrow eyebrow"><span class="hero__dot" aria-hidden="true"></span>${title}</p>`
 }
 
+/** A round photo beside the name, the way a profile shows one. Uses the square crop when there is one. */
+function heroAvatar(site) {
+  const src = site.portrait?.avatar || site.portrait?.src
+  if (!src) return ''
+  return html`<img class="hero__avatar" src="${src}" alt="${site.portrait.alt || site.fullName}" width="400" height="400" fetchpriority="high">`
+}
+
 /** What a recruiter looks for first: the CV, a way to get in touch and the code. */
 function heroActions(site) {
   const contactUrl = site.email ? `mailto:${site.email}` : '#contact'
@@ -114,4 +121,4 @@ function skillShowcase(highlights, projects) {
   </section>`
 }
 
-module.exports = { splitLetters, heroEyebrow, heroActions, exhibitionFacts, materials, skillShowcase }
+module.exports = { splitLetters, heroEyebrow, heroAvatar, heroActions, exhibitionFacts, materials, skillShowcase }
