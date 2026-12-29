@@ -23,3 +23,6 @@ module.exports = {
     imageCache: process.env.IMAGE_CACHE_DIR || path.join(ROOT, '.cache', 'images'),
   },
 }
+
+
+console.log('brap')
