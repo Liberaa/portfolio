@@ -36,6 +36,11 @@
     "Byggde gränssnittet i Blazor med Razor-komponenter, ljust och mörkt läge, och brotli-komprimerade filer så att hela appen laddas ner som 1,9 MB"
   ],
   "outcome": "Kaféets vecka läggs utan regelbrott och med alla nära sina måltimmar, helt i webbläsaren.",
+  "links": [
+    {
+      "url": "https://github.com/Liberaa/bemanna"
+    }
+  ],
   "frame": "white",
   "order": 3,
   "images": [
